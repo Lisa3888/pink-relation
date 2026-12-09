@@ -14,7 +14,7 @@ Enthalten:
 - Hilfe-Buttons: fester Tipp zu jeder Frage; im Selbstmodus zusätzlich bis zu drei Impulse (Reflexionsfragen)
 - Freitext für Selbstklärung und optionales Ergebnisfeld, standardmäßig privat
 - Partnermodus: Frage teilen (nur die Frage, ohne App-Zugang für den Partner)
-- Rückmeldung nach jeder Frage in höchstens zehn Sekunden (Klarheit 1 bis 5, optional ein Satz), Runden-Check nach jeder Runde,
+- Rückmeldung nach jeder Frage in höchstens zehn Sekunden (Einschätzung 1 bis 5 passend zur Stufe, optional ein Satz), Runden-Check nach jeder Runde,
   Feedback nach dem Gespräch (Partnermodus), drei Selbsteinschätzungen Start/Halbzeit/Ende (Selbstmodus), siehe docs/feedback.md
 - Fragen überspringen mit Grund, übersprungene Fragen kommen später wieder
 - Rhythmus: täglich, alle 2 Tage, 3-mal pro Woche, wöchentlich
@@ -30,7 +30,7 @@ Push-Benachrichtigungen, native App, weitere Modi.
 | profiles | Einstellungen | user_id, rhythm, created_at |
 | relationships | gewählter Modus | id, user_id, mode (self/partner) |
 | questions | feste Fragen, Tipps, Impulse | id, mode, category (bei Selbst: Thema), text, tip, position, round (0 bis 5), depth (Wahrnehmen/Verstehen/Entscheiden/Handeln/Einstieg/Rückblick), impulses (text[], bis zu 3) |
-| user_questions | gezeigte Fragen | id, user_id, question_id, status (offen/beantwortet/übersprungen), skip_reason, shown_at, clarity (1 bis 5, optional), tip_opened, impulses_opened |
+| user_questions | gezeigte Fragen | id, user_id, question_id, status (offen/beantwortet/übersprungen), skip_reason, shown_at, rating (1 bis 5, optional; Bedeutung je nach depth der Frage), tip_opened, impulses_opened |
 | reflections | Selbstklärung und Ergebnis | id, user_question_id, note, result, result_shared, insight (ein Satz, optional), intention (Vornahme bei Stufe Handeln, optional) |
 | feedback | alle Feedbackarten | id, user_question_id, type (frage/gespraech/selbst/runde), answers (JSON), created_at |
 | assessments | Selbsteinschätzungen | id, user_id, kind (start/halbzeit/ende), answers (JSON, 7 Aussagen und 12 SCS-Aussagen), created_at, unique (user_id, kind) |
@@ -58,8 +58,8 @@ Fragenauswahl Partnermodus: Kategorien zufällig gemischt, Rückblick am Ende. D
 | 9 | Schutz und Recht: Hilfeseite, sanfte Hinweise nach mehrfachem Überspringen, Impressum, Datenschutz, Einwilligung | Hilfeseite von jeder Seite erreichbar |
 | 10 | Test: Ablauf mit zwei Testkonten, Fehlerliste, kurze Anleitung für Freunde | Kein Datenzugriff über Kontengrenzen, Mobilansicht ohne Layoutfehler |
 | S1 | Spirale im Selbstmodus: neue Migration (nie eine bestehende ändern) mit den Spalten round, depth, impulses in questions und den neuen 30 Selbstfragen aus supabase/seed/questions.md (Update nach Position, keine neuen IDs); neue Fragenauswahl mit Runden und gespeicherter Themen-Reihenfolge | Eine neue Testnutzerin sieht Frage 1, dann die sieben Themen der Runde 1 auf Stufe Wahrnehmen, dann Runde 2; Frage 30 kommt zuletzt; Partnermodus unverändert |
-| S2 | Impulse und schlanke Rückmeldung: Impulse-Pille neben dem Tipp, Klarheit 1 bis 5 mit optionalem Satz, Feld "Was nehme ich mir vor?" bei Stufe Handeln, Runden-Check nach Frage 8, 15, 22, 29, bisherige Feedback-Fragen nach der Frage entfernt | Rückmeldung nach einer Frage dauert höchstens zehn Sekunden; Impulse sind zugeklappt, bis man sie öffnet; Runden-Check erscheint einmal pro Runde |
-| S3 | Selbsteinschätzungen: sieben Aussagen und SCS-Kurzform zu Start, Halbzeit und Ende, Verlaufsseite mit Veränderung gegenüber dem Start und mit Klarheitsverlauf pro Thema, eigene Einwilligung | Keine Normwerte und keine Bewertung auf dem Bildschirm; Löschung des Kontos entfernt auch die Messungen; Hinweis "Selbsteinschätzung, keine Diagnose" sichtbar |
+| S2 | Impulse und schlanke Rückmeldung: Impulse-Pille neben dem Tipp, Einschätzung 1 bis 5 mit stufenabhängiger Formulierung (siehe docs/feedback.md) und optionalem Satz, Feld "Was nehme ich mir vor?" bei Stufe Handeln, Runden-Check nach Frage 8, 15, 22, 29, bisherige Feedback-Fragen nach der Frage entfernt | Rückmeldung nach einer Frage dauert höchstens zehn Sekunden; Impulse sind zugeklappt, bis man sie öffnet; Runden-Check erscheint einmal pro Runde |
+| S3 | Selbsteinschätzungen: sieben Aussagen und SCS-Kurzform zu Start, Halbzeit und Ende, Verlaufsseite mit Veränderung gegenüber dem Start und je Thema mit den vier Einschätzungen (Deutlichkeit, Verständnis, Sicherheit, Zuversicht), eigene Einwilligung | Keine Normwerte und keine Bewertung auf dem Bildschirm; Löschung des Kontos entfernt auch die Messungen; Hinweis "Selbsteinschätzung, keine Diagnose" sichtbar |
 
 Faustregel: Dauert ein Meilenstein länger als einen Tag, in zwei Teile teilen. Vor jedem
 Meilenstein kurz sagen, was passiert; danach die Abnahmekriterien selbst prüfen.

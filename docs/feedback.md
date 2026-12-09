@@ -6,8 +6,19 @@ und aus der eigenen Sicht formuliert. Die Rückmeldung dient der Selbstreflexion
 
 ## Nach jeder Frage (beide Modi)
 
-1.  **Wie klar ist mir das Thema gerade?** Skala von 1 bis 5, ein Antippen. Freiwillig: Wer "Weiter" tippt, ohne zu wählen,
-    wird nicht aufgehalten.
+1.  **Eine Einschätzung, die zur Stufe der Frage passt.** Skala von 1 bis 5, ein Antippen. Freiwillig: Wer "Weiter" tippt,
+    ohne zu wählen, wird nicht aufgehalten. Die Formulierung richtet sich nach der Stufe (Spalte "Stufe" in
+    supabase/seed/questions.md):
+
+      - Einstieg und Wahrnehmen: "Wie deutlich spüre ich das gerade?"
+      - Verstehen: "Wie gut verstehe ich, was dahintersteckt?"
+      - Entscheiden: "Wie sicher bin ich, was ich möchte?"
+      - Handeln: "Wie zuversichtlich bin ich, es umzusetzen?"
+      - Rückblick (Frage 30): "Wie sehr spüre ich, dass sich etwas verändert hat?"
+
+    Das Ergebnis wird als Zahl pro Frage gespeichert (Spalte rating). Die Zahlen verschiedener Stufen werden nicht in einer
+    Kurve zusammengelegt oder als Fortschritt gedeutet: Niedrige Werte in Stufe 1 sind normal, und in Stufe 2 dürfen sie sinken,
+    weil ein Thema vielschichtiger wird. Verglichen wird nur dieselbe Stufe über die Themen hinweg.
 
 2.  **Was ist mir klar geworden?** Ein Satz, freiwillig. Das Feld erscheint erst nach dem Antippen der Skala und ist
     standardmäßig zugeklappt.
@@ -78,8 +89,10 @@ Datenschutzerklärung, Löschung mit dem Konto. Juristisch prüfen lassen.
 
 ## Was die Antworten zeigen
 
-Pro Thema entsteht aus der Klarheit über die vier Stufen eine Verlaufslinie. Themen mit niedriger Klarheit oder dem Wunsch aus
-dem Runden-Check gelten als Themen mit Vertiefungsbedarf. Themen mit hoher Klarheit bekommen weniger Aufmerksamkeit. Die drei
+Pro Thema entstehen aus den vier Einschätzungen vier Punkte, einer je Stufe: Deutlichkeit, Verständnis, Sicherheit und
+Zuversicht. Die Auswertung zeigt je Thema, wo es hakt (zum Beispiel: verstanden, aber noch nicht sicher, was ich will).
+Themen mit dem Wunsch aus dem Runden-Check oder mit niedriger Zuversicht in der Handeln-Stufe gelten als Themen mit
+Vertiefungsbedarf. Themen mit durchgehend hohen Werten bekommen weniger Aufmerksamkeit. Die drei
 Messungen zeigen die Entwicklung über den gesamten Weg. Mit der KI-Ausbaustufe wählt die App die nächsten Fragen danach aus.
 Im Partnermodus ist die Einschätzung, wie die*der Partner*in es erlebt hat, nur die Wahrnehmung der Person und kein Urteil
 über die*den Partner*in.
@@ -100,5 +113,5 @@ Jede Frage kann übersprungen werden, besonders wenn ein Thema schwer oder unang
 
   - Eine übersprungene Frage kommt höchstens zweimal wieder, danach ruht sie. (9.12.2026)
 
-  - Die Rückmeldung nach jeder Frage ist ein Antippen (Klarheit 1 bis 5) plus optional ein Satz. Die frühere Rückmeldung mit drei
+  - Die Rückmeldung nach jeder Frage ist ein Antippen (1 bis 5, Formulierung je nach Stufe) plus optional ein Satz. Die frühere Rückmeldung mit drei
     Fragen nach jeder Frage ist durch den Runden-Check ersetzt. (9.12.2026, später am Tag)
