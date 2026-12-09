@@ -42,8 +42,8 @@ Jede Frage kann übersprungen werden, besonders wenn ein Thema schwer oder unang
 
   - **Behutsam nachfragen:** Wer mehrere Fragen hintereinander überspringt oder einen ernsten Grund angibt, bekommt ruhig eine Nachfrage und einen Hinweis auf passende Hilfsangebote, statt dass die App einfach weitermacht. Dazu gelten die Regeln aus dem Abschnitt Umgang mit ernsten Themen im Konzeptdokument.
 
-## Offen
+## Entschieden (9.12.2026)
 
-  - Wie oft eine übersprungene Frage höchstens wiederkehrt, bevor sie ruhen darf.
+  - Eine übersprungene Frage kommt höchstens zweimal wieder, danach ruht sie.
 
-  - Ob das Feedback zur Frage jeden Tag erscheint oder nur nach jeder zweiten Frage, damit es nicht lästig wird.
+  - Das Feedback zur Frage erscheint jeden Tag und lässt sich mit einem Tipp schließen.
