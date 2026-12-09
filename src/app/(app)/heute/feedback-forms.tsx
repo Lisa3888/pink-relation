@@ -47,7 +47,7 @@ function Actions({
   return (
     <div className="mt-8 flex flex-col">
       {error && (
-        <p className="mb-4 text-sm text-berry" role="alert">
+        <p className="mb-4 text-sm text-tanne" role="alert">
           Das hat leider nicht geklappt. Bitte versuch es noch einmal.
         </p>
       )}
@@ -66,8 +66,8 @@ function Actions({
 function Intro({ title, text }: { title: string; text: string }) {
   return (
     <>
-      <h1 className="font-serif text-2xl leading-snug text-berry">{title}</h1>
-      <p className="mt-3 mb-8 text-sm text-muted">{text}</p>
+      <h1 className="font-display text-2xl leading-snug text-tanne">{title}</h1>
+      <p className="mt-3 mb-8 text-sm text-gray-700">{text}</p>
     </>
   );
 }
@@ -95,7 +95,7 @@ export function QuestionFeedbackForm({ userQuestionId }: { userQuestionId: strin
       <div className="mt-8">
         <FieldTitle>Wie hilfreich war der Tipp für dich?</FieldTitle>
         <Scale label="Hilfreich, von 1 bis 5" value={typeof tip === "number" ? tip : null} onChange={setTip} />
-        <div className="mt-2 flex justify-between text-xs text-muted">
+        <div className="mt-2 flex justify-between text-xs text-gray-500">
           <span>wenig</span>
           <span>sehr</span>
         </div>
@@ -140,7 +140,7 @@ export function SelfFeedbackForm({ userQuestionId }: { userQuestionId: string })
       <Intro title="Dein Gespräch mit dir selbst" text="Ein kurzer Blick zurück, nur für dich." />
       <FieldTitle>Hat dir das Ergebnis etwas gebracht?</FieldTitle>
       <Scale label="Von 1 bis 5" value={helpful} onChange={setHelpful} />
-      <div className="mt-2 flex justify-between text-xs text-muted">
+      <div className="mt-2 flex justify-between text-xs text-gray-500">
         <span>wenig</span>
         <span>viel</span>
       </div>
@@ -159,7 +159,7 @@ export function SelfFeedbackForm({ userQuestionId }: { userQuestionId: string })
               onChange={(e) => setIntentionText(e.target.value)}
               rows={3}
               maxLength={2000}
-              className="rounded-2xl border border-rose/50 bg-white px-4 py-3 text-base outline-none focus:border-berry"
+              className="rounded-2xl border border-gray-200 bg-white px-4 py-3 text-base outline-none focus:border-salbei"
             />
           )}
           <OptionButton selected={intention === "no"} onClick={() => setIntention("no")}>
@@ -196,11 +196,11 @@ export function ConversationFeedback({
 
   if (!open) {
     return (
-      <div className="mt-6 rounded-2xl border border-rose/40 bg-white px-5 py-4">
+      <div className="mt-6 rounded-2xl border border-gray-100 bg-white px-5 py-4">
         <p className="font-medium">
           {previous === "not_yet" ? "Habt ihr inzwischen darüber gesprochen?" : "Habt ihr schon darüber gesprochen?"}
         </p>
-        <p className="mt-1 text-sm text-muted">Wenn ja, halte kurz fest, wie es für dich war.</p>
+        <p className="mt-1 text-sm text-gray-700">Wenn ja, halte kurz fest, wie es für dich war.</p>
         <button type="button" className="btn-secondary mt-4" onClick={() => setOpen(true)}>
           Gespräch festhalten
         </button>
@@ -209,7 +209,7 @@ export function ConversationFeedback({
   }
 
   return (
-    <section className="mt-6 rounded-2xl border border-rose/40 bg-white px-5 py-5">
+    <section className="mt-6 rounded-2xl border border-gray-100 bg-white px-5 py-5">
       <FieldTitle>Hast du die Frage mit deiner*m Partner*in besprochen?</FieldTitle>
       <div className="flex flex-col gap-2" role="radiogroup">
         {DISCUSSED.map((o) => (
@@ -240,7 +240,7 @@ export function ConversationFeedback({
                 </OptionButton>
               ))}
             </div>
-            <p className="mt-2 text-xs text-muted">
+            <p className="mt-2 text-xs text-gray-500">
               Das ist nur deine Wahrnehmung und kein Urteil über deine*n Partner*in.
             </p>
           </div>
@@ -255,9 +255,9 @@ export function ConversationFeedback({
               rows={3}
               maxLength={2000}
               placeholder="Freiwillig"
-              className="w-full rounded-2xl border border-rose/50 bg-white px-4 py-3 text-base outline-none focus:border-berry"
+              className="w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-base outline-none focus:border-salbei"
             />
-            <p className="mt-2 text-xs text-muted">Bleibt privat.</p>
+            <p className="mt-2 text-xs text-gray-500">Bleibt privat.</p>
           </div>
         </>
       )}

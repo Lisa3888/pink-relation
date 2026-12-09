@@ -38,15 +38,15 @@ export function ShareQuestion({ questionId, text }: { questionId: number; text: 
         Frage mit deiner*m Partner*in teilen
       </button>
       {open && (
-        <div className="mt-3 flex flex-col gap-2 rounded-2xl border border-rose/40 bg-white px-5 py-4">
-          <p className="text-sm text-muted">
+        <div className="mt-3 flex flex-col gap-2 rounded-2xl border border-gray-100 bg-white px-5 py-4">
+          <p className="text-sm text-gray-700">
             Geteilt wird nur die Frage. Deine Gedanken bleiben privat.
           </p>
           <div className="flex flex-wrap gap-2">
-            <button type="button" className="btn-quiet border border-rose/40" onClick={() => copy("link")}>
+            <button type="button" className="btn-quiet border border-gray-100" onClick={() => copy("link")}>
               {copied === "link" ? "Link kopiert" : "Link kopieren"}
             </button>
-            <button type="button" className="btn-quiet border border-rose/40" onClick={() => copy("text")}>
+            <button type="button" className="btn-quiet border border-gray-100" onClick={() => copy("text")}>
               {copied === "text" ? "Text kopiert" : "Text kopieren"}
             </button>
           </div>

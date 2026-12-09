@@ -14,7 +14,7 @@ export default async function SettingsPage() {
 
   return (
     <main className="page">
-      <h1 className="font-serif text-3xl leading-snug text-berry">Einstellungen</h1>
+      <h1 className="font-display text-3xl leading-snug text-tanne">Einstellungen</h1>
 
       <section className="mt-10">
         <h2 className="font-medium">Wie oft möchtest du eine neue Frage bekommen?</h2>
@@ -23,15 +23,15 @@ export default async function SettingsPage() {
         </div>
       </section>
 
-      <section className="mt-10 text-sm leading-relaxed text-muted">
-        <h2 className="font-medium text-charcoal">Dein Konto</h2>
+      <section className="mt-10 text-sm leading-relaxed text-gray-700">
+        <h2 className="font-medium text-gray-700">Dein Konto</h2>
         <p className="mt-2">Angemeldet als {email}</p>
         <p>Modus: {MODES.find((m) => m.value === setup.mode)?.label}</p>
       </section>
 
       <section className="mt-10">
         <h2 className="font-medium">Konto löschen</h2>
-        <p className="mt-2 mb-4 text-sm leading-relaxed text-muted">
+        <p className="mt-2 mb-4 text-sm leading-relaxed text-gray-700">
           Du kannst dein Konto jederzeit löschen. Dabei werden alle deine Daten entfernt.
         </p>
         <DeleteAccount />

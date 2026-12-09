@@ -47,16 +47,16 @@ const OFFERS: Offer[] = [
 
 function OfferCard({ o }: { o: Offer }) {
   return (
-    <li className="rounded-2xl border border-rose/40 bg-white px-5 py-4">
+    <li className="rounded-2xl border border-gray-100 bg-white px-5 py-4">
       <p className="font-medium">{o.name}</p>
       {o.phone && (
-        <a href={`tel:${o.tel}`} className="mt-1 block font-serif text-xl text-berry">
+        <a href={`tel:${o.tel}`} className="mt-1 block font-display text-xl text-tanne">
           {o.phone}
         </a>
       )}
-      <p className="mt-1 text-sm leading-relaxed text-muted">{o.text}</p>
+      <p className="mt-1 text-sm leading-relaxed text-gray-700">{o.text}</p>
       {o.url && (
-        <a href={o.url} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-sm text-berry underline underline-offset-4">
+        <a href={o.url} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-sm text-tanne underline underline-offset-4">
           {o.url.replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, "")}
         </a>
       )}
@@ -67,11 +67,11 @@ function OfferCard({ o }: { o: Offer }) {
 export default function HelpPage() {
   return (
     <main className="page">
-      <Link href="/" className="text-sm tracking-wide text-rose uppercase">
+      <Link href="/" className="text-sm tracking-wide text-tanne uppercase">
         Pink Relation
       </Link>
-      <h1 className="mt-4 font-serif text-3xl leading-snug text-berry">Du musst das nicht allein tragen.</h1>
-      <p className="mt-4 leading-relaxed text-muted">
+      <h1 className="mt-4 font-display text-3xl leading-snug text-tanne">Du musst das nicht allein tragen.</h1>
+      <p className="mt-4 leading-relaxed text-gray-700">
         Pink Relation ist ein Coaching-Angebot und keine Therapie. Wenn dich ein Thema sehr
         belastet, du dich bedroht fühlst oder nicht mehr weiterweißt, sprich bitte mit Menschen,
         die dafür ausgebildet sind.

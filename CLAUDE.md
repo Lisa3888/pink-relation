@@ -12,8 +12,9 @@ Postgres mit Row Level Security, EU-Region), Hosting auf Vercel.
 ## Regeln
 - Sprache der Oberfläche: Deutsch, Anrede "du". Code und Kommentare auf Englisch.
 - Mobile first. Eine Frage pro Bildschirm, viel Ruhe, kein Spielcharakter.
-- Design: Dusty Rose, Soft Blush, Deep Berry, Warm Cream, Charcoal; Serifenschrift
-  für Fragen, klare Sans Serif für Bedienung.
+- Design: siehe docs/design.md. Anlehnung an PinkMind (Fraunces für Fragen und Titel,
+  Inter für Bedienung, gleiche Radien und Abstände), Farbkonzept Salbei und Creme
+  (salbei, tanne, nebel, creme).
 - Tonalität: warm, klar, nicht belehrend, keine Schuldzuweisung. Feedbackfragen
   immer aus der eigenen Sicht formulieren.
 - Jede Tabelle mit Nutzerdaten hat Row Level Security. Nutzerinnen sehen nur eigene Zeilen.

@@ -75,7 +75,7 @@ export default function PrivacyPage() {
       <h2>Kein Ersatz für Therapie</h2>
       <p>
         Pink Relation ist Coaching und keine Therapie. Hilfe in schweren Momenten findest du auf
-        der <Link href="/hilfe" className="text-berry underline underline-offset-4">Hilfeseite</Link>.
+        der <Link href="/hilfe" className="text-tanne underline underline-offset-4">Hilfeseite</Link>.
       </p>
     </LegalPage>
   );

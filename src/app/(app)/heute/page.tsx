@@ -54,16 +54,16 @@ export default async function TodayPage() {
     <main className="page">
       {today.kind === "done" ? (
         <>
-          <h1 className="font-serif text-3xl leading-snug text-berry">Du hast alle Fragen beantwortet.</h1>
-          <p className="mt-4 leading-relaxed text-muted">
+          <h1 className="font-display text-3xl leading-snug text-tanne">Du hast alle Fragen beantwortet.</h1>
+          <p className="mt-4 leading-relaxed text-gray-700">
             Danke, dass du dir die Zeit genommen hast. Deine Antworten findest du jederzeit in
             deinem Verlauf.
           </p>
         </>
       ) : (
         <>
-          <h1 className="font-serif text-3xl leading-snug text-berry">Für heute bist du fertig.</h1>
-          <p className="mt-4 leading-relaxed text-muted">
+          <h1 className="font-display text-3xl leading-snug text-tanne">Für heute bist du fertig.</h1>
+          <p className="mt-4 leading-relaxed text-gray-700">
             Deine nächste Frage kommt {formatNextDue(today.nextDue)}.
           </p>
         </>
@@ -76,9 +76,9 @@ export default async function TodayPage() {
 function LastQuestionCard({ last, mode }: { last: LastQuestion; mode: Mode }) {
   const discussed = last.feedback.conversation?.discussed as string | undefined;
   return (
-    <section className="mt-10 rounded-2xl bg-blush px-5 py-5">
-      <p className="text-sm text-muted">Deine letzte Frage</p>
-      <p className="mt-2 font-serif text-lg leading-snug text-berry">{last.question.text}</p>
+    <section className="mt-10 rounded-2xl bg-salbei-leise px-5 py-5">
+      <p className="text-sm text-gray-700">Deine letzte Frage</p>
+      <p className="mt-2 font-display text-lg leading-snug text-tanne">{last.question.text}</p>
       {mode === "partner" && <ShareQuestion questionId={last.question.id} text={last.question.text} />}
       {mode === "partner" && (!discussed || discussed === "not_yet") && (
         <ConversationFeedback userQuestionId={last.userQuestionId} previous={discussed} />

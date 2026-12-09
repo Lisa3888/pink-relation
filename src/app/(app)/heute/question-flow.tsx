@@ -67,11 +67,11 @@ export function QuestionFlow({ userQuestionId, mode, question, initialNote, init
   if (step === "skip") {
     return (
       <section className="flex flex-1 flex-col">
-        <p className="text-sm text-muted">Frage überspringen</p>
-        <h1 className="mt-3 font-serif text-2xl leading-snug text-berry">
+        <p className="text-sm text-gray-700">Frage überspringen</p>
+        <h1 className="mt-3 font-display text-2xl leading-snug text-tanne">
           Das ist völlig in Ordnung. Magst du sagen, warum?
         </h1>
-        <p className="mt-3 text-sm text-muted">
+        <p className="mt-3 text-sm text-gray-700">
           Die Frage geht nicht verloren. Sie kommt später wieder, wenn es besser passt.
         </p>
         <div className="mt-6 flex flex-col gap-2" role="radiogroup">
@@ -82,10 +82,10 @@ export function QuestionFlow({ userQuestionId, mode, question, initialNote, init
           ))}
         </div>
         {reason === "too_hard" && (
-          <p className="mt-3 rounded-2xl bg-blush px-4 py-3 text-sm leading-relaxed">
+          <p className="mt-3 rounded-2xl bg-salbei-leise px-4 py-3 text-sm leading-relaxed">
             Danke, dass du auf dich achtest. Wenn dich das Thema gerade sehr belastet, findest du
             auf der{" "}
-            <Link href="/hilfe" className="text-berry underline underline-offset-4">
+            <Link href="/hilfe" className="text-tanne underline underline-offset-4">
               Hilfeseite
             </Link>{" "}
             Menschen, die dir zuhören.
@@ -99,10 +99,10 @@ export function QuestionFlow({ userQuestionId, mode, question, initialNote, init
             rows={3}
             maxLength={500}
             placeholder="Dein Grund (freiwillig)"
-            className="mt-3 rounded-2xl border border-rose/50 bg-white px-4 py-3 text-base outline-none focus:border-berry"
+            className="mt-3 rounded-2xl border border-gray-200 bg-white px-4 py-3 text-base outline-none focus:border-salbei"
           />
         )}
-        {error && <p className="mt-4 text-sm text-berry" role="alert">{error}</p>}
+        {error && <p className="mt-4 text-sm text-tanne" role="alert">{error}</p>}
         <button type="button" className="btn-primary mt-8" onClick={skip} disabled={pending || !reason}>
           {pending ? "Einen Moment …" : "Überspringen"}
         </button>
@@ -116,8 +116,8 @@ export function QuestionFlow({ userQuestionId, mode, question, initialNote, init
   if (step === "question") {
     return (
       <section className="flex flex-1 flex-col">
-        <p className="text-sm text-muted">Deine Frage für heute</p>
-        <h1 className="mt-3 font-serif text-2xl leading-snug text-berry sm:text-3xl">
+        <p className="text-sm text-gray-700">Deine Frage für heute</p>
+        <h1 className="mt-3 font-display text-2xl leading-snug text-tanne sm:text-3xl">
           {question.text}
         </h1>
         <HelpTip tip={question.tip} />
@@ -132,10 +132,10 @@ export function QuestionFlow({ userQuestionId, mode, question, initialNote, init
           rows={6}
           maxLength={5000}
           placeholder="Schreib auf, was dir einfällt. Stichworte reichen."
-          className="mt-2 rounded-2xl border border-rose/50 bg-white px-4 py-3 text-base leading-relaxed outline-none focus:border-berry"
+          className="mt-2 rounded-2xl border border-gray-200 bg-white px-4 py-3 text-base leading-relaxed outline-none focus:border-salbei"
         />
-        <p className="mt-2 text-xs text-muted">Nur für dich sichtbar.</p>
-        {error && <p className="mt-4 text-sm text-berry" role="alert">{error}</p>}
+        <p className="mt-2 text-xs text-gray-500">Nur für dich sichtbar.</p>
+        {error && <p className="mt-4 text-sm text-tanne" role="alert">{error}</p>}
         <button type="button" className="btn-primary mt-8" onClick={next} disabled={pending}>
           {pending ? "Wird gespeichert …" : "Weiter"}
         </button>
@@ -148,19 +148,19 @@ export function QuestionFlow({ userQuestionId, mode, question, initialNote, init
 
   return (
     <section className="flex flex-1 flex-col">
-      <p className="text-sm text-muted">Dein Ergebnis (freiwillig)</p>
-      <h1 className="mt-3 font-serif text-2xl leading-snug text-berry">{RESULT_PROMPT[mode]}</h1>
-      <p className="mt-3 text-sm text-muted">Ein Satz genügt. Du kannst das auch später ergänzen.</p>
+      <p className="text-sm text-gray-700">Dein Ergebnis (freiwillig)</p>
+      <h1 className="mt-3 font-display text-2xl leading-snug text-tanne">{RESULT_PROMPT[mode]}</h1>
+      <p className="mt-3 text-sm text-gray-700">Ein Satz genügt. Du kannst das auch später ergänzen.</p>
       <textarea
         aria-label="Dein Ergebnis"
         value={result}
         onChange={(e) => setResult(e.target.value)}
         rows={4}
         maxLength={5000}
-        className="mt-6 rounded-2xl border border-rose/50 bg-white px-4 py-3 text-base leading-relaxed outline-none focus:border-berry"
+        className="mt-6 rounded-2xl border border-gray-200 bg-white px-4 py-3 text-base leading-relaxed outline-none focus:border-salbei"
       />
-      <p className="mt-2 text-xs text-muted">Bleibt privat.</p>
-      {error && <p className="mt-4 text-sm text-berry" role="alert">{error}</p>}
+      <p className="mt-2 text-xs text-gray-500">Bleibt privat.</p>
+      {error && <p className="mt-4 text-sm text-tanne" role="alert">{error}</p>}
       <button type="button" className="btn-primary mt-8" onClick={finish} disabled={pending}>
         {pending ? "Wird gespeichert …" : "Abschließen"}
       </button>

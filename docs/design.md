@@ -1,0 +1,106 @@
+# Design-Grundlage PinkRelation
+
+Gilt als Referenz für den visuellen Umbau (nach Meilenstein 1). Grundlage ist das
+Design-System von PinkMind (Design-Grundlage vom 20.08.2026): gleiche Schriften,
+Formen, Abstände und Bausteinlogik. **Nur das Farbkonzept ist neu: Salbei und Creme.**
+Keine neuen Gestaltungsmittel erfinden. Bei Unklarheit nachfragen.
+
+## 1. Farben
+
+Tailwind-Erweiterung (`tailwind.config.js`, `theme.extend.colors`):
+
+| Name | Hex | Rolle (entspricht bei PinkMind) |
+|---|---|---|
+| `salbei` | `#4F7F6B` | Primär: Hauptaktion/CTA, aktiver Navigationszustand (warme) |
+| `tanne` | `#2F4A40` | Dunkel: Überschriften, Textlinks, sekundäre Aktionen (struktur) |
+| `nebel` | `#A9C2B3` | Akzent: Reflexions-/Rückblick-Kontexte, Zusatzflächen (achtsamkeit) |
+| `creme` | `#F3EFE3` | Fläche: Seitenhintergrund, warme Hinweiskästen (leichtigkeit) |
+| `salbei-leise` | `#E3EDE7` | leise Aktion, z. B. Tipp-Pille (Salbei, sehr hell) |
+
+Verwendung:
+- Seitenhintergrund: `bg-creme`. Karten: `bg-white`, `rounded-2xl`, `shadow-sm border border-gray-100`.
+- Hauptbutton: `bg-salbei text-white`. Leise Aktion (Tipp, Teilen): `bg-salbei-leise text-tanne`.
+- Überschriften und Fragen: `text-tanne`. Fließtext: `text-gray-700`.
+- Textlinks und sekundäre Aktionen: `text-tanne` (unterstrichen oder klar als Link erkennbar).
+- Rückblick-Frage (Nr. 30) und Reflexions-Blöcke: `nebel` als Fläche (`bg-nebel/30`), Text `text-tanne`.
+
+**Kontrastregeln (geprüft):**
+- Weiße Schrift auf `salbei` hat ca. 4,6:1 und ist damit nur knapp ausreichend. Nur für Button-Text ab `text-sm` nutzen, nicht für Kleingedrucktes.
+- `salbei` als Textfarbe nur auf Weiß, nicht auf `creme` (dort ca. 4:1). Kleine Schrift auf `creme` immer `text-tanne` oder `text-gray-700`.
+- `nebel` nie als Textfarbe, nur als Fläche oder Linie.
+- Meta- und Hilfetexte mindestens `text-gray-500` (nicht `gray-400`, zu schwach auf Creme und Weiß).
+
+**Statusfarben bleiben getrennt von der Marke** (wie bei PinkMind): Fehler Rot, Erfolg Grün, Info `creme`.
+Weil Salbei und Erfolgs-Grün nah beieinander liegen, trägt jede Statusmeldung zusätzlich ihr Zeichen
+(`!`, `✓`, `i`). Echte Lösch-Aktionen sind Rot (`text-red-600`, `bg-red-50`), nie Salbei.
+
+## 2. Typografie
+
+Zwei Schriften, per `next/font` eingebunden: **Inter** (`font-sans`, Fließtext und Bedienung)
+und **Fraunces** (`font-display`, Serif, nur für Überschriften und die Frage des Tages, nie Fließtext).
+
+| Rolle | Klassen |
+|---|---|
+| Seitentitel (H1) | `text-2xl font-display font-semibold text-tanne` |
+| Frage des Tages | `text-xl font-display font-medium text-tanne leading-snug` |
+| Abschnitts-Überschrift (H2) | `text-lg font-display font-medium text-tanne` |
+| Zwischenüberschrift (H3) | `text-base font-display font-semibold text-tanne` |
+| Eyebrow/Kategorie | `text-xs font-medium tracking-wide text-salbei` (auf Weiß) |
+| Fließtext | `text-sm text-gray-700 leading-relaxed` |
+| Meta/Hilfetext | `text-xs text-gray-500` |
+
+Die Kategorie einer Frage (z. B. "Wertschätzung") ist nach Konzept für Nutzerinnen **nicht sichtbar**.
+Die Eyebrow-Zeile zeigt stattdessen "Frage 3 von 30".
+
+## 3. Abstände, Radien, Schatten
+
+- Abstand zwischen Seitenabschnitten: `gap-6`. Karte: `p-5` (kompakt `p-4`). In der Karte `gap-3` bis `gap-4`.
+- Seiten-Außenabstand zentral im Layout: `px-4 pt-6 pb-24`. Nicht pro Seite wiederholen.
+- Radien: Karten `rounded-2xl`; Buttons, Pillen, einzeilige Felder `rounded-full`;
+  Textareas `rounded-2xl`; verschachtelte Elemente `rounded-xl`. Keine anderen Radien.
+- Schatten: Karten `shadow-sm border border-gray-100` (immer beides). Overlays `shadow-lg`. Keine Zwischenstufen.
+
+## 4. Bausteine (einmal bauen, überall nutzen)
+
+Unter `src/components/`. Eigenschaften statt `className`-Überschreibung für Größe und Ton.
+
+- `Button`: Varianten `primary` (salbei), `secondary` (tanne), `leise` (salbei-leise), `neutral` (grau),
+  `text`, `destructive` (rot). Größen `sm`, `md` (Standard), `lg`. Mindest-Trefferfläche 44 px.
+- `FormField` (`Label`, `TextInput`, `TextArea`, `Select`): einzeilig `rounded-full`, Textarea `rounded-2xl`,
+  sichtbarer Fokusring in `salbei` für **alle** Felder.
+- `Hinweis`: Varianten Fehler, Erfolg, Info mit Zeichen.
+- `EmptyState`: Block mit Hinweistext in `text-gray-500`, für ganze leere Bereiche.
+- `Karte`: weiße Karte nach Abschnitt 3.
+
+## 5. Bildschirme
+
+**Heute (Frage des Tages):** eine Frage pro Bildschirm, viel Ruhe, kein Spielcharakter.
+Reihenfolge in einer weißen Karte: Eyebrow "Frage 3 von 30", Frage in Fraunces, darunter eine Reihe mit
+Tipp-Pille (`leise`, klappt den Tipp darunter auf) und Hauptbutton "Antwort notieren".
+Darunter das optionale Ergebnisfeld und "Überspringen" als `text`-Button.
+Der Tipp klappt an Ort und Stelle auf, kein neuer Bildschirm.
+
+**Untere Navigation:** vier beschriftete Einträge ohne Mittelknopf: Heute, Verlauf, Hilfe, Einstellungen.
+Aktiver Eintrag in `salbei`, inaktive in `text-gray-500`. Weiße Leiste mit `border-t border-gray-100`.
+Die Hilfe-Seite ist von jeder Seite erreichbar.
+
+**Login:** Logo-Wortmarke "Pink Relation" in Fraunces, ein Feld für die E-Mail, ein Hauptbutton
+"Link senden". Danach eine ruhige Bestätigung ("Wir haben dir einen Link geschickt").
+
+**Feedback und Überspringen:** Auswahl als Pillen (`rounded-full`), mehrfach wählbar wo vorgesehen;
+Skala 1 bis 5 als fünf gleich große, mindestens 44 px breite Felder. Formulierungen immer aus der eigenen Sicht.
+
+## 6. Touch und Barrierefreiheit
+
+- Antippflächen mindestens 44 x 44 px. Stehen zwei kleine Buttons nebeneinander, beide mindestens 44 px breit.
+- Kein `hover:` als einziger Zustandsanzeiger. Was etwas kennzeichnet (ausgewählt, aktiv, destruktiv),
+  steht im Ruhezustand.
+- Farbe nie als einziges Merkmal: Auswahl zusätzlich über Haken, Rahmen oder Text.
+- Sichtbarer Fokusring auf allen bedienbaren Elementen.
+- Mobile first. Lesbar ab 360 px Breite, keine seitlich scrollende Seite.
+
+## 7. Umsetzung
+
+Der Umbau ist ein eigener Meilenstein "D" nach Meilenstein 3 (Anmeldung), damit die Bausteine
+nicht doppelt gebaut werden: erst Tailwind-Farben und Schriften (Abschnitt 1 und 2), dann die Bausteine
+(Abschnitt 4), danach Seite für Seite (Abschnitt 5). Nach jedem Schritt in Vercel auf dem Handy prüfen.

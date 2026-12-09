@@ -25,7 +25,7 @@ function Choice({
   return (
     <label
       className={`block cursor-pointer rounded-2xl border px-5 py-4 transition-colors ${
-        checked ? "border-berry bg-blush" : "border-rose/40 bg-white hover:border-rose"
+        checked ? "border-salbei bg-salbei-leise" : "border-gray-100 bg-white hover:border-salbei"
       }`}
     >
       <input
@@ -37,7 +37,7 @@ function Choice({
         className="sr-only"
       />
       <span className="block font-medium">{label}</span>
-      {description && <span className="mt-1 block text-sm text-muted">{description}</span>}
+      {description && <span className="mt-1 block text-sm text-gray-700">{description}</span>}
     </label>
   );
 }
@@ -51,13 +51,13 @@ export function OnboardingForm() {
 
   return (
     <form action={action} className="flex flex-1 flex-col">
-      <p className="text-sm text-muted">Schritt {step + 1} von 3</p>
+      <p className="text-sm text-gray-700">Schritt {step + 1} von 3</p>
       <input type="hidden" name="consent" value={consent ? "yes" : ""} />
 
       {step === 0 ? (
         <div className="mt-3 flex flex-col">
-          <h1 className="font-serif text-2xl leading-snug text-berry">Bevor es losgeht</h1>
-          <div className="mt-6 space-y-4 leading-relaxed text-muted">
+          <h1 className="font-display text-2xl leading-snug text-tanne">Bevor es losgeht</h1>
+          <div className="mt-6 space-y-4 leading-relaxed text-gray-700">
             <p>
               Pink Relation hilft dir, dich in wenigen Minuten am Tag auf ein Gespräch
               vorzubereiten. Es ist ein Coaching und keine Therapie.
@@ -68,22 +68,22 @@ export function OnboardingForm() {
             </p>
             <p>
               Wenn dich ein Thema sehr belastet, findest du auf der{" "}
-              <Link href="/hilfe" className="text-berry underline underline-offset-4">
+              <Link href="/hilfe" className="text-tanne underline underline-offset-4">
                 Hilfeseite
               </Link>{" "}
               Menschen, die dir zuhören.
             </p>
           </div>
-          <label className="mt-8 flex cursor-pointer items-start gap-3 rounded-2xl border border-rose/40 bg-white px-4 py-4 text-sm leading-relaxed">
+          <label className="mt-8 flex cursor-pointer items-start gap-3 rounded-2xl border border-gray-100 bg-white px-4 py-4 text-sm leading-relaxed">
             <input
               type="checkbox"
               checked={consent}
               onChange={(e) => setConsent(e.target.checked)}
-              className="mt-1 h-5 w-5 shrink-0 accent-berry"
+              className="mt-1 h-5 w-5 shrink-0 accent-salbei"
             />
             <span>
               Ich habe die{" "}
-              <Link href="/datenschutz" target="_blank" className="text-berry underline underline-offset-4">
+              <Link href="/datenschutz" target="_blank" className="text-tanne underline underline-offset-4">
                 Datenschutzerklärung
               </Link>{" "}
               gelesen und willige ein, dass meine Antworten, auch sehr persönliche, für mich
@@ -96,7 +96,7 @@ export function OnboardingForm() {
         </div>
       ) : step === 1 ? (
         <fieldset className="mt-3 flex flex-col gap-3">
-          <legend className="mb-6 font-serif text-2xl leading-snug text-berry">
+          <legend className="mb-6 font-display text-2xl leading-snug text-tanne">
             Um welche Beziehung möchtest du dich kümmern?
           </legend>
           {MODES.map((m) => (
@@ -124,7 +124,7 @@ export function OnboardingForm() {
         </fieldset>
       ) : (
         <fieldset className="mt-3 flex flex-col gap-3">
-          <legend className="mb-6 font-serif text-2xl leading-snug text-berry">
+          <legend className="mb-6 font-display text-2xl leading-snug text-tanne">
             Wie oft möchtest du eine neue Frage bekommen?
           </legend>
           {RHYTHMS.map((r) => (
@@ -137,10 +137,10 @@ export function OnboardingForm() {
               label={r.label}
             />
           ))}
-          <p className="text-sm text-muted">Du kannst das später jederzeit ändern.</p>
+          <p className="text-sm text-gray-700">Du kannst das später jederzeit ändern.</p>
           <input type="hidden" name="mode" value={mode ?? ""} />
           {state.error && (
-            <p className="text-sm text-berry" role="alert">
+            <p className="text-sm text-tanne" role="alert">
               {state.error}
             </p>
           )}

@@ -29,13 +29,13 @@ export function ResultEditor({ userQuestionId, initial }: { userQuestionId: stri
         }}
         rows={3}
         maxLength={5000}
-        className="mt-2 rounded-2xl border border-rose/50 bg-white px-4 py-3 text-base leading-relaxed outline-none focus:border-berry"
+        className="mt-2 rounded-2xl border border-gray-200 bg-white px-4 py-3 text-base leading-relaxed outline-none focus:border-salbei"
       />
       <div className="mt-3 flex items-center gap-4">
         <button type="button" className="btn-secondary" onClick={save} disabled={pending}>
           {pending ? "Wird gespeichert …" : "Speichern"}
         </button>
-        <span className="text-sm text-muted" role="status">
+        <span className="text-sm text-gray-700" role="status">
           {status === "saved" && "Gespeichert."}
           {status === "error" && "Das hat nicht geklappt."}
         </span>

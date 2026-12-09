@@ -42,9 +42,10 @@ bestimmt, wann die nächste Frage erscheint.
 ## Meilensteine
 | Nr. | Meilenstein | Abnahme |
 |---|---|---|
-| 1 | Projektgerüst: Next.js, Tailwind, Farben und Schrift (Dusty Rose, Deep Berry, Warm Cream, Charcoal; Serifenschrift für Fragen), .env.example, README, .gitignore | Startseite lädt lokal und auf Vercel |
+| 1 | Projektgerüst: Next.js, Tailwind, Farben und Schrift (siehe docs/design.md), .env.example, README, .gitignore | Startseite lädt lokal und auf Vercel |
 | 2 | Datenbank: Migrationen für alle Tabellen, Row Level Security, Seed der 60 Fragen mit Tipps | Zwei Testkonten sehen gegenseitig keine Daten, questions ist lesbar |
 | 3 | Anmeldung: Magic Link, Abmelden, geschützte Seiten | Login per E-Mail klappt auf Handy und Laptop |
+| D | Design-Umbau nach docs/design.md: Farben (salbei, tanne, nebel, creme, salbei-leise) und Schriften (Fraunces, Inter) in Tailwind, dann die Bausteine (Button, FormField, Hinweis, EmptyState, Karte, untere Navigation), dann Seite für Seite | Vercel-Vorschau nach Farben und Schriften abgenommen; alle Seiten nutzen die Bausteine; Kontrastregeln eingehalten; Trefferflächen mindestens 44 px; lesbar ab 360 px ohne seitliches Scrollen |
 | 4 | Onboarding: Modus wählen, Rhythmus einstellen | Auswahl bleibt nach erneutem Login erhalten |
 | 5 | Tagesablauf: Frage des Tages, Hilfe-Button mit Tipp, Selbstklärung, Ergebnisfeld | Eine Frage pro Rhythmus-Takt, Notizen werden gespeichert |
 | 6 | Teilen im Partnermodus: Frage als Link oder Text teilen | Empfänger sieht nur die Frage, ohne Konto |

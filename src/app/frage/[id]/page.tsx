@@ -28,9 +28,9 @@ export default async function SharedQuestionPage({ params }: PageProps<"/frage/[
 
   return (
     <main className="page justify-center">
-      <p className="text-sm text-muted">Eine Frage für euch</p>
-      <h1 className="mt-4 font-serif text-3xl leading-snug text-berry">{question.text}</h1>
-      <p className="mt-8 leading-relaxed text-muted">
+      <p className="text-sm text-gray-700">Eine Frage für euch</p>
+      <h1 className="mt-4 font-display text-3xl leading-snug text-tanne">{question.text}</h1>
+      <p className="mt-8 leading-relaxed text-gray-700">
         Jemand, der dir nahesteht, möchte mit dir über diese Frage sprechen. Nimm dir einen
         Moment, bevor ihr redet. Es gibt keine richtige oder falsche Antwort.
       </p>

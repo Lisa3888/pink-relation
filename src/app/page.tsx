@@ -7,15 +7,15 @@ export default async function Home({ searchParams }: PageProps<"/">) {
   return (
     <main className="page justify-center">
       {geloescht && (
-        <p className="mb-8 rounded-xl bg-blush px-4 py-3 text-sm" role="status">
+        <p className="mb-8 rounded-xl bg-salbei-leise px-4 py-3 text-sm" role="status">
           Dein Konto und alle deine Daten wurden gelöscht. Alles Gute für dich.
         </p>
       )}
-      <p className="text-sm tracking-wide text-rose uppercase">Pink Relation</p>
-      <h1 className="mt-4 font-serif text-3xl leading-snug text-berry">
+      <p className="text-sm tracking-wide text-tanne uppercase">Pink Relation</p>
+      <h1 className="mt-4 font-display text-3xl leading-snug text-tanne">
         Fünf ruhige Minuten für ein gutes Gespräch.
       </h1>
-      <p className="mt-6 text-base leading-relaxed text-muted">
+      <p className="mt-6 text-base leading-relaxed text-gray-700">
         Jeden Tag eine Frage, die dich auf ein Gespräch vorbereitet, mit dir selbst oder mit
         deiner*m Partner*in. Das Gespräch selbst findet ganz bei euch statt.
       </p>

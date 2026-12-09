@@ -20,7 +20,7 @@ export function OptionButton({
       aria-checked={selected}
       onClick={onClick}
       className={`w-full rounded-2xl border px-4 py-3 text-left text-sm leading-snug transition-colors ${
-        selected ? "border-berry bg-blush" : "border-rose/40 bg-white hover:border-rose"
+        selected ? "border-salbei bg-salbei-leise" : "border-gray-100 bg-white hover:border-salbei"
       }`}
     >
       {children}
@@ -47,7 +47,7 @@ export function Scale({
           aria-checked={value === n}
           onClick={() => onChange(n)}
           className={`h-12 flex-1 rounded-xl border text-base transition-colors ${
-            value === n ? "border-berry bg-blush text-berry" : "border-rose/40 bg-white"
+            value === n ? "border-salbei bg-salbei-leise text-tanne" : "border-gray-100 bg-white"
           }`}
         >
           {n}

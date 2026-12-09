@@ -28,7 +28,7 @@ export function RhythmForm({ current }: { current: Rhythm }) {
           </OptionButton>
         ))}
       </div>
-      <p className="mt-2 h-5 text-sm text-muted" role="status">
+      <p className="mt-2 h-5 text-sm text-gray-700" role="status">
         {pending ? "Wird gespeichert …" : status === "saved" ? "Gespeichert." : status === "error" ? "Das hat nicht geklappt." : ""}
       </p>
     </div>
@@ -49,14 +49,14 @@ export function DeleteAccount() {
   }
 
   return (
-    <div className="rounded-2xl border border-berry/40 bg-white px-5 py-4">
+    <div className="rounded-2xl border border-red-200 bg-white px-5 py-4">
       <p className="font-medium">Bist du sicher?</p>
-      <p className="mt-2 text-sm leading-relaxed text-muted">
+      <p className="mt-2 text-sm leading-relaxed text-gray-700">
         Dein Konto, deine Einstellungen, alle Notizen, Ergebnisse und dein Feedback werden
         endgültig gelöscht. Das lässt sich nicht rückgängig machen.
       </p>
       {error && (
-        <p className="mt-3 text-sm text-berry" role="alert">
+        <p className="mt-3 text-sm text-tanne" role="alert">
           Das Löschen hat nicht geklappt. Bitte versuch es noch einmal.
         </p>
       )}
