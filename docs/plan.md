@@ -8,12 +8,14 @@ einem Commit und einem Push, den Vercel automatisch veröffentlicht.
 Enthalten:
 - Anmeldung per Magic Link (kein Passwort)
 - Modus-Auswahl: Beziehung zu mir selbst oder zu meinem Partner
-- Eine Frage pro Tag aus 30 Fragen pro Modus (60 gesamt), Kategorien in zufälliger
-  Reihenfolge, letzte Frage ist ein Rückblick
-- Hilfe-Button mit festem Tipp zu jeder Frage
+- Eine Frage pro Tag aus 30 Fragen pro Modus (60 gesamt). Selbstmodus als Spirale: Einstieg, vier Runden mit sieben Themen
+  in wachsender Tiefe, Gesamtrückblick (siehe supabase/seed/questions.md). Partnermodus: Kategorien in zufälliger Reihenfolge,
+  letzte Frage ist ein Rückblick
+- Hilfe-Buttons: fester Tipp zu jeder Frage; im Selbstmodus zusätzlich bis zu drei Impulse (Reflexionsfragen)
 - Freitext für Selbstklärung und optionales Ergebnisfeld, standardmäßig privat
 - Partnermodus: Frage teilen (nur die Frage, ohne App-Zugang für den Partner)
-- Feedback nach der Frage, nach dem Gespräch (Partnermodus), nach dem Selbstgespräch (Selbstmodus)
+- Rückmeldung nach jeder Frage in höchstens zehn Sekunden (Klarheit 1 bis 5, optional ein Satz), Runden-Check nach jeder Runde,
+  Feedback nach dem Gespräch (Partnermodus), drei Selbsteinschätzungen Start/Halbzeit/Ende (Selbstmodus), siehe docs/feedback.md
 - Fragen überspringen mit Grund, übersprungene Fragen kommen später wieder
 - Rhythmus: täglich, alle 2 Tage, 3-mal pro Woche, wöchentlich
 - Hilfeseite bei ernsten Themen
@@ -27,17 +29,19 @@ Push-Benachrichtigungen, native App, weitere Modi.
 |---|---|---|
 | profiles | Einstellungen | user_id, rhythm, created_at |
 | relationships | gewählter Modus | id, user_id, mode (self/partner) |
-| questions | feste Fragen und Tipps | id, mode, category, text, tip, position |
-| user_questions | gezeigte Fragen | id, user_id, question_id, status (offen/beantwortet/übersprungen), skip_reason, shown_at |
-| reflections | Selbstklärung und Ergebnis | id, user_question_id, note, result, result_shared |
-| feedback | alle Feedbackarten | id, user_question_id, type (frage/gespraech/selbst), answers (JSON), created_at |
+| questions | feste Fragen, Tipps, Impulse | id, mode, category (bei Selbst: Thema), text, tip, position, round (0 bis 5), depth (Wahrnehmen/Verstehen/Entscheiden/Handeln/Einstieg/Rückblick), impulses (text[], bis zu 3) |
+| user_questions | gezeigte Fragen | id, user_id, question_id, status (offen/beantwortet/übersprungen), skip_reason, shown_at, clarity (1 bis 5, optional), tip_opened, impulses_opened |
+| reflections | Selbstklärung und Ergebnis | id, user_question_id, note, result, result_shared, insight (ein Satz, optional), intention (Vornahme bei Stufe Handeln, optional) |
+| feedback | alle Feedbackarten | id, user_question_id, type (frage/gespraech/selbst/runde), answers (JSON), created_at |
+| assessments | Selbsteinschätzungen | id, user_id, kind (start/halbzeit/ende), answers (JSON, 7 Aussagen und 12 SCS-Aussagen), created_at, unique (user_id, kind) |
 
 `questions` ist für alle lesbar, aber nur per Migration änderbar. Alle anderen
 Tabellen sind nur für die eigene user_id les- und schreibbar.
 
-Fragenauswahl: Pro Modus werden die Kategorien zufällig gemischt, übersprungene Fragen
-kommen nach einigen Tagen wieder, die Rückblick-Frage steht am Ende der 30. Der Rhythmus
-bestimmt, wann die nächste Frage erscheint.
+Fragenauswahl Selbstmodus (Spirale): Frage 1 zuerst, Frage 30 zuletzt, dazwischen die Runden 1 bis 4 in dieser Reihenfolge.
+In jeder Runde wird die Reihenfolge der sieben Themen pro Nutzer*in einmal zufällig bestimmt und gespeichert. Die nächste
+Stufe eines Themas erscheint erst nach der vorherigen. Übersprungene Fragen kommen höchstens zweimal wieder.
+Fragenauswahl Partnermodus: Kategorien zufällig gemischt, Rückblick am Ende. Der Rhythmus bestimmt, wann die nächste Frage erscheint.
 
 ## Meilensteine
 | Nr. | Meilenstein | Abnahme |
@@ -53,6 +57,9 @@ bestimmt, wann die nächste Frage erscheint.
 | 8 | Verlauf und Einstellungen: bisherige Fragen, Rhythmus ändern, Konto und Daten löschen | Datenlöschung entfernt alle eigenen Zeilen |
 | 9 | Schutz und Recht: Hilfeseite, sanfte Hinweise nach mehrfachem Überspringen, Impressum, Datenschutz, Einwilligung | Hilfeseite von jeder Seite erreichbar |
 | 10 | Test: Ablauf mit zwei Testkonten, Fehlerliste, kurze Anleitung für Freunde | Kein Datenzugriff über Kontengrenzen, Mobilansicht ohne Layoutfehler |
+| S1 | Spirale im Selbstmodus: neue Migration (nie eine bestehende ändern) mit den Spalten round, depth, impulses in questions und den neuen 30 Selbstfragen aus supabase/seed/questions.md (Update nach Position, keine neuen IDs); neue Fragenauswahl mit Runden und gespeicherter Themen-Reihenfolge | Eine neue Testnutzerin sieht Frage 1, dann die sieben Themen der Runde 1 auf Stufe Wahrnehmen, dann Runde 2; Frage 30 kommt zuletzt; Partnermodus unverändert |
+| S2 | Impulse und schlanke Rückmeldung: Impulse-Pille neben dem Tipp, Klarheit 1 bis 5 mit optionalem Satz, Feld "Was nehme ich mir vor?" bei Stufe Handeln, Runden-Check nach Frage 8, 15, 22, 29, bisherige Feedback-Fragen nach der Frage entfernt | Rückmeldung nach einer Frage dauert höchstens zehn Sekunden; Impulse sind zugeklappt, bis man sie öffnet; Runden-Check erscheint einmal pro Runde |
+| S3 | Selbsteinschätzungen: sieben Aussagen und SCS-Kurzform zu Start, Halbzeit und Ende, Verlaufsseite mit Veränderung gegenüber dem Start und mit Klarheitsverlauf pro Thema, eigene Einwilligung | Keine Normwerte und keine Bewertung auf dem Bildschirm; Löschung des Kontos entfernt auch die Messungen; Hinweis "Selbsteinschätzung, keine Diagnose" sichtbar |
 
 Faustregel: Dauert ein Meilenstein länger als einen Tag, in zwei Teile teilen. Vor jedem
 Meilenstein kurz sagen, was passiert; danach die Abnahmekriterien selbst prüfen.

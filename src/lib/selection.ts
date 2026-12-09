@@ -247,3 +247,57 @@ export function needsCheckIn(history: HistoryItem[]): boolean {
   if (events[0].h.skip_reason === "too_hard") return true;
   return events.length >= 2 && events[1].h.status === "skipped";
 }
+
+// ---------------------------------------------------------------------------
+// Self mode spiral (milestone S1)
+// ---------------------------------------------------------------------------
+
+export type SpiralQuestion = QuestionRef & { round: number | null };
+
+/** Theme order per round (1-4), chosen once per user and stored. */
+export type ThemeOrders = Record<number, string[]>;
+
+export const SPIRAL_ROUNDS = [1, 2, 3, 4] as const;
+
+/** The seven themes of a round, as found in the questions (sorted for stability). */
+export function themesOfRound(questions: SpiralQuestion[], round: number): string[] {
+  return [...new Set(questions.filter((q) => q.round === round).map((q) => q.category))].sort();
+}
+
+/** Random order of the themes for each round. `rand` returns values in [0, 1). */
+export function randomThemeOrders(questions: SpiralQuestion[], rand: () => number = Math.random): ThemeOrders {
+  const orders: ThemeOrders = {};
+  for (const round of SPIRAL_ROUNDS) {
+    const themes = themesOfRound(questions, round);
+    for (let i = themes.length - 1; i > 0; i--) {
+      const j = Math.floor(rand() * (i + 1));
+      [themes[i], themes[j]] = [themes[j], themes[i]];
+    }
+    orders[round] = themes;
+  }
+  return orders;
+}
+
+/**
+ * Spiral order for self mode: opening question (round 0) first, then rounds 1-4 in order,
+ * each round in the user's stored theme order, the review (round 5) last.
+ * Because rounds run in order, a theme's next depth always comes after the previous one.
+ */
+export function spiralOrder<T extends SpiralQuestion>(questions: T[], orders: ThemeOrders): T[] {
+  const byRound = (r: number) => questions.filter((q) => q.round === r);
+  const result: T[] = [...byRound(0).sort((a, b) => a.position - b.position)];
+  for (const round of SPIRAL_ROUNDS) {
+    const inRound = byRound(round);
+    const order = orders[round] ?? themesOfRound(questions, round);
+    const rank = (q: T) => {
+      const i = order.indexOf(q.category);
+      return i === -1 ? order.length + q.position : i;
+    };
+    result.push(...inRound.sort((a, b) => rank(a) - rank(b)));
+  }
+  result.push(...byRound(5).sort((a, b) => a.position - b.position));
+  // Questions without a round (should not happen in self mode) go before the review.
+  const rest = questions.filter((q) => q.round === null || q.round === undefined);
+  if (rest.length) result.splice(result.length - byRound(5).length, 0, ...rest);
+  return result;
+}

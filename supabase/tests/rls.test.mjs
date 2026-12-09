@@ -41,6 +41,17 @@ ok((await q("select category from questions where mode='partner' and position=30
     or text || ' ' || tip ~ 'Partner(?!\\*in)')`);
   ok(bad.length === 0, "partner questions use inclusive wording" + (bad.length ? ": " + bad.map((b) => b.position).join(",") : ""));
 }
+// Spiral (S1): self questions have rounds, depths and impulses; partner questions unchanged
+{
+  const self = await q("select position, round, depth, category, array_length(impulses, 1) n from questions where mode = 'self' order by position");
+  ok(self.length === 30 && self.every((r) => r.round !== null && r.depth !== null), "all self questions have round and depth");
+  ok(self[0].round === 0 && self[0].depth === "Einstieg" && self[29].round === 5 && self[29].category === "Rückblick", "Q1 is round 0, Q30 is the review in round 5");
+  ok(self.every((r) => r.n === 3), "each self question has three impulses");
+  const partner = await q("select count(*)::int c from questions where mode = 'partner' and round is null and depth is null and impulses = '{}'");
+  ok(partner[0].c === 30, "partner questions have no round, depth or impulses");
+  ok((await q("select text from questions where mode = 'partner' and position = 2"))[0].text === "Wie fühle ich mich gerade im gemeinsamen Alltag?", "partner texts unchanged");
+  ok((await q("select max(id)::int m from questions"))[0].m === 60, "no new question ids");
+}
 // Anon: questions readable, user tables not
 await as("anon", null, async () => {
   ok(!!(await err("select public.owns_user_question(gen_random_uuid())")), "anon cannot call RLS helper");
@@ -107,6 +118,17 @@ await as("authenticated", B, async () => {
 await as("authenticated", A, async () => {
   ok((await q("select mode from relationships"))[0].mode === "self", "A's mode unchanged");
 });
+// theme_orders: own rows only
+await as("authenticated", A, async () => {
+  await q(`insert into theme_orders (user_id, round, themes) values ('${A}', 1, array['Werte','Energie'])`);
+  ok(!!(await err(`insert into theme_orders (user_id, round, themes) values ('${B}', 1, array['x'])`)), "A cannot store theme order for B");
+});
+await as("authenticated", B, async () => {
+  ok((await q("select count(*)::int c from theme_orders"))[0].c === 0, "B sees no theme orders of A");
+});
+await as("anon", null, async () => {
+  ok(!!(await err("select * from theme_orders")), "anon cannot read theme_orders");
+});
 // Account deletion via delete_my_account(): removes all own rows, nothing of others
 await as("anon", null, async () => {
   ok(!!(await err("select public.delete_my_account()")), "anon cannot call delete_my_account");
@@ -118,7 +140,7 @@ await as("authenticated", A, async () => {
   await q("select public.delete_my_account()");
 });
 ok((await q(`select count(*)::int c from auth.users where id = '${A}'`))[0].c === 0, "A's account deleted");
-for (const t of ["profiles", "relationships", "user_questions", "reflections", "feedback"]) {
+for (const t of ["profiles", "relationships", "user_questions", "reflections", "feedback", "theme_orders"]) {
   const left = (await q(`select count(*)::int c from ${t} t ${
     t === "reflections" || t === "feedback" ? "" : `where t.user_id = '${A}'`
   }`))[0].c;

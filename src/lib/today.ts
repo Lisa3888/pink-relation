@@ -1,9 +1,26 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Mode, Rhythm } from "./constants";
-import { decideToday, needsCheckIn, orderQuestions, type HistoryItem } from "./selection";
+import {
+  decideToday,
+  needsCheckIn,
+  orderQuestions,
+  randomThemeOrders,
+  spiralOrder,
+  type HistoryItem,
+  type ThemeOrders,
+} from "./selection";
 
-export type Question = { id: number; category: string; text: string; tip: string; position: number };
+export type Question = {
+  id: number;
+  category: string;
+  text: string;
+  tip: string;
+  position: number;
+  round: number | null;
+  depth: string | null;
+  impulses: string[];
+};
 
 export type TodayView =
   | {
@@ -37,7 +54,10 @@ export async function getToday(
   rhythm: Rhythm,
 ): Promise<TodayView> {
   const [{ data: questions, error: qErr }, { data: history, error: hErr }] = await Promise.all([
-    supabase.from("questions").select("id, category, text, tip, position").eq("mode", mode),
+    supabase
+      .from("questions")
+      .select("id, category, text, tip, position, round, depth, impulses")
+      .eq("mode", mode),
     supabase.from("user_questions").select(HISTORY_COLUMNS).eq("user_id", userId),
   ]);
   if (qErr || hErr || !questions) throw new Error("Could not load questions or history");
@@ -46,7 +66,10 @@ export async function getToday(
   // Only history for this mode's questions counts.
   const rows = (history ?? []).filter((h) => byId.has(h.question_id)) as (HistoryItem & { id: string })[];
   const decision = decideToday({
-    ordered: orderQuestions(questions as Question[], userId),
+    ordered:
+      mode === "self"
+        ? spiralOrder(questions as Question[], await getThemeOrders(supabase, userId, questions as Question[]))
+        : orderQuestions(questions as Question[], userId),
     history: rows,
     rhythm,
     now: new Date(),
@@ -81,6 +104,33 @@ export async function getToday(
     result: refl?.result ?? "",
     checkIn: needsCheckIn(rows),
   };
+}
+
+/** Loads the user's stored theme order per round, creating it once if missing. */
+async function getThemeOrders(
+  supabase: SupabaseClient,
+  userId: string,
+  questions: Question[],
+): Promise<ThemeOrders> {
+  const read = async () => {
+    const { data } = await supabase.from("theme_orders").select("round, themes").eq("user_id", userId);
+    return Object.fromEntries((data ?? []).map((r) => [r.round, r.themes as string[]])) as ThemeOrders;
+  };
+  const stored = await read();
+  const fresh = randomThemeOrders(questions);
+  const missing = Object.keys(fresh)
+    .map(Number)
+    .filter((round) => !stored[round]);
+  if (!missing.length) return stored;
+
+  // ignoreDuplicates: a parallel request may have stored the order already; the first one wins.
+  await supabase.from("theme_orders").upsert(
+    missing.map((round) => ({ user_id: userId, round, themes: fresh[round] })),
+    { onConflict: "user_id,round", ignoreDuplicates: true },
+  );
+  const after = await read();
+  for (const round of missing) after[round] ??= fresh[round];
+  return after;
 }
 
 async function loadLast(

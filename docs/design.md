@@ -76,9 +76,12 @@ Unter `src/components/`. Eigenschaften statt `className`-Überschreibung für Gr
 
 **Heute (Frage des Tages):** eine Frage pro Bildschirm, viel Ruhe, kein Spielcharakter.
 Reihenfolge in einer weißen Karte: Eyebrow "Frage 3 von 30", Frage in Fraunces, darunter eine Reihe mit
-Tipp-Pille (`leise`, klappt den Tipp darunter auf) und Hauptbutton "Antwort notieren".
+Tipp-Pille und Impulse-Pille (beide `leise`; klappen den Tipp bzw. die bis zu drei Impulse als kurze Liste darunter auf) und Hauptbutton "Antwort notieren".
 Darunter das optionale Ergebnisfeld und "Überspringen" als `text`-Button.
 Der Tipp klappt an Ort und Stelle auf, kein neuer Bildschirm.
+Nach der Antwort erscheint die Rückmeldung bewusst kleiner als die Frage: eine Reihe aus fünf Feldern (1 bis 5, je mindestens 44 px breit)
+unter der Überschrift "Wie klar ist mir das Thema gerade?", danach optional ein einzeiliges Feld "Was ist mir klar geworden?".
+Keine weiteren Pflichtfelder auf diesem Bildschirm.
 
 **Untere Navigation:** vier beschriftete Einträge ohne Mittelknopf: Heute, Verlauf, Hilfe, Einstellungen.
 Aktiver Eintrag in `salbei`, inaktive in `text-gray-500`. Weiße Leiste mit `border-t border-gray-100`.

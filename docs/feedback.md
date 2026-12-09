@@ -1,14 +1,40 @@
-# Prototyp: Feedback und Überspringen
+# Prototyp: Rückmeldung, Impulse und Überspringen
 
-Nach jeder Frage und nach einem möglichen Gespräch gibt die Person ein kurzes, privates Feedback. Alle Formulierungen sind aus ihrer Sicht geschrieben und dauern unter einer Minute. Das Feedback sieht nur sie selbst, es dient der Selbstreflexion und später der Auswahl passender Fragen.
+**Grundsatz:** Die Frage ist das Wichtigste auf dem Bildschirm. Die Rückmeldung danach darf nie länger sein als die Frage
+selbst: nach jeder Frage höchstens zehn Sekunden, alles Ausführlichere gibt es gesammelt nach einer Runde. Alles ist privat
+und aus der eigenen Sicht formuliert. Die Rückmeldung dient der Selbstreflexion und später der Auswahl passender Fragen.
 
-## Feedback zur Frage (immer)
+## Nach jeder Frage (beide Modi)
 
-1.  **Wie empfandest du die Frage?** Auswahl, mehrere möglich: Sie hat mich herausgefordert. Ich musste lange darüber nachdenken. Ich hatte viele unterschiedliche Gedanken. Sie ist mir leichtgefallen. Meine Antwort war für mich glasklar. Sie hat mich berührt. Sie hat mich kaum beschäftigt.
+1.  **Wie klar ist mir das Thema gerade?** Skala von 1 bis 5, ein Antippen. Freiwillig: Wer "Weiter" tippt, ohne zu wählen,
+    wird nicht aufgehalten.
 
-2.  **Wie hilfreich war der Tipp für dich?** Skala von 1 bis 5, oder: Ich habe ihn nicht genutzt.
+2.  **Was ist mir klar geworden?** Ein Satz, freiwillig. Das Feld erscheint erst nach dem Antippen der Skala und ist
+    standardmäßig zugeklappt.
 
-3.  **Möchtest du dieses Thema weiter vertiefen?** Ja, bald. Ja, aber später. Nein, für mich ist es geklärt.
+Ohne Frage an die Nutzer*in merkt sich die App nebenbei, ob der Tipp und ob die Impulse geöffnet wurden (ja oder nein, keine Inhalte).
+
+**Zusatz bei Stufe "Handeln" (Selbstmodus):** Statt weiterer Fragen gibt es ein optionales Feld "Was nehme ich mir vor?".
+Das ersetzt die frühere Frage "Hast du dir etwas vorgenommen?".
+
+## Impulse (nur Selbstmodus)
+
+Zu jeder Frage gibt es bis zu drei Impulse: zusätzliche Reflexionsfragen, die helfen, tiefer in die eigentliche Frage zu kommen.
+Sie sind freiwillig und erscheinen hinter einer zweiten Pille neben dem Tipp ("Impulse"). Aufgeklappt stehen sie als kurze Liste
+unter der Frage. Antworten gehören in dasselbe Notizfeld, es gibt kein eigenes Feld pro Impuls.
+
+## Runden-Check (nach jeder abgeschlossenen Runde, Selbstmodus)
+
+Nach Frage 8, 15, 22 und 29 erscheint einmal ein kurzer Check mit drei Fragen, unter einer Minute:
+
+1.  **Wie hast du diese Runde erlebt?** Auswahl, mehrere möglich: Sie hat mich herausgefordert. Sie ist mir leichtgefallen.
+    Sie hat mich berührt. Sie hat mich kaum beschäftigt.
+
+2.  **Wie hilfreich waren Tipps und Impulse insgesamt?** Skala von 1 bis 5, oder: Ich habe sie nicht genutzt.
+
+3.  **Welches Thema möchtest du als Nächstes vertiefen?** Auswahl aus den sieben Themen, oder: keines.
+
+Das ersetzt die frühere Einzelfrage zur Frage, zum Tipp und zum Vertiefen nach jeder Frage.
 
 ## Feedback zum Gespräch (nur Partnermodus, wenn es ein Gespräch gab)
 
@@ -20,15 +46,43 @@ Nach jeder Frage und nach einem möglichen Gespräch gibt die Person ein kurzes,
 
 4.  **Was nimmst du aus dem Gespräch mit?** Freitext, optional. Das ist das Ergebnis des Gesprächs und bleibt privat, außer die Person teilt es freiwillig.
 
-## Feedback nach dem Selbstdialog (nur Selbstmodus)
+## Messungen (Selbstmodus: Start, Halbzeit, Ende)
 
-1.  **Hat dir das Ergebnis etwas gebracht?** Skala von 1 bis 5.
+Drei kurze Selbsteinschätzungen, jeweils unter drei Minuten: vor der ersten Frage, nach Frage 15 und nach Frage 30. Sie zeigen
+Veränderung, keine Diagnose.
 
-2.  **Hast du dir etwas vorgenommen?** Ja, und zwar: Freitext, optional. Oder: Nein.
+**1. Sieben Aussagen** (eine je Thema), Skala 1 "stimmt gar nicht" bis 5 "stimmt völlig":
+
+  - Wahrnehmen: Ich merke früh, wie es mir gerade geht.
+  - Bedürfnisse: Ich weiß, was ich im Moment brauche.
+  - Grenzen: Ich sage Nein, wenn ich Nein meine.
+  - Selbstmitgefühl: Ich gehe freundlich mit mir um, wenn etwas schiefgeht.
+  - Wertschätzung: Ich sehe, was ich gut mache.
+  - Energie: Ich tue regelmäßig etwas, das mir Kraft gibt.
+  - Werte: Mein Alltag passt zu dem, was mir wichtig ist.
+
+Diese Aussagen sind eigene Formulierungen und nicht wissenschaftlich validiert. In der App heißen sie "Selbsteinschätzung",
+nie "Test".
+
+**2. Self-Compassion Scale, Kurzform (12 Aussagen), nur Gesamtwert.** Die Aussagen werden aus der offiziellen Vorlage der
+Autorin übernommen, nicht aus dem Gedächtnis: https://self-compassion.org/wp-content/uploads/2021/03/SCS-SF-information.pdf
+Quellenangabe in der App und in der Datenschutzerklärung: Neff, K. D. (2003); Raes et al. (2011). Die Autorin erlaubt die Nutzung
+für jeden Zweck mit Quellenangabe. Vor dem Einbau prüfen: eine geprüfte deutsche Fassung verwenden und deren Nutzungsbedingungen klären.
+Die Teilwerte (Subskalen) werden nicht ausgewertet, weil die Kurzform dafür weniger zuverlässig ist.
+
+**Anzeige:** Nur Veränderung gegenüber der eigenen ersten Messung ("Das hat sich seit dem Start verändert"). Keine Normwerte, keine
+Grenzwerte, keine Bewertung wie "zu niedrig". Hinweis auf dem Bildschirm: Selbsteinschätzung, kein Test, keine Diagnose.
+
+**Datenschutz:** Die Antworten können als Gesundheitsdaten gelten. Eigene, ausdrückliche Einwilligung dafür, Eintrag in der
+Datenschutzerklärung, Löschung mit dem Konto. Juristisch prüfen lassen.
 
 ## Was die Antworten zeigen
 
-Die App wertet die Einordnungen später aus. Fragen, die oft als herausfordernd gelten oder bei denen die*der Partner*in als schwerer erlebt wird, markiert sie als Themen mit Vertiefungsbedarf. Fragen, die glasklar und leicht waren, gelten als geklärt und bekommen weniger Aufmerksamkeit. Mit der KI-Ausbaustufe wählt die App die nächsten Fragen danach aus. Wichtig: Die Einschätzung, wie die*der Partner*in es erlebt hat, ist nur die Wahrnehmung der Person und kein Urteil über die*den Partner*in.
+Pro Thema entsteht aus der Klarheit über die vier Stufen eine Verlaufslinie. Themen mit niedriger Klarheit oder dem Wunsch aus
+dem Runden-Check gelten als Themen mit Vertiefungsbedarf. Themen mit hoher Klarheit bekommen weniger Aufmerksamkeit. Die drei
+Messungen zeigen die Entwicklung über den gesamten Weg. Mit der KI-Ausbaustufe wählt die App die nächsten Fragen danach aus.
+Im Partnermodus ist die Einschätzung, wie die*der Partner*in es erlebt hat, nur die Wahrnehmung der Person und kein Urteil
+über die*den Partner*in.
 
 ## Frage überspringen mit Begründung
 
@@ -42,8 +96,9 @@ Jede Frage kann übersprungen werden, besonders wenn ein Thema schwer oder unang
 
   - **Behutsam nachfragen:** Wer mehrere Fragen hintereinander überspringt oder einen ernsten Grund angibt, bekommt ruhig eine Nachfrage und einen Hinweis auf passende Hilfsangebote, statt dass die App einfach weitermacht. Dazu gelten die Regeln aus dem Abschnitt Umgang mit ernsten Themen im Konzeptdokument.
 
-## Entschieden (9.12.2026)
+## Entschieden
 
-  - Eine übersprungene Frage kommt höchstens zweimal wieder, danach ruht sie.
+  - Eine übersprungene Frage kommt höchstens zweimal wieder, danach ruht sie. (9.12.2026)
 
-  - Das Feedback zur Frage erscheint jeden Tag und lässt sich mit einem Tipp schließen.
+  - Die Rückmeldung nach jeder Frage ist ein Antippen (Klarheit 1 bis 5) plus optional ein Satz. Die frühere Rückmeldung mit drei
+    Fragen nach jeder Frage ist durch den Runden-Check ersetzt. (9.12.2026, später am Tag)
