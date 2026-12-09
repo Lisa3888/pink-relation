@@ -13,9 +13,7 @@ await db.exec(`
     $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
   grant usage on schema auth, public to anon, authenticated;
   grant execute on function auth.uid() to anon, authenticated;
-  alter default privileges in schema public grant all on tables to anon, authenticated;
-  alter default privileges in schema public grant all on sequences to anon, authenticated;
-  alter default privileges in schema public grant execute on functions to anon, authenticated;
+  -- No default privileges: like current Supabase projects, tables need explicit grants.
 `);
 for (const f of fs.readdirSync(dir).sort()) {
   await db.exec(fs.readFileSync(`${dir}/${f}`, "utf8"));
@@ -38,6 +36,7 @@ ok((await q("select category from questions where mode='partner' and position=30
 
 // Anon: questions readable, user tables not
 await as("anon", null, async () => {
+  ok(!!(await err("select public.owns_user_question(gen_random_uuid())")), "anon cannot call RLS helper");
   ok((await q("select count(*)::int c from questions"))[0].c === 60, "anon can read questions");
   ok(!!(await err("select * from profiles")), "anon cannot read profiles");
   ok(!!(await err("insert into questions (mode,category,text,tip,position) values ('self','x','x','x',99)")), "anon cannot write questions");
@@ -51,7 +50,7 @@ await as("authenticated", A, async () => {
   await q(`insert into reflections (user_question_id, note) values ('${uqA}', 'geheim')`);
   await q(`insert into feedback (user_question_id, type, answers) values ('${uqA}', 'question', '{"a":1}')`);
   ok(!!(await err("insert into questions (mode,category,text,tip,position) values ('self','x','x','x',99)")), "authenticated cannot insert questions");
-  await q("update questions set text='hacked' where id=1");
+  await err("update questions set text='hacked' where id=1"); // denied or no-op
   ok((await q("select text from questions where id=1"))[0].text !== "hacked", "authenticated cannot update questions");
   ok(!!(await err(`insert into profiles (user_id) values ('${B}')`)), "A cannot create profile for B");
 });
