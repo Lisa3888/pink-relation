@@ -21,6 +21,7 @@ export default function PrivacyPage() {
         <li>Deine Einstellungen: gewählter Modus und Rhythmus.</li>
         <li>Welche Fragen dir gezeigt wurden, ob du sie beantwortet oder übersprungen hast und aus welchem Grund.</li>
         <li>Deine Gedanken, Ergebnisse und dein Feedback zu den Fragen.</li>
+        <li>Wie klar dir ein Thema nach einer Frage war (1 bis 5), deine kurzen Erkenntnisse und Vorhaben, und ob du Tipp oder Impulse geöffnet hast.</li>
         <li>Den Zeitpunkt deiner Einwilligung.</li>
       </ul>
       <p>
@@ -29,6 +30,17 @@ export default function PrivacyPage() {
         Abs. 1 lit. a und Art. 9 Abs. 2 lit. a DSGVO). Für die Anmeldung und die Funktionen der
         App verarbeiten wir deine Daten zur Erfüllung des Nutzungsvertrags (Art. 6 Abs. 1
         lit. b DSGVO).
+      </p>
+
+      <h2>Selbsteinschätzung</h2>
+      <p>
+        Im Modus „Mit mir selbst“ kannst du zu Beginn, nach 15 und nach 30 Fragen kurze Aussagen über dich
+        beantworten (sieben eigene Aussagen und die Kurzform der Self-Compassion Scale). Wir speichern deine
+        Antworten und den Zeitpunkt nur mit deiner gesonderten, ausdrücklichen Einwilligung (Art. 9 Abs. 2 lit. a
+        DSGVO), weil sie Rückschlüsse auf deine Gesundheit erlauben können. Nur du siehst sie, im Verlauf als
+        Veränderung gegenüber deiner ersten Messung. Es gibt keine Bewertung, keine Normwerte und keine Diagnose.
+        Du kannst die Einwilligung in den Einstellungen jederzeit widerrufen; dann werden alle deine
+        Selbsteinschätzungen gelöscht. Beim Löschen deines Kontos werden sie ebenfalls entfernt.
       </p>
 
       <h2>Wer deine Daten sieht</h2>

@@ -137,6 +137,20 @@ await as("authenticated", A, async () => {
 await as("authenticated", B, async () => {
   ok((await q("select clarity from user_questions where question_id = 3"))[0].clarity === 4, "A cannot change B's clarity");
 });
+// S3: assessments, own rows only
+await as("authenticated", A, async () => {
+  await q(`insert into assessments (user_id, kind, answers) values ('${A}', 'start', '{"statements":{},"scs":[]}')`);
+  ok(!!(await err(`insert into assessments (user_id, kind, answers) values ('${A}', 'start', '{}')`)), "only one assessment per kind");
+  ok(!!(await err(`insert into assessments (user_id, kind, answers) values ('${A}', 'weekly', '{}')`)), "unknown assessment kind rejected");
+  ok(!!(await err(`insert into assessments (user_id, kind, answers) values ('${B}', 'start', '{}')`)), "A cannot store an assessment for B");
+  await q(`update profiles set assessment_consent = true, assessment_consent_at = now() where user_id = '${A}'`);
+});
+await as("authenticated", B, async () => {
+  ok((await q("select count(*)::int c from assessments"))[0].c === 0, "B sees no assessments of A");
+});
+await as("anon", null, async () => {
+  ok(!!(await err("select * from assessments")), "anon cannot read assessments");
+});
 // theme_orders: own rows only
 await as("authenticated", A, async () => {
   await q(`insert into theme_orders (user_id, round, themes) values ('${A}', 1, array['Werte','Energie'])`);
@@ -163,7 +177,7 @@ await as("authenticated", A, async () => {
   await q("select public.delete_my_account()");
 });
 ok((await q(`select count(*)::int c from auth.users where id = '${A}'`))[0].c === 0, "A's account deleted");
-for (const t of ["profiles", "relationships", "user_questions", "theme_orders"]) {
+for (const t of ["profiles", "relationships", "user_questions", "theme_orders", "assessments"]) {
   const left = (await q(`select count(*)::int c from ${t} where user_id = '${A}'`))[0].c;
   ok(left === 0, `A's rows removed from ${t}`);
 }

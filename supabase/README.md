@@ -15,6 +15,7 @@ Datei in Reihenfolge einfügen und ausführen.
 - `20261210000006_neutral_partner_wording.sql` – Partnerfragen mit „Partner*in“, ohne er/ihn
 - `20261210000007_self_spiral.sql` – Selbstmodus als Spirale: Runden, Stufen, Impulse, neue 30 Selbstfragen; Tabelle `theme_orders`
 - `20261210000008_lean_feedback.sql` – Klarheit, Tipp/Impulse geöffnet, Einsicht, Vornahme; Feedbackart `round`
+- `20261210000009_assessments.sql` – Selbsteinschätzungen (Start, Halbzeit, Ende) und eigene Einwilligung
 
 ## Test
 `npm run test:db` spielt alle Migrationen in eine Postgres-Instanz im Speicher (PGlite)

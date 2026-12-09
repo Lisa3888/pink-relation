@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { ShareQuestion } from "@/components/share-question";
 import { requireUser } from "@/lib/auth";
 import type { Mode } from "@/lib/constants";
+import { getPendingAssessment } from "@/lib/assessment-server";
 import { getPendingRoundCheck } from "@/lib/round-check";
 import { getSetup } from "@/lib/setup";
 import { formatNextDue, getToday, type LastQuestion } from "@/lib/today";
@@ -29,6 +30,8 @@ export default async function TodayPage() {
         </main>
       );
     }
+    // Self-assessment at start, after 15 and after 30 questions (if consented or not asked yet).
+    if (await getPendingAssessment(supabase, userId)) redirect("/selbsteinschaetzung");
   }
 
   const today = await getToday(supabase, userId, setup.mode, setup.rhythm);

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { AssessmentSummary, ClarityByTheme } from "@/components/assessment-summary";
+import { getAssessments } from "@/lib/assessment-server";
 import { requireUser } from "@/lib/auth";
 
 export const metadata: Metadata = { title: "Verlauf · Pink Relation" };
@@ -8,11 +10,12 @@ type Row = {
   status: "open" | "answered" | "skipped";
   shown_at: string;
   answered_at: string | null;
-  questions: { text: string } | null;
+  clarity: number | null;
+  questions: { text: string; category: string; mode: string } | null;
   reflections: Reflection | Reflection[] | null;
 };
 
-type Reflection = { note: string | null; result: string | null };
+type Reflection = { note: string | null; result: string | null; insight: string | null; intention: string | null };
 
 // PostgREST returns a one-to-one embed as an object, older setups as an array.
 const one = <T,>(v: T | T[] | null): T | null => (Array.isArray(v) ? (v[0] ?? null) : v);
@@ -29,13 +32,24 @@ const formatDate = (iso: string) =>
 
 export default async function HistoryPage() {
   const { supabase, userId } = await requireUser();
-  const { data, error } = await supabase
-    .from("user_questions")
-    .select("id, status, shown_at, answered_at, questions(text), reflections(note, result)")
-    .eq("user_id", userId)
-    .order("shown_at", { ascending: false });
+  const [{ data, error }, assessments] = await Promise.all([
+    supabase
+      .from("user_questions")
+      .select("id, status, shown_at, answered_at, clarity, questions(text, category, mode), reflections(note, result, insight, intention)")
+      .eq("user_id", userId)
+      .order("shown_at", { ascending: false }),
+    getAssessments(supabase, userId),
+  ]);
 
   const rows = (data ?? []) as unknown as Row[];
+
+  // Clarity per theme (self mode), oldest first.
+  const byTheme = new Map<string, number[]>();
+  for (const r of [...rows].reverse()) {
+    if (r.questions?.mode !== "self" || r.clarity === null) continue;
+    byTheme.set(r.questions.category, [...(byTheme.get(r.questions.category) ?? []), r.clarity]);
+  }
+  const clarity = [...byTheme].map(([theme, values]) => ({ theme, values }));
 
   return (
     <main className="page">
@@ -51,7 +65,11 @@ export default async function HistoryPage() {
         <p className="mt-8 leading-relaxed text-gray-700">Hier erscheinen deine Fragen, sobald du die erste beantwortet hast.</p>
       )}
 
-      <ul className="mt-8 flex flex-col gap-3">
+      <AssessmentSummary assessments={assessments} />
+      <ClarityByTheme themes={clarity} />
+
+      {rows.length > 0 && <h2 className="mt-10 font-display text-2xl leading-snug text-tanne">Deine Fragen</h2>}
+      <ul className="mt-5 flex flex-col gap-3">
         {rows.map((r) => {
           const refl = one(r.reflections);
           return (
@@ -74,6 +92,18 @@ export default async function HistoryPage() {
                     <p className="font-medium">Dein Ergebnis</p>
                     <p className="mt-1 whitespace-pre-wrap text-gray-700">{refl?.result || "Kein Ergebnis."}</p>
                   </div>
+                  {refl?.insight && (
+                    <div>
+                      <p className="font-medium">Was dir klar geworden ist</p>
+                      <p className="mt-1 whitespace-pre-wrap text-gray-700">{refl.insight}</p>
+                    </div>
+                  )}
+                  {refl?.intention && (
+                    <div>
+                      <p className="font-medium">Was du dir vorgenommen hast</p>
+                      <p className="mt-1 whitespace-pre-wrap text-gray-700">{refl.intention}</p>
+                    </div>
+                  )}
                 </div>
               </details>
             </li>
