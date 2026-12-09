@@ -69,6 +69,17 @@ await as("authenticated", A, async () => {
   ok((await q("select count(*)::int c from user_questions"))[0].c === 1, "A's user_question not deleted by B");
   ok(!!(await err(`update user_questions set user_id='${B}' where id='${uqA}'`)), "A cannot hand a row to B");
 });
+// Daily flow: saving a note twice (upsert) and completing a question
+await as("authenticated", A, async () => {
+  await q(`insert into reflections (user_question_id, note) values ('${uqA}', 'erste Fassung') on conflict (user_question_id) do update set note = excluded.note`);
+  await q(`insert into reflections (user_question_id, note) values ('${uqA}', 'geheim') on conflict (user_question_id) do update set note = excluded.note`);
+  ok((await q("select count(*)::int c from reflections"))[0].c === 1, "note upsert keeps one reflection per question");
+  await q(`update user_questions set status = 'answered', answered_at = now() where id = '${uqA}' and status = 'open'`);
+  ok((await q("select status from user_questions"))[0].status === "answered", "A can complete own question");
+});
+await as("authenticated", B, async () => {
+  ok(!!(await err(`insert into reflections (user_question_id, note) values ('${uqA}', 'x') on conflict (user_question_id) do update set note = excluded.note`)), "B cannot upsert A's note");
+});
 // Onboarding: upsert of own settings works and persists
 await as("authenticated", B, async () => {
   for (let i = 0; i < 2; i++) {
