@@ -118,13 +118,13 @@ await as("authenticated", B, async () => {
 await as("authenticated", A, async () => {
   ok((await q("select mode from relationships"))[0].mode === "self", "A's mode unchanged");
 });
-// S2: clarity, opened markers, insight/intention, round feedback
+// S2: rating, opened markers, insight/intention, round feedback
 await as("authenticated", B, async () => {
   const uqB = (await q(`insert into user_questions (user_id, question_id) values ('${B}', 3) returning id`))[0].id;
-  await q(`update user_questions set clarity = 4, tip_opened = true, impulses_opened = true where id = '${uqB}'`);
-  const row = (await q(`select clarity, tip_opened, impulses_opened from user_questions where id = '${uqB}'`))[0];
-  ok(row.clarity === 4 && row.tip_opened && row.impulses_opened, "B saves clarity and opened markers");
-  ok(!!(await err(`update user_questions set clarity = 6 where id = '${uqB}'`)), "clarity outside 1-5 rejected");
+  await q(`update user_questions set rating = 4, tip_opened = true, impulses_opened = true where id = '${uqB}'`);
+  const row = (await q(`select rating, tip_opened, impulses_opened from user_questions where id = '${uqB}'`))[0];
+  ok(row.rating === 4 && row.tip_opened && row.impulses_opened, "B saves rating and opened markers");
+  ok(!!(await err(`update user_questions set rating = 6 where id = '${uqB}'`)), "rating outside 1-5 rejected");
   await q(`insert into reflections (user_question_id, insight, intention) values ('${uqB}', 'klar', 'morgen') on conflict (user_question_id) do update set insight = excluded.insight, intention = excluded.intention`);
   ok((await q(`select insight from reflections where user_question_id = '${uqB}'`))[0].insight === "klar", "B saves insight and intention");
   await q(`insert into feedback (user_question_id, type, answers) values ('${uqB}', 'round', '{"round":1}')`);
@@ -132,10 +132,10 @@ await as("authenticated", B, async () => {
 });
 await as("authenticated", A, async () => {
   ok((await q("select count(*)::int c from feedback where type = 'round'"))[0].c === 0, "A sees no round check of B");
-  await q(`update user_questions set clarity = 1 where user_id = '${B}'`);
+  await q(`update user_questions set rating = 1 where user_id = '${B}'`);
 });
 await as("authenticated", B, async () => {
-  ok((await q("select clarity from user_questions where question_id = 3"))[0].clarity === 4, "A cannot change B's clarity");
+  ok((await q("select rating from user_questions where question_id = 3"))[0].rating === 4, "A cannot change B's rating");
 });
 // S3: assessments, own rows only
 await as("authenticated", A, async () => {

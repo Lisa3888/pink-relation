@@ -1,0 +1,43 @@
+// Rating after each question (milestone S2, revised): wording depends on the question's depth.
+// Texts from docs/feedback.md. Values of different depths are never merged into one curve.
+
+export const STAGES = [
+  { depth: "Wahrnehmen", label: "Deutlichkeit" },
+  { depth: "Verstehen", label: "Verständnis" },
+  { depth: "Entscheiden", label: "Sicherheit" },
+  { depth: "Handeln", label: "Zuversicht" },
+] as const;
+
+const PROMPTS: Record<string, string> = {
+  Einstieg: "Wie deutlich spüre ich das gerade?",
+  Wahrnehmen: "Wie deutlich spüre ich das gerade?",
+  Verstehen: "Wie gut verstehe ich, was dahintersteckt?",
+  Entscheiden: "Wie sicher bin ich, was ich möchte?",
+  Handeln: "Wie zuversichtlich bin ich, es umzusetzen?",
+  "Rückblick": "Wie sehr spüre ich, dass sich etwas verändert hat?",
+};
+
+/** Partner questions have no depth; they keep the earlier wording. */
+export const FALLBACK_PROMPT = "Wie klar ist mir das Thema gerade?";
+
+export function ratingPrompt(depth: string | null): string {
+  return (depth && PROMPTS[depth]) || FALLBACK_PROMPT;
+}
+
+export type RatedQuestion = { theme: string; depth: string | null; rating: number | null };
+
+/**
+ * One row per theme with the rating for each of the four stages (null = not rated yet).
+ * Themes keep the order in which they first appear. Other depths (Einstieg, Rückblick) are left out.
+ */
+export function ratingsByTheme(rows: RatedQuestion[]): { theme: string; values: (number | null)[] }[] {
+  const table = new Map<string, (number | null)[]>();
+  for (const r of rows) {
+    const i = STAGES.findIndex((s) => s.depth === r.depth);
+    if (i < 0) continue;
+    const values = table.get(r.theme) ?? STAGES.map(() => null);
+    if (r.rating !== null) values[i] = r.rating;
+    table.set(r.theme, values);
+  }
+  return [...table].map(([theme, values]) => ({ theme, values }));
+}

@@ -16,6 +16,7 @@ Datei in Reihenfolge einfügen und ausführen.
 - `20261210000007_self_spiral.sql` – Selbstmodus als Spirale: Runden, Stufen, Impulse, neue 30 Selbstfragen; Tabelle `theme_orders`
 - `20261210000008_lean_feedback.sql` – Klarheit, Tipp/Impulse geöffnet, Einsicht, Vornahme; Feedbackart `round`
 - `20261210000009_assessments.sql` – Selbsteinschätzungen (Start, Halbzeit, Ende) und eigene Einwilligung
+- `20261210000010_rating.sql` – Spalte `clarity` heißt jetzt `rating` (Einschätzung je nach Stufe)
 
 ## Test
 `npm run test:db` spielt alle Migrationen in eine Postgres-Instanz im Speicher (PGlite)

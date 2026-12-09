@@ -8,7 +8,8 @@ import { ShareQuestion } from "@/components/share-question";
 import type { Mode } from "@/lib/constants";
 import { OptionButton } from "@/components/options";
 import { SKIP_REASONS, type SkipReason } from "@/lib/feedback";
-import { completeQuestion, markOpened, saveClarity, saveReflection, skipQuestion } from "./actions";
+import { ratingPrompt } from "@/lib/rating";
+import { completeQuestion, markOpened, saveRating, saveReflection, skipQuestion } from "./actions";
 
 type Props = {
   userQuestionId: string;
@@ -25,8 +26,8 @@ const RESULT_PROMPT: Record<Mode, string> = {
 
 export function QuestionFlow({ userQuestionId, mode, question, initialNote, initialResult }: Props) {
   const router = useRouter();
-  const [step, setStep] = useState<"question" | "result" | "skip" | "clarity">("question");
-  const [clarity, setClarity] = useState<number | null>(null);
+  const [step, setStep] = useState<"question" | "result" | "skip" | "rating">("question");
+  const [rating, setRating] = useState<number | null>(null);
   const [insight, setInsight] = useState("");
   const [intention, setIntention] = useState("");
   const [reason, setReason] = useState<SkipReason | null>(null);
@@ -51,7 +52,7 @@ export function QuestionFlow({ userQuestionId, mode, question, initialNote, init
     setError(null);
     startTransition(async () => {
       const r = await completeQuestion({ userQuestionId, note, result });
-      if (r.ok) setStep("clarity");
+      if (r.ok) setStep("rating");
       else fail();
     });
   }
@@ -60,29 +61,30 @@ export function QuestionFlow({ userQuestionId, mode, question, initialNote, init
     setError(null);
     startTransition(async () => {
       // Optional: tapping "Weiter" without choosing is fine.
-      if (clarity !== null || insight || intention) {
-        const r = await saveClarity({ userQuestionId, clarity, insight, intention });
+      if (rating !== null || insight || intention) {
+        const r = await saveRating({ userQuestionId, rating, insight, intention });
         if (!r.ok) return fail();
       }
       router.refresh();
     });
   }
 
-  if (step === "clarity") {
+  if (step === "rating") {
+    const prompt = ratingPrompt(question.depth);
     return (
       <section className="flex flex-1 flex-col">
         <p className="text-sm font-medium text-tanne">Danke für deine Zeit.</p>
-        <p className="mt-6 text-base font-medium">Wie klar ist mir das Thema gerade?</p>
-        <div role="radiogroup" aria-label="Klarheit von 1 bis 5" className="mt-3 flex gap-2">
+        <p className="mt-6 text-base font-medium">{prompt}</p>
+        <div role="radiogroup" aria-label={`${prompt} 1 bis 5`} className="mt-3 flex gap-2">
           {[1, 2, 3, 4, 5].map((n) => (
             <button
               key={n}
               type="button"
               role="radio"
-              aria-checked={clarity === n}
-              onClick={() => setClarity(n)}
+              aria-checked={rating === n}
+              onClick={() => setRating(n)}
               className={`h-12 min-w-11 flex-1 rounded-xl border text-base ${
-                clarity === n ? "border-salbei bg-salbei-leise font-semibold text-tanne" : "border-gray-200 bg-white"
+                rating === n ? "border-salbei bg-salbei-leise font-semibold text-tanne" : "border-gray-200 bg-white"
               }`}
             >
               {n}
@@ -90,10 +92,10 @@ export function QuestionFlow({ userQuestionId, mode, question, initialNote, init
           ))}
         </div>
         <div className="mt-2 flex justify-between text-xs text-gray-500">
-          <span>noch unklar</span>
-          <span>ganz klar</span>
+          <span>wenig</span>
+          <span>sehr</span>
         </div>
-        {clarity !== null && (
+        {rating !== null && (
           <>
             <label htmlFor="insight" className="mt-6 text-sm font-medium">
               Was ist mir klar geworden? <span className="font-normal text-gray-500">(freiwillig)</span>

@@ -114,21 +114,21 @@ export async function saveFeedback(input: {
 // Lean feedback after each question (S2)
 // ---------------------------------------------------------------------------
 
-/** Clarity 1-5 (optional), one sentence (optional), intention at depth "Handeln" (optional). */
-export async function saveClarity(input: {
+/** Rating 1-5 (optional, meaning depends on depth), one sentence (optional), intention at "Handeln" (optional). */
+export async function saveRating(input: {
   userQuestionId: string;
-  clarity: number | null;
+  rating: number | null;
   insight?: string;
   intention?: string;
 }): Promise<Result> {
-  const clarity =
-    typeof input.clarity === "number" && Number.isInteger(input.clarity) && input.clarity >= 1 && input.clarity <= 5
-      ? input.clarity
+  const rating =
+    typeof input.rating === "number" && Number.isInteger(input.rating) && input.rating >= 1 && input.rating <= 5
+      ? input.rating
       : null;
   const { supabase } = await requireUser();
   const { error: uqError } = await supabase
     .from("user_questions")
-    .update({ clarity })
+    .update({ rating })
     .eq("id", input.userQuestionId);
   if (uqError) return { ok: false };
 

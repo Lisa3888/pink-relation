@@ -1,5 +1,6 @@
 import { formatChange, KIND_LABEL, NOT_A_DIAGNOSIS, SCS_SOURCE, scsTotal, STATEMENTS } from "@/lib/assessment";
 import type { StoredAssessment } from "@/lib/assessment-server";
+import { STAGES } from "@/lib/rating";
 
 const ORDER = { start: 0, midpoint: 1, end: 2 } as const;
 const num = (v: number) => (Math.round(v * 10) / 10).toLocaleString("de-DE");
@@ -46,23 +47,38 @@ export function AssessmentSummary({ assessments }: { assessments: StoredAssessme
   );
 }
 
-/** Clarity (1-5) per theme in the order the questions came. */
-export function ClarityByTheme({ themes }: { themes: { theme: string; values: number[] }[] }) {
-  if (!themes.length) return null;
+/** Per theme the four stage ratings side by side. Only the same stage is comparable across themes. */
+export function RatingsByTheme({ themes, review }: { themes: { theme: string; values: (number | null)[] }[]; review: number | null }) {
+  if (!themes.some((t) => t.values.some((v) => v !== null)) && review === null) return null;
   return (
     <section className="mt-10">
-      <h2 className="font-display text-2xl leading-snug text-tanne">Klarheit pro Thema</h2>
+      <h2 className="font-display text-2xl leading-snug text-tanne">Deine Einschätzungen pro Thema</h2>
       <p className="mt-2 text-sm leading-relaxed text-gray-700">
-        Wie klar dir das Thema nach jeder Frage war, von 1 bis 5, in der Reihenfolge deiner Fragen.
+        Nach jeder Frage hast du eingeschätzt, wie es dir mit dem Thema gerade geht, von 1 bis 5. Jede Stufe fragt etwas
+        anderes, deshalb lassen sich nur die Werte derselben Stufe über die Themen hinweg vergleichen.
       </p>
-      <ul className="mt-5 flex flex-col gap-2">
+      <ul className="mt-5 flex flex-col gap-3">
         {themes.map((t) => (
-          <li key={t.theme} className="flex items-baseline justify-between gap-4 rounded-2xl border border-gray-100 bg-white px-5 py-3 text-sm">
-            <span>{t.theme}</span>
-            <span className="font-medium text-tanne">{t.values.join(" → ")}</span>
+          <li key={t.theme} className="rounded-2xl border border-gray-100 bg-white px-4 py-4">
+            <p className="text-sm font-medium">{t.theme}</p>
+            <dl className="mt-3 grid grid-cols-2 gap-x-6 gap-y-2 text-sm">
+              {t.values.map((v, i) => (
+                <div key={STAGES[i].depth} className="flex items-baseline justify-between gap-2">
+                  <dt className="text-gray-600">{STAGES[i].label}</dt>
+                  <dd className="font-medium text-tanne">
+                    {v ?? <span className="font-normal text-gray-400" aria-label="noch offen">–</span>}
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </li>
         ))}
       </ul>
+      {review !== null && (
+        <p className="mt-4 text-sm leading-relaxed text-gray-700">
+          Rückblick, „Wie sehr spüre ich, dass sich etwas verändert hat?“: <span className="font-medium text-tanne">{review}</span>
+        </p>
+      )}
     </section>
   );
 }

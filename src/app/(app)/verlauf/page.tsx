@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { AssessmentSummary, ClarityByTheme } from "@/components/assessment-summary";
+import { AssessmentSummary, RatingsByTheme } from "@/components/assessment-summary";
 import { getAssessments } from "@/lib/assessment-server";
 import { requireUser } from "@/lib/auth";
+import { ratingsByTheme } from "@/lib/rating";
 
 export const metadata: Metadata = { title: "Verlauf · Pink Relation" };
 
@@ -10,8 +11,8 @@ type Row = {
   status: "open" | "answered" | "skipped";
   shown_at: string;
   answered_at: string | null;
-  clarity: number | null;
-  questions: { text: string; category: string; mode: string } | null;
+  rating: number | null;
+  questions: { text: string; category: string; mode: string; depth: string | null; position: number } | null;
   reflections: Reflection | Reflection[] | null;
 };
 
@@ -35,7 +36,7 @@ export default async function HistoryPage() {
   const [{ data, error }, assessments] = await Promise.all([
     supabase
       .from("user_questions")
-      .select("id, status, shown_at, answered_at, clarity, questions(text, category, mode), reflections(note, result, insight, intention)")
+      .select("id, status, shown_at, answered_at, rating, questions(text, category, mode, depth, position), reflections(note, result, insight, intention)")
       .eq("user_id", userId)
       .order("shown_at", { ascending: false }),
     getAssessments(supabase, userId),
@@ -43,13 +44,12 @@ export default async function HistoryPage() {
 
   const rows = (data ?? []) as unknown as Row[];
 
-  // Clarity per theme (self mode), oldest first.
-  const byTheme = new Map<string, number[]>();
-  for (const r of [...rows].reverse()) {
-    if (r.questions?.mode !== "self" || r.clarity === null) continue;
-    byTheme.set(r.questions.category, [...(byTheme.get(r.questions.category) ?? []), r.clarity]);
-  }
-  const clarity = [...byTheme].map(([theme, values]) => ({ theme, values }));
+  // Stage ratings per theme (self mode), in the order the themes came.
+  const self = [...rows].reverse().filter((r) => r.questions?.mode === "self");
+  const ratings = ratingsByTheme(
+    self.map((r) => ({ theme: r.questions!.category, depth: r.questions!.depth, rating: r.rating })),
+  );
+  const review = self.find((r) => r.questions!.depth === "Rückblick")?.rating ?? null;
 
   return (
     <main className="page">
@@ -66,7 +66,7 @@ export default async function HistoryPage() {
       )}
 
       <AssessmentSummary assessments={assessments} />
-      <ClarityByTheme themes={clarity} />
+      <RatingsByTheme themes={ratings} review={review} />
 
       {rows.length > 0 && <h2 className="mt-10 font-display text-2xl leading-snug text-tanne">Deine Fragen</h2>}
       <ul className="mt-5 flex flex-col gap-3">
