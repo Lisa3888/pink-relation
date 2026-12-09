@@ -1,0 +1,16 @@
+# Datenbank
+
+## Migrationen
+`migrations/` enthält alle Änderungen in Reihenfolge. Bereits angewendete Migrationen
+werden nie geändert; jede Änderung kommt als neue Datei dazu.
+
+Anwenden (ohne Supabase-CLI): im Supabase-Dashboard unter **SQL Editor** jede neue
+Datei in Reihenfolge einfügen und ausführen.
+
+- `20261209000001_initial_schema.sql` – Tabellen, Typen, Row Level Security
+- `20261209000002_seed_questions.sql` – 60 Fragen mit Tipps (aus `seed/questions.md`)
+
+## Test
+`npm run test:db` spielt alle Migrationen in eine Postgres-Instanz im Speicher (PGlite)
+ein und prüft, dass zwei Testkonten gegenseitig keine Daten sehen und `questions`
+lesbar, aber nicht änderbar ist.

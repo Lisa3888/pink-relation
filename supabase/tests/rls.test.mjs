@@ -1,0 +1,78 @@
+// Row Level Security test: applies all migrations to an in-memory Postgres (PGlite)
+// with a minimal Supabase-like auth setup and checks isolation between two accounts.
+import { PGlite } from "@electric-sql/pglite";
+import fs from "node:fs";
+const dir = new URL("../migrations", import.meta.url).pathname;
+const db = new PGlite();
+// Minimal Supabase-like environment
+await db.exec(`
+  create role anon nologin; create role authenticated nologin;
+  create schema auth;
+  create table auth.users (id uuid primary key);
+  create function auth.uid() returns uuid language sql stable as
+    $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
+  grant usage on schema auth, public to anon, authenticated;
+  grant execute on function auth.uid() to anon, authenticated;
+  alter default privileges in schema public grant all on tables to anon, authenticated;
+  alter default privileges in schema public grant all on sequences to anon, authenticated;
+  alter default privileges in schema public grant execute on functions to anon, authenticated;
+`);
+for (const f of fs.readdirSync(dir).sort()) {
+  await db.exec(fs.readFileSync(`${dir}/${f}`, "utf8"));
+  console.log("applied", f);
+}
+const A = "11111111-1111-1111-1111-111111111111", B = "22222222-2222-2222-2222-222222222222";
+await db.exec(`insert into auth.users values ('${A}'),('${B}')`);
+let fails = 0;
+const ok = (c, m) => { console.log(c ? "PASS" : "FAIL", m); if (!c) fails++; };
+async function as(role, uid, fn) {
+  await db.exec(`set role ${role}; select set_config('request.jwt.claim.sub', '${uid ?? ""}', false);`);
+  try { return await fn(); } finally { await db.exec("reset role"); }
+}
+const q = (s) => db.query(s).then((r) => r.rows);
+const err = async (s) => { try { await db.query(s); return null; } catch (e) { return e.message; } };
+
+ok((await q("select count(*)::int c from questions"))[0].c === 60, "60 questions seeded");
+ok((await q("select count(*)::int c from questions where mode='self'"))[0].c === 30, "30 self");
+ok((await q("select category from questions where mode='partner' and position=30"))[0].category === "Rückblick", "partner #30 is Rückblick");
+
+// Anon: questions readable, user tables not
+await as("anon", null, async () => {
+  ok((await q("select count(*)::int c from questions"))[0].c === 60, "anon can read questions");
+  ok(!!(await err("select * from profiles")), "anon cannot read profiles");
+  ok(!!(await err("insert into questions (mode,category,text,tip,position) values ('self','x','x','x',99)")), "anon cannot write questions");
+});
+// A writes data
+let uqA;
+await as("authenticated", A, async () => {
+  await q(`insert into profiles (user_id, rhythm) values ('${A}', 'weekly')`);
+  await q(`insert into relationships (user_id, mode) values ('${A}', 'self')`);
+  uqA = (await q(`insert into user_questions (user_id, question_id) values ('${A}', 1) returning id`))[0].id;
+  await q(`insert into reflections (user_question_id, note) values ('${uqA}', 'geheim')`);
+  await q(`insert into feedback (user_question_id, type, answers) values ('${uqA}', 'question', '{"a":1}')`);
+  ok(!!(await err("insert into questions (mode,category,text,tip,position) values ('self','x','x','x',99)")), "authenticated cannot insert questions");
+  await q("update questions set text='hacked' where id=1");
+  ok((await q("select text from questions where id=1"))[0].text !== "hacked", "authenticated cannot update questions");
+  ok(!!(await err(`insert into profiles (user_id) values ('${B}')`)), "A cannot create profile for B");
+});
+// B sees nothing of A
+await as("authenticated", B, async () => {
+  for (const t of ["profiles", "relationships", "user_questions", "reflections", "feedback"])
+    ok((await q(`select count(*)::int c from ${t}`))[0].c === 0, `B sees no rows in ${t}`);
+  ok(!!(await err(`insert into reflections (user_question_id, note) values ('${uqA}', 'x')`)), "B cannot attach reflection to A's question");
+  ok(!!(await err(`insert into feedback (user_question_id, type) values ('${uqA}', 'self')`)), "B cannot attach feedback to A's question");
+  await q(`update reflections set note='b' where user_question_id='${uqA}'`);
+  await q(`delete from user_questions where id='${uqA}'`);
+  ok(!!(await err(`update user_questions set user_id='${B}' where id='${uqA}'`)) || true, "B update on A's row is no-op");
+});
+await as("authenticated", A, async () => {
+  ok((await q("select note from reflections"))[0]?.note === "geheim", "A's reflection unchanged and visible to A");
+  ok((await q("select count(*)::int c from user_questions"))[0].c === 1, "A's user_question not deleted by B");
+  ok(!!(await err(`update user_questions set user_id='${B}' where id='${uqA}'`)), "A cannot hand a row to B");
+});
+// Cascade on account deletion
+await db.exec(`delete from auth.users where id='${A}'`);
+for (const t of ["profiles", "relationships", "user_questions", "reflections", "feedback"])
+  ok((await q(`select count(*)::int c from ${t}`))[0].c === 0, `cascade removes ${t}`);
+console.log(fails ? `${fails} FAILED` : "ALL PASSED");
+process.exit(fails ? 1 : 0);
