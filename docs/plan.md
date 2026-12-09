@@ -57,6 +57,11 @@ bestimmt, wann die nächste Frage erscheint.
 Faustregel: Dauert ein Meilenstein länger als einen Tag, in zwei Teile teilen. Vor jedem
 Meilenstein kurz sagen, was passiert; danach die Abnahmekriterien selbst prüfen.
 
+## Offen vor der öffentlichen Nutzung
+- Namen "Pink Relation" im Markenregister prüfen (DPMA, EUIPO), bevor die App öffentlich genutzt wird.
+- Impressum und Datenschutzerklärung vervollständigen und prüfen lassen, Nummern auf der Hilfeseite prüfen.
+- Mailversand mit eigener Domain statt Gmail (siehe docs/supabase-mail.md).
+
 ## Ordnerstruktur (Ziel)
 ```
 src/app/(auth)/login, onboarding, heute, verlauf, hilfe, einstellungen, impressum, datenschutz
