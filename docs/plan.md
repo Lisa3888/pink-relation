@@ -68,6 +68,7 @@ Meilenstein kurz sagen, was passiert; danach die Abnahmekriterien selbst prüfen
 - Namen "Pink Relation" im Markenregister prüfen (DPMA, EUIPO), bevor die App öffentlich genutzt wird.
 - Impressum und Datenschutzerklärung vervollständigen und prüfen lassen, Nummern auf der Hilfeseite prüfen.
 - Mailversand mit eigener Domain statt Gmail (siehe docs/supabase-mail.md).
+- Nutzungsbedingungen der deutschen SCS-Fassung klären (siehe docs/scs-sf-de.md).
 
 ## Ordnerstruktur (Ziel)
 ```
