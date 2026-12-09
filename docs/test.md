@@ -33,7 +33,7 @@ Konto A auf dem Laptop, Konto B auf dem Handy. Zwei verschiedene E-Mail-Adressen
 ## Fehlerliste und offene Punkte
 | Nr. | Punkt | Status |
 |---|---|---|
-| 1 | Supabase sendet mit dem eingebauten Mailversand nur wenige E-Mails pro Stunde. Für den Test mit Freunden eigenes SMTP einrichten (Authentication → Emails → SMTP). | offen (Lisa) |
+| 1 | Supabase sendet mit dem eingebauten Mailversand nur wenige E-Mails pro Stunde. Für den Test mit Freunden eigenes SMTP einrichten: Gmail mit App-Passwort, siehe `docs/supabase-mail.md`. | offen (Lisa) |
 | 2 | Magic Link auf anderem Gerät öffnen klappt erst nach Anpassung der E-Mail-Vorlage (siehe README). | offen (Lisa) |
 | 3 | Migrationen 4 und 5 müssen in Supabase laufen, sonst hängt das Onboarding (fehlende Spalte `consented_at`) und Löschen schlägt fehl. | offen (Lisa) |
 | 4 | Impressum und Datenschutz enthalten Platzhalter; rechtlich prüfen lassen, AV-Verträge mit Supabase und Vercel. | offen (Lisa) |

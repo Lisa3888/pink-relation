@@ -22,6 +22,7 @@ Siehe CLAUDE.md und docs/plan.md.
 ## Supabase-Einstellungen für die Anmeldung
 - **Authentication → URL Configuration:** Site URL = Vercel-Adresse; Redirect URLs:
   `http://localhost:3000/**` und `https://<vercel-domain>/**`
+- **Mailversand und Vorlagen:** siehe `docs/supabase-mail.md` (Gmail-SMTP wie bei PinkMind).
 - **Authentication → Emails → Magic Link:** Link in der Vorlage auf
   `{{ .RedirectTo }}?token_hash={{ .TokenHash }}&type=email` setzen. So funktioniert der
   Link auch, wenn er auf einem anderen Gerät geöffnet wird als angefordert.
