@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { signOut } from "@/app/auth/actions";
+import { BrandInline } from "./brand";
 
 const NAV = [
   { href: "/heute", label: "Heute" },
@@ -11,9 +12,7 @@ export function AppHeader() {
   return (
     <header className="mx-auto w-full max-w-md px-6 pt-6">
       <div className="flex items-center justify-between">
-        <Link href="/heute" className="text-sm tracking-wide text-tanne uppercase">
-          Pink Relation
-        </Link>
+        <BrandInline href="/heute" />
         <form action={signOut}>
           <button type="submit" className="btn-quiet pr-0">
             Abmelden

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Brand } from "@/components/brand";
 import { getUserId } from "@/lib/auth";
 
 export default async function Home({ searchParams }: PageProps<"/">) {
@@ -11,8 +12,8 @@ export default async function Home({ searchParams }: PageProps<"/">) {
           Dein Konto und alle deine Daten wurden gelöscht. Alles Gute für dich.
         </p>
       )}
-      <p className="text-sm tracking-wide text-tanne uppercase">Pink Relation</p>
-      <h1 className="mt-4 font-display text-3xl leading-snug text-tanne">
+      <Brand size={72} />
+      <h1 className="mt-8 font-display text-3xl leading-snug text-tanne">
         Fünf ruhige Minuten für ein gutes Gespräch.
       </h1>
       <p className="mt-6 text-base leading-relaxed text-gray-700">

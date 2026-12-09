@@ -10,3 +10,13 @@ export function Brand({ size = 88 }: { size?: number }) {
     </Link>
   );
 }
+
+// Small horizontal variant for headers: mark next to the wordmark.
+export function BrandInline({ href = "/" }: { href?: string }) {
+  return (
+    <Link href={href} className="flex min-h-11 items-center gap-2" aria-label="Pink Relation">
+      <Image src="/logo-mark.svg" alt="" width={32} height={32} priority />
+      <span className="font-display text-lg font-semibold text-tanne">Pink Relation</span>
+    </Link>
+  );
+}
