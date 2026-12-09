@@ -1,9 +1,8 @@
 import type { NextConfig } from "next";
 
+// Cache Components are disabled: nearly every page is personal and session-bound,
+// so pages render per request (previous caching model).
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
   turbopack: {
     rules: {
       "*.css": {

@@ -27,3 +27,18 @@ body {
   outline: 2px solid var(--color-berry);
   outline-offset: 2px;
 }
+
+@layer components {
+  .page {
+    @apply mx-auto flex w-full max-w-md flex-1 flex-col px-6 py-10;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-full bg-berry px-6 py-3 text-base font-medium text-cream transition-colors hover:bg-berry-dark disabled:opacity-60;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-full border border-berry px-6 py-3 text-base font-medium text-berry transition-colors hover:bg-blush disabled:opacity-60;
+  }
+  .btn-quiet {
+    @apply inline-flex items-center justify-center rounded-full px-4 py-2 text-sm text-muted underline-offset-4 hover:text-berry hover:underline;
+  }
+}
