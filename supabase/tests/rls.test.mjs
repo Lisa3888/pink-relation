@@ -69,8 +69,20 @@ await as("authenticated", A, async () => {
   ok((await q("select count(*)::int c from user_questions"))[0].c === 1, "A's user_question not deleted by B");
   ok(!!(await err(`update user_questions set user_id='${B}' where id='${uqA}'`)), "A cannot hand a row to B");
 });
+// Onboarding: upsert of own settings works and persists
+await as("authenticated", B, async () => {
+  for (let i = 0; i < 2; i++) {
+    await q(`insert into relationships (user_id, mode) values ('${B}', ${i ? "'partner'" : "'self'"}) on conflict (user_id) do update set mode = excluded.mode`);
+    await q(`insert into profiles (user_id, rhythm) values ('${B}', 'weekly') on conflict (user_id) do update set rhythm = excluded.rhythm`);
+  }
+  ok((await q("select mode from relationships"))[0].mode === "partner", "onboarding upsert updates own mode");
+  ok(!!(await err(`insert into relationships (user_id, mode) values ('${A}', 'partner') on conflict (user_id) do update set mode = excluded.mode`)), "B cannot upsert A's relationship");
+});
+await as("authenticated", A, async () => {
+  ok((await q("select mode from relationships"))[0].mode === "self", "A's mode unchanged");
+});
 // Cascade on account deletion
-await db.exec(`delete from auth.users where id='${A}'`);
+await db.exec(`delete from auth.users where id in ('${A}', '${B}')`);
 for (const t of ["profiles", "relationships", "user_questions", "reflections", "feedback"])
   ok((await q(`select count(*)::int c from ${t}`))[0].c === 0, `cascade removes ${t}`);
 console.log(fails ? `${fails} FAILED` : "ALL PASSED");
