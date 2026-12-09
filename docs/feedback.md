@@ -15,6 +15,7 @@ und aus der eigenen Sicht formuliert. Die Rückmeldung dient der Selbstreflexion
       - Entscheiden: "Wie sicher bin ich, was ich möchte?"
       - Handeln: "Wie zuversichtlich bin ich, es umzusetzen?"
       - Rückblick (Frage 30): "Wie sehr spüre ich, dass sich etwas verändert hat?"
+      - Partnermodus (Fragen ohne Stufe): "Wie bereit fühle ich mich, darüber zu sprechen?"
 
     Das Ergebnis wird als Zahl pro Frage gespeichert (Spalte rating). Die Zahlen verschiedener Stufen werden nicht in einer
     Kurve zusammengelegt oder als Fortschritt gedeutet: Niedrige Werte in Stufe 1 sind normal, und in Stufe 2 dürfen sie sinken,

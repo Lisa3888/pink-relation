@@ -10,6 +10,7 @@ test("wording per depth matches docs/feedback.md", () => {
     assert.ok(doc.includes(`"${ratingPrompt(d)}"`), d);
   }
   assert.equal(ratingPrompt(null), FALLBACK_PROMPT);
+  assert.ok(doc.includes(`"${FALLBACK_PROMPT}"`), "partner mode");
 });
 
 test("ratings stay in their stage column, one row per theme", () => {

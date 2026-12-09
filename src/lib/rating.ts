@@ -17,8 +17,8 @@ const PROMPTS: Record<string, string> = {
   "Rückblick": "Wie sehr spüre ich, dass sich etwas verändert hat?",
 };
 
-/** Partner questions have no depth; they keep the earlier wording. */
-export const FALLBACK_PROMPT = "Wie klar ist mir das Thema gerade?";
+/** Partner questions have no depth: they prepare a conversation (docs/feedback.md). */
+export const FALLBACK_PROMPT = "Wie bereit fühle ich mich, darüber zu sprechen?";
 
 export function ratingPrompt(depth: string | null): string {
   return (depth && PROMPTS[depth]) || FALLBACK_PROMPT;
