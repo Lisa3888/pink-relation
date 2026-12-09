@@ -1,0 +1,41 @@
+import type { Metadata } from "next";
+import { redirect } from "next/navigation";
+import { requireUser } from "@/lib/auth";
+import { MODES } from "@/lib/constants";
+import { getSetup } from "@/lib/setup";
+import { DeleteAccount, RhythmForm } from "./settings-forms";
+
+export const metadata: Metadata = { title: "Einstellungen · Pink Relation" };
+
+export default async function SettingsPage() {
+  const { supabase, userId, email } = await requireUser();
+  const setup = await getSetup(supabase, userId);
+  if (!setup) redirect("/onboarding");
+
+  return (
+    <main className="page">
+      <h1 className="font-serif text-3xl leading-snug text-berry">Einstellungen</h1>
+
+      <section className="mt-10">
+        <h2 className="font-medium">Wie oft möchtest du eine neue Frage bekommen?</h2>
+        <div className="mt-4">
+          <RhythmForm current={setup.rhythm} />
+        </div>
+      </section>
+
+      <section className="mt-10 text-sm leading-relaxed text-muted">
+        <h2 className="font-medium text-charcoal">Dein Konto</h2>
+        <p className="mt-2">Angemeldet als {email}</p>
+        <p>Modus: {MODES.find((m) => m.value === setup.mode)?.label}</p>
+      </section>
+
+      <section className="mt-10">
+        <h2 className="font-medium">Konto löschen</h2>
+        <p className="mt-2 mb-4 text-sm leading-relaxed text-muted">
+          Du kannst dein Konto jederzeit löschen. Dabei werden alle deine Daten entfernt.
+        </p>
+        <DeleteAccount />
+      </section>
+    </main>
+  );
+}

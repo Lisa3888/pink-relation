@@ -10,6 +10,7 @@ Datei in Reihenfolge einfügen und ausführen.
 - `20261209000001_initial_schema.sql` – Tabellen, Typen, Row Level Security
 - `20261209000002_seed_questions.sql` – 60 Fragen mit Tipps (aus `seed/questions.md`)
 - `20261209000003_explicit_grants.sql` – Zugriffsrechte für `anon` und `authenticated`
+- `20261209000004_delete_my_account.sql` – Konto samt aller Daten selbst löschen
 
 ## Test
 `npm run test:db` spielt alle Migrationen in eine Postgres-Instanz im Speicher (PGlite)

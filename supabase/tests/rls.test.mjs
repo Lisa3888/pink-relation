@@ -100,9 +100,23 @@ await as("authenticated", B, async () => {
 await as("authenticated", A, async () => {
   ok((await q("select mode from relationships"))[0].mode === "self", "A's mode unchanged");
 });
-// Cascade on account deletion
-await db.exec(`delete from auth.users where id in ('${A}', '${B}')`);
-for (const t of ["profiles", "relationships", "user_questions", "reflections", "feedback"])
-  ok((await q(`select count(*)::int c from ${t}`))[0].c === 0, `cascade removes ${t}`);
+// Account deletion via delete_my_account(): removes all own rows, nothing of others
+await as("anon", null, async () => {
+  ok(!!(await err("select public.delete_my_account()")), "anon cannot call delete_my_account");
+});
+const count = async (t) => (await q(`select count(*)::int c from ${t}`))[0].c;
+const before = {};
+for (const t of ["profiles", "relationships", "user_questions"]) before[t] = await count(t);
+await as("authenticated", A, async () => {
+  await q("select public.delete_my_account()");
+});
+ok((await q(`select count(*)::int c from auth.users where id = '${A}'`))[0].c === 0, "A's account deleted");
+for (const t of ["profiles", "relationships", "user_questions", "reflections", "feedback"]) {
+  const left = (await q(`select count(*)::int c from ${t} t ${
+    t === "reflections" || t === "feedback" ? "" : `where t.user_id = '${A}'`
+  }`))[0].c;
+  ok(left === 0, `A's rows removed from ${t}`);
+}
+ok((await q(`select count(*)::int c from relationships where user_id = '${B}'`))[0].c === 1, "B's data untouched");
 console.log(fails ? `${fails} FAILED` : "ALL PASSED");
 process.exit(fails ? 1 : 0);

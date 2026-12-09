@@ -1,10 +1,16 @@
 import Link from "next/link";
 import { getUserId } from "@/lib/auth";
 
-export default async function Home() {
+export default async function Home({ searchParams }: PageProps<"/">) {
+  const { geloescht } = await searchParams;
   const signedIn = !!(await getUserId());
   return (
     <main className="page justify-center">
+      {geloescht && (
+        <p className="mb-8 rounded-xl bg-blush px-4 py-3 text-sm" role="status">
+          Dein Konto und alle deine Daten wurden gelöscht. Alles Gute für dich.
+        </p>
+      )}
       <p className="text-sm tracking-wide text-rose uppercase">Pink Relation</p>
       <h1 className="mt-4 font-serif text-3xl leading-snug text-berry">
         Fünf ruhige Minuten für ein gutes Gespräch.
