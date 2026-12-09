@@ -40,7 +40,7 @@ export type LastQuestion = {
   question: Question;
   result: string;
   /** Feedback already given (or dismissed), by type. */
-  feedback: Partial<Record<"question" | "conversation" | "self", Record<string, unknown>>>;
+  feedback: Partial<Record<"question" | "conversation" | "self" | "round", Record<string, unknown>>>;
 };
 
 const HISTORY_COLUMNS =

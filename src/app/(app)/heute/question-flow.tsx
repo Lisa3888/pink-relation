@@ -3,17 +3,17 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
-import { HelpTip } from "@/components/help-tip";
+import { HelpPills } from "@/components/help-pills";
 import { ShareQuestion } from "@/components/share-question";
 import type { Mode } from "@/lib/constants";
 import { OptionButton } from "@/components/options";
 import { SKIP_REASONS, type SkipReason } from "@/lib/feedback";
-import { completeQuestion, saveReflection, skipQuestion } from "./actions";
+import { completeQuestion, markOpened, saveClarity, saveReflection, skipQuestion } from "./actions";
 
 type Props = {
   userQuestionId: string;
   mode: Mode;
-  question: { id: number; text: string; tip: string };
+  question: { id: number; text: string; tip: string; depth: string | null; impulses: string[] };
   initialNote: string;
   initialResult: string;
 };
@@ -25,7 +25,10 @@ const RESULT_PROMPT: Record<Mode, string> = {
 
 export function QuestionFlow({ userQuestionId, mode, question, initialNote, initialResult }: Props) {
   const router = useRouter();
-  const [step, setStep] = useState<"question" | "result" | "skip">("question");
+  const [step, setStep] = useState<"question" | "result" | "skip" | "clarity">("question");
+  const [clarity, setClarity] = useState<number | null>(null);
+  const [insight, setInsight] = useState("");
+  const [intention, setIntention] = useState("");
   const [reason, setReason] = useState<SkipReason | null>(null);
   const [ownReason, setOwnReason] = useState("");
   const [note, setNote] = useState(initialNote);
@@ -48,9 +51,84 @@ export function QuestionFlow({ userQuestionId, mode, question, initialNote, init
     setError(null);
     startTransition(async () => {
       const r = await completeQuestion({ userQuestionId, note, result });
-      if (r.ok) router.refresh();
+      if (r.ok) setStep("clarity");
       else fail();
     });
+  }
+
+  function saveFeedbackAndContinue() {
+    setError(null);
+    startTransition(async () => {
+      // Optional: tapping "Weiter" without choosing is fine.
+      if (clarity !== null || insight || intention) {
+        const r = await saveClarity({ userQuestionId, clarity, insight, intention });
+        if (!r.ok) return fail();
+      }
+      router.refresh();
+    });
+  }
+
+  if (step === "clarity") {
+    return (
+      <section className="flex flex-1 flex-col">
+        <p className="text-sm font-medium text-tanne">Danke für deine Zeit.</p>
+        <p className="mt-6 text-base font-medium">Wie klar ist mir das Thema gerade?</p>
+        <div role="radiogroup" aria-label="Klarheit von 1 bis 5" className="mt-3 flex gap-2">
+          {[1, 2, 3, 4, 5].map((n) => (
+            <button
+              key={n}
+              type="button"
+              role="radio"
+              aria-checked={clarity === n}
+              onClick={() => setClarity(n)}
+              className={`h-12 min-w-11 flex-1 rounded-xl border text-base ${
+                clarity === n ? "border-salbei bg-salbei-leise font-semibold text-tanne" : "border-gray-200 bg-white"
+              }`}
+            >
+              {n}
+            </button>
+          ))}
+        </div>
+        <div className="mt-2 flex justify-between text-xs text-gray-500">
+          <span>noch unklar</span>
+          <span>ganz klar</span>
+        </div>
+        {clarity !== null && (
+          <>
+            <label htmlFor="insight" className="mt-6 text-sm font-medium">
+              Was ist mir klar geworden? <span className="font-normal text-gray-500">(freiwillig)</span>
+            </label>
+            <input
+              id="insight"
+              value={insight}
+              onChange={(e) => setInsight(e.target.value)}
+              maxLength={300}
+              placeholder="Ein Satz reicht."
+              className="mt-2 min-h-11 rounded-full border border-gray-200 bg-white px-4 text-base outline-none focus:border-salbei"
+            />
+          </>
+        )}
+        {question.depth === "Handeln" && (
+          <>
+            <label htmlFor="intention" className="mt-6 text-sm font-medium">
+              Was nehme ich mir vor? <span className="font-normal text-gray-500">(freiwillig)</span>
+            </label>
+            <textarea
+              id="intention"
+              value={intention}
+              onChange={(e) => setIntention(e.target.value)}
+              rows={2}
+              maxLength={1000}
+              className="mt-2 rounded-2xl border border-gray-200 bg-white px-4 py-3 text-base outline-none focus:border-salbei"
+            />
+          </>
+        )}
+        {error && <p className="mt-4 text-sm text-red-600" role="alert">! {error}</p>}
+        <button type="button" className="btn-primary mt-8" onClick={saveFeedbackAndContinue} disabled={pending}>
+          {pending ? "Einen Moment …" : "Weiter"}
+        </button>
+      </section>
+    );
   }
 
   function skip() {
@@ -120,7 +198,11 @@ export function QuestionFlow({ userQuestionId, mode, question, initialNote, init
         <h1 className="mt-3 font-display text-2xl leading-snug text-tanne sm:text-3xl">
           {question.text}
         </h1>
-        <HelpTip tip={question.tip} />
+        <HelpPills
+          tip={question.tip}
+          impulses={mode === "self" ? question.impulses : []}
+          onOpen={(kind) => void markOpened({ userQuestionId, kind })}
+        />
         {mode === "partner" && <ShareQuestion questionId={question.id} text={question.text} />}
         <label htmlFor="note" className="mt-8 text-sm font-medium">
           Deine Gedanken dazu

@@ -301,3 +301,24 @@ export function spiralOrder<T extends SpiralQuestion>(questions: T[], orders: Th
   if (rest.length) result.splice(result.length - byRound(5).length, 0, ...rest);
   return result;
 }
+
+// ---------------------------------------------------------------------------
+// Round check (milestone S2)
+// ---------------------------------------------------------------------------
+
+/**
+ * The round (1-4) whose check is due: every question of the round has been shown
+ * (answered or skipped) and no check for it exists yet. Only the earliest such round.
+ */
+export function pendingRoundCheck(
+  questions: { id: number; round: number | null }[],
+  shownQuestionIds: Set<number>,
+  checkedRounds: Set<number>,
+): number | null {
+  for (const round of SPIRAL_ROUNDS) {
+    const inRound = questions.filter((q) => q.round === round);
+    if (!inRound.length || checkedRounds.has(round)) continue;
+    if (inRound.every((q) => shownQuestionIds.has(q.id))) return round;
+  }
+  return null;
+}

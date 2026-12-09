@@ -3,14 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { FieldTitle, OptionButton, Scale } from "@/components/options";
-import {
-  DEEPEN,
-  DISCUSSED,
-  EXPERIENCES,
-  FEELINGS,
-  PARTNER_EASE,
-  type FeedbackType,
-} from "@/lib/feedback";
+import { DISCUSSED, EXPERIENCES, PARTNER_EASE, ROUND_EXPERIENCES, type FeedbackType } from "@/lib/feedback";
 import { saveFeedback } from "./actions";
 
 function useSubmit(userQuestionId: string, type: FeedbackType) {
@@ -74,96 +67,59 @@ function Intro({ title, text }: { title: string; text: string }) {
 
 // ---------------------------------------------------------------------------
 
-export function QuestionFeedbackForm({ userQuestionId }: { userQuestionId: string }) {
-  const { pending, error, submit } = useSubmit(userQuestionId, "question");
-  const [feelings, setFeelings] = useState<string[]>([]);
-  const [tip, setTip] = useState<number | "unused" | null>(null);
+export function RoundCheckForm({
+  userQuestionId,
+  round,
+  themes,
+}: {
+  userQuestionId: string;
+  round: number;
+  themes: string[];
+}) {
+  const { pending, error, submit } = useSubmit(userQuestionId, "round");
+  const [experiences, setExperiences] = useState<string[]>([]);
+  const [helpful, setHelpful] = useState<number | "unused" | null>(null);
   const [deepen, setDeepen] = useState<string | null>(null);
 
   return (
     <section>
-      <Intro title="Wie war die Frage für dich?" text="Dauert unter einer Minute. Nur du siehst deine Antworten." />
-      <FieldTitle>Wie empfandest du die Frage?</FieldTitle>
+      <Intro
+        title={`Runde ${round} ist geschafft.`}
+        text="Ein kurzer Blick zurück, unter einer Minute. Nur du siehst deine Antworten."
+      />
+      <FieldTitle>Wie hast du diese Runde erlebt?</FieldTitle>
       <div className="flex flex-col gap-2" role="group">
-        {FEELINGS.map((f) => (
-          <OptionButton key={f} role="checkbox" selected={feelings.includes(f)} onClick={() => setFeelings(toggle(feelings, f))}>
-            {f}
+        {ROUND_EXPERIENCES.map((e) => (
+          <OptionButton key={e} role="checkbox" selected={experiences.includes(e)} onClick={() => setExperiences(toggle(experiences, e))}>
+            {e}
           </OptionButton>
         ))}
       </div>
 
       <div className="mt-8">
-        <FieldTitle>Wie hilfreich war der Tipp für dich?</FieldTitle>
-        <Scale label="Hilfreich, von 1 bis 5" value={typeof tip === "number" ? tip : null} onChange={setTip} />
+        <FieldTitle>Wie hilfreich waren Tipps und Impulse insgesamt?</FieldTitle>
+        <Scale label="Hilfreich, von 1 bis 5" value={typeof helpful === "number" ? helpful : null} onChange={setHelpful} />
         <div className="mt-2 flex justify-between text-xs text-gray-500">
           <span>wenig</span>
           <span>sehr</span>
         </div>
         <div className="mt-3">
-          <OptionButton selected={tip === "unused"} onClick={() => setTip("unused")}>
-            Ich habe ihn nicht genutzt.
+          <OptionButton selected={helpful === "unused"} onClick={() => setHelpful("unused")}>
+            Ich habe sie nicht genutzt.
           </OptionButton>
         </div>
       </div>
 
       <div className="mt-8">
-        <FieldTitle>Möchtest du dieses Thema weiter vertiefen?</FieldTitle>
+        <FieldTitle>Welches Thema möchtest du als Nächstes vertiefen?</FieldTitle>
         <div className="flex flex-col gap-2" role="radiogroup">
-          {DEEPEN.map((o) => (
-            <OptionButton key={o.value} selected={deepen === o.value} onClick={() => setDeepen(o.value)}>
-              {o.label}
+          {themes.map((t) => (
+            <OptionButton key={t} selected={deepen === t} onClick={() => setDeepen(t)}>
+              {t}
             </OptionButton>
           ))}
-        </div>
-      </div>
-
-      <Actions
-        pending={pending}
-        error={error}
-        onSave={() => submit({ feelings, tipHelpful: tip, deepen })}
-        onLater={() => submit({ dismissed: true })}
-      />
-    </section>
-  );
-}
-
-// ---------------------------------------------------------------------------
-
-export function SelfFeedbackForm({ userQuestionId }: { userQuestionId: string }) {
-  const { pending, error, submit } = useSubmit(userQuestionId, "self");
-  const [helpful, setHelpful] = useState<number | null>(null);
-  const [intention, setIntention] = useState<"yes" | "no" | null>(null);
-  const [intentionText, setIntentionText] = useState("");
-
-  return (
-    <section>
-      <Intro title="Dein Gespräch mit dir selbst" text="Ein kurzer Blick zurück, nur für dich." />
-      <FieldTitle>Hat dir das Ergebnis etwas gebracht?</FieldTitle>
-      <Scale label="Von 1 bis 5" value={helpful} onChange={setHelpful} />
-      <div className="mt-2 flex justify-between text-xs text-gray-500">
-        <span>wenig</span>
-        <span>viel</span>
-      </div>
-
-      <div className="mt-8">
-        <FieldTitle>Hast du dir etwas vorgenommen?</FieldTitle>
-        <div className="flex flex-col gap-2" role="radiogroup">
-          <OptionButton selected={intention === "yes"} onClick={() => setIntention("yes")}>
-            Ja
-          </OptionButton>
-          {intention === "yes" && (
-            <textarea
-              aria-label="Was hast du dir vorgenommen?"
-              placeholder="Und zwar … (freiwillig)"
-              value={intentionText}
-              onChange={(e) => setIntentionText(e.target.value)}
-              rows={3}
-              maxLength={2000}
-              className="rounded-2xl border border-gray-200 bg-white px-4 py-3 text-base outline-none focus:border-salbei"
-            />
-          )}
-          <OptionButton selected={intention === "no"} onClick={() => setIntention("no")}>
-            Nein
+          <OptionButton selected={deepen === "none"} onClick={() => setDeepen("none")}>
+            Keines
           </OptionButton>
         </div>
       </div>
@@ -171,8 +127,8 @@ export function SelfFeedbackForm({ userQuestionId }: { userQuestionId: string })
       <Actions
         pending={pending}
         error={error}
-        onSave={() => submit({ resultHelpful: helpful, intention, intentionText })}
-        onLater={() => submit({ dismissed: true })}
+        onSave={() => submit({ round, experiences, helpful, deepen })}
+        onLater={() => submit({ round, dismissed: true })}
       />
     </section>
   );

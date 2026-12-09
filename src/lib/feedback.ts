@@ -1,19 +1,11 @@
 // Feedback and skip options (from docs/feedback.md). Shared by client and server.
 
-export const FEELINGS = [
+/** Round check (self mode): how was this round? Several answers possible. */
+export const ROUND_EXPERIENCES = [
   "Sie hat mich herausgefordert.",
-  "Ich musste lange darüber nachdenken.",
-  "Ich hatte viele unterschiedliche Gedanken.",
   "Sie ist mir leichtgefallen.",
-  "Meine Antwort war für mich glasklar.",
   "Sie hat mich berührt.",
   "Sie hat mich kaum beschäftigt.",
-] as const;
-
-export const DEEPEN = [
-  { value: "soon", label: "Ja, bald." },
-  { value: "later", label: "Ja, aber später." },
-  { value: "no", label: "Nein, für mich ist es geklärt." },
 ] as const;
 
 export const DISCUSSED = [
@@ -37,7 +29,8 @@ export const PARTNER_EASE = [
   { value: "unknown", label: "Das kann ich nicht einschätzen." },
 ] as const;
 
-export type FeedbackType = "question" | "conversation" | "self";
+/** Types the app still records. "question" and "self" exist in old rows only. */
+export type FeedbackType = "conversation" | "round";
 
 // ---------------------------------------------------------------------------
 // Skipping
@@ -65,31 +58,32 @@ const values = <T extends { value: string }>(list: readonly T[]) => list.map((x)
 const text = (v: unknown, max = 2000) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
 /** Returns cleaned answers, or null if the input is not valid for this type. */
-export function cleanAnswers(type: FeedbackType, raw: Record<string, unknown>): Record<string, unknown> | null {
-  if (raw.dismissed === true) return { dismissed: true };
-
-  if (type === "question") {
-    const feelings = Array.isArray(raw.feelings) ? raw.feelings.filter((f) => has(FEELINGS, f)) : [];
-    const tip = raw.tipHelpful;
-    const tipOk = tip === "unused" || (typeof tip === "number" && tip >= 1 && tip <= 5);
-    const deepen = has(values(DEEPEN), raw.deepen) ? raw.deepen : null;
-    return { feelings, tipHelpful: tipOk ? tip : null, deepen };
-  }
-
-  if (type === "conversation") {
-    if (!has(values(DISCUSSED), raw.discussed)) return null;
-    if (raw.discussed !== "yes") return { discussed: raw.discussed };
+export function cleanAnswers(
+  type: FeedbackType,
+  raw: Record<string, unknown>,
+  context: { themes?: string[] } = {},
+): Record<string, unknown> | null {
+  if (type === "round") {
+    const round = raw.round;
+    if (typeof round !== "number" || !Number.isInteger(round) || round < 1 || round > 4) return null;
+    if (raw.dismissed === true) return { round, dismissed: true };
     const experiences = Array.isArray(raw.experiences)
-      ? raw.experiences.filter((e) => has(EXPERIENCES, e))
+      ? raw.experiences.filter((e) => has(ROUND_EXPERIENCES, e))
       : [];
-    const partnerEase = has(values(PARTNER_EASE), raw.partnerEase) ? raw.partnerEase : null;
-    return { discussed: "yes", experiences, partnerEase, takeaway: text(raw.takeaway) };
+    const help = raw.helpful;
+    const helpful = help === "unused" || (typeof help === "number" && help >= 1 && help <= 5) ? help : null;
+    const themes = context.themes ?? [];
+    const deepen = raw.deepen === "none" || (typeof raw.deepen === "string" && themes.includes(raw.deepen)) ? raw.deepen : null;
+    return { round, experiences, helpful, deepen };
   }
 
-  // self
-  const helpful = typeof raw.resultHelpful === "number" && raw.resultHelpful >= 1 && raw.resultHelpful <= 5
-    ? raw.resultHelpful
-    : null;
-  const intention = raw.intention === "yes" || raw.intention === "no" ? raw.intention : null;
-  return { resultHelpful: helpful, intention, intentionText: intention === "yes" ? text(raw.intentionText) : "" };
+  // conversation
+  if (raw.dismissed === true) return { dismissed: true };
+  if (!has(values(DISCUSSED), raw.discussed)) return null;
+  if (raw.discussed !== "yes") return { discussed: raw.discussed };
+  const experiences = Array.isArray(raw.experiences)
+    ? raw.experiences.filter((e) => has(EXPERIENCES, e))
+    : [];
+  const partnerEase = has(values(PARTNER_EASE), raw.partnerEase) ? raw.partnerEase : null;
+  return { discussed: "yes", experiences, partnerEase, takeaway: text(raw.takeaway) };
 }

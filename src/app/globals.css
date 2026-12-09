@@ -38,7 +38,7 @@ body {
     @apply inline-flex items-center justify-center text-center rounded-full border border-tanne px-6 py-3 text-base font-medium text-tanne transition-colors hover:bg-salbei-leise disabled:opacity-60;
   }
   .btn-quiet {
-    @apply inline-flex items-center justify-center text-center rounded-full px-4 py-2 text-sm text-tanne underline underline-offset-4;
+    @apply inline-flex min-h-11 items-center justify-center text-center rounded-full px-4 py-2 text-sm text-tanne underline underline-offset-4;
   }
 }
 

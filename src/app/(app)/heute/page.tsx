@@ -3,10 +3,11 @@ import { redirect } from "next/navigation";
 import { ShareQuestion } from "@/components/share-question";
 import { requireUser } from "@/lib/auth";
 import type { Mode } from "@/lib/constants";
+import { getPendingRoundCheck } from "@/lib/round-check";
 import { getSetup } from "@/lib/setup";
 import { formatNextDue, getToday, type LastQuestion } from "@/lib/today";
 import { CheckIn } from "./check-in";
-import { ConversationFeedback, QuestionFeedbackForm, SelfFeedbackForm } from "./feedback-forms";
+import { ConversationFeedback, RoundCheckForm } from "./feedback-forms";
 import { QuestionFlow } from "./question-flow";
 import { ResultEditor } from "./result-editor";
 
@@ -16,6 +17,19 @@ export default async function TodayPage() {
   const { supabase, userId } = await requireUser();
   const setup = await getSetup(supabase, userId);
   if (!setup) redirect("/onboarding");
+
+  // Round check (self mode) comes before the next question; checked first so that
+  // no new question is recorded as shown while the check is open.
+  if (setup.mode === "self") {
+    const check = await getPendingRoundCheck(supabase, userId);
+    if (check) {
+      return (
+        <main className="page">
+          <RoundCheckForm userQuestionId={check.userQuestionId} round={check.round} themes={check.themes} />
+        </main>
+      );
+    }
+  }
 
   const today = await getToday(supabase, userId, setup.mode, setup.rhythm);
 
@@ -33,23 +47,7 @@ export default async function TodayPage() {
     return <main className="page">{today.checkIn ? <CheckIn>{flow}</CheckIn> : flow}</main>;
   }
 
-  // Feedback right after a question, one screen at a time.
   const last = today.last;
-  if (last && !last.feedback.question) {
-    return (
-      <main className="page">
-        <QuestionFeedbackForm userQuestionId={last.userQuestionId} />
-      </main>
-    );
-  }
-  if (last && setup.mode === "self" && !last.feedback.self) {
-    return (
-      <main className="page">
-        <SelfFeedbackForm userQuestionId={last.userQuestionId} />
-      </main>
-    );
-  }
-
   return (
     <main className="page">
       {today.kind === "done" ? (

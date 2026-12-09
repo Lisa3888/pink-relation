@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { requireUser } from "@/lib/auth";
 import { cleanAnswers, returnDaysFor, SKIP_REASONS, type FeedbackType, type SkipReason } from "@/lib/feedback";
+import { themesOfSelfRound } from "@/lib/round-check";
 
 const MAX_TEXT = 5000;
 const clean = (v: unknown) => (typeof v === "string" ? v.slice(0, MAX_TEXT) : "");
@@ -82,7 +83,7 @@ export async function skipQuestion(input: {
   return { ok: !error };
 }
 
-const FEEDBACK_TYPES: FeedbackType[] = ["question", "conversation", "self"];
+const FEEDBACK_TYPES: FeedbackType[] = ["conversation", "round"];
 
 export async function saveFeedback(input: {
   userQuestionId: string;
@@ -90,9 +91,12 @@ export async function saveFeedback(input: {
   answers: Record<string, unknown>;
 }): Promise<Result> {
   if (!FEEDBACK_TYPES.includes(input.type)) return { ok: false };
-  const answers = cleanAnswers(input.type, input.answers ?? {});
-  if (!answers) return { ok: false };
   const { supabase } = await requireUser();
+  const raw = input.answers ?? {};
+  const themes =
+    input.type === "round" && typeof raw.round === "number" ? await themesOfSelfRound(supabase, raw.round) : [];
+  const answers = cleanAnswers(input.type, raw, { themes });
+  if (!answers) return { ok: false };
   const { error } = await supabase.from("feedback").upsert(
     {
       user_question_id: input.userQuestionId,
@@ -103,5 +107,52 @@ export async function saveFeedback(input: {
     { onConflict: "user_question_id,type" },
   );
   revalidatePath("/heute");
+  return { ok: !error };
+}
+
+// ---------------------------------------------------------------------------
+// Lean feedback after each question (S2)
+// ---------------------------------------------------------------------------
+
+/** Clarity 1-5 (optional), one sentence (optional), intention at depth "Handeln" (optional). */
+export async function saveClarity(input: {
+  userQuestionId: string;
+  clarity: number | null;
+  insight?: string;
+  intention?: string;
+}): Promise<Result> {
+  const clarity =
+    typeof input.clarity === "number" && Number.isInteger(input.clarity) && input.clarity >= 1 && input.clarity <= 5
+      ? input.clarity
+      : null;
+  const { supabase } = await requireUser();
+  const { error: uqError } = await supabase
+    .from("user_questions")
+    .update({ clarity })
+    .eq("id", input.userQuestionId);
+  if (uqError) return { ok: false };
+
+  const insight = clean(input.insight).trim().slice(0, 300);
+  const intention = clean(input.intention).trim().slice(0, 1000);
+  if (insight || intention) {
+    const row: Record<string, unknown> = { user_question_id: input.userQuestionId, updated_at: new Date().toISOString() };
+    if (insight) row.insight = insight;
+    if (intention) row.intention = intention;
+    const { error } = await supabase.from("reflections").upsert(row, { onConflict: "user_question_id" });
+    if (error) return { ok: false };
+  }
+  revalidatePath("/heute");
+  return { ok: true };
+}
+
+/** Remembers that the tip or the impulses were opened (yes/no only, no content). */
+export async function markOpened(input: { userQuestionId: string; kind: "tip" | "impulses" }): Promise<Result> {
+  const column = input.kind === "tip" ? "tip_opened" : input.kind === "impulses" ? "impulses_opened" : null;
+  if (!column) return { ok: false };
+  const { supabase } = await requireUser();
+  const { error } = await supabase
+    .from("user_questions")
+    .update({ [column]: true })
+    .eq("id", input.userQuestionId);
   return { ok: !error };
 }

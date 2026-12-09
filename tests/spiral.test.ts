@@ -80,3 +80,15 @@ test("new user walks the spiral: Q1, then round 1, then round 2", () => {
   assert.equal(byId.get(seen[8])!.round, 2);
   assert.equal(byId.get(seen[8])!.category, orders[2][0]);
 });
+
+test("round check is due once, after every question of the round was shown", async () => {
+  const { pendingRoundCheck } = await import("../src/lib/selection.ts");
+  const round1 = qs.filter((q) => q.round === 1).map((q) => q.id);
+  const shown = new Set<number>([1, ...round1.slice(0, 6)]);
+  assert.equal(pendingRoundCheck(qs, shown, new Set()), null, "not before the 8th question");
+  shown.add(round1[6]);
+  assert.equal(pendingRoundCheck(qs, shown, new Set()), 1, "after question 8");
+  assert.equal(pendingRoundCheck(qs, shown, new Set([1])), null, "only once");
+  qs.filter((q) => q.round === 2).forEach((q) => shown.add(q.id));
+  assert.equal(pendingRoundCheck(qs, shown, new Set([1])), 2, "after question 15");
+});

@@ -118,6 +118,25 @@ await as("authenticated", B, async () => {
 await as("authenticated", A, async () => {
   ok((await q("select mode from relationships"))[0].mode === "self", "A's mode unchanged");
 });
+// S2: clarity, opened markers, insight/intention, round feedback
+await as("authenticated", B, async () => {
+  const uqB = (await q(`insert into user_questions (user_id, question_id) values ('${B}', 3) returning id`))[0].id;
+  await q(`update user_questions set clarity = 4, tip_opened = true, impulses_opened = true where id = '${uqB}'`);
+  const row = (await q(`select clarity, tip_opened, impulses_opened from user_questions where id = '${uqB}'`))[0];
+  ok(row.clarity === 4 && row.tip_opened && row.impulses_opened, "B saves clarity and opened markers");
+  ok(!!(await err(`update user_questions set clarity = 6 where id = '${uqB}'`)), "clarity outside 1-5 rejected");
+  await q(`insert into reflections (user_question_id, insight, intention) values ('${uqB}', 'klar', 'morgen') on conflict (user_question_id) do update set insight = excluded.insight, intention = excluded.intention`);
+  ok((await q(`select insight from reflections where user_question_id = '${uqB}'`))[0].insight === "klar", "B saves insight and intention");
+  await q(`insert into feedback (user_question_id, type, answers) values ('${uqB}', 'round', '{"round":1}')`);
+  ok((await q("select count(*)::int c from feedback where type = 'round'"))[0].c === 1, "B saves a round check");
+});
+await as("authenticated", A, async () => {
+  ok((await q("select count(*)::int c from feedback where type = 'round'"))[0].c === 0, "A sees no round check of B");
+  await q(`update user_questions set clarity = 1 where user_id = '${B}'`);
+});
+await as("authenticated", B, async () => {
+  ok((await q("select clarity from user_questions where question_id = 3"))[0].clarity === 4, "A cannot change B's clarity");
+});
 // theme_orders: own rows only
 await as("authenticated", A, async () => {
   await q(`insert into theme_orders (user_id, round, themes) values ('${A}', 1, array['Werte','Energie'])`);
@@ -136,15 +155,21 @@ await as("anon", null, async () => {
 const count = async (t) => (await q(`select count(*)::int c from ${t}`))[0].c;
 const before = {};
 for (const t of ["profiles", "relationships", "user_questions"]) before[t] = await count(t);
+const aChildIds = {};
+for (const t of ["reflections", "feedback"]) {
+  aChildIds[t] = (await q(`select c.id from ${t} c join user_questions uq on uq.id = c.user_question_id where uq.user_id = '${A}'`)).map((r) => r.id);
+}
 await as("authenticated", A, async () => {
   await q("select public.delete_my_account()");
 });
 ok((await q(`select count(*)::int c from auth.users where id = '${A}'`))[0].c === 0, "A's account deleted");
-for (const t of ["profiles", "relationships", "user_questions", "reflections", "feedback", "theme_orders"]) {
-  const left = (await q(`select count(*)::int c from ${t} t ${
-    t === "reflections" || t === "feedback" ? "" : `where t.user_id = '${A}'`
-  }`))[0].c;
+for (const t of ["profiles", "relationships", "user_questions", "theme_orders"]) {
+  const left = (await q(`select count(*)::int c from ${t} where user_id = '${A}'`))[0].c;
   ok(left === 0, `A's rows removed from ${t}`);
+}
+for (const t of ["reflections", "feedback"]) {
+  const left = (await q(`select count(*)::int c from ${t} where id = any($1::uuid[])`.replace("$1", `'{${aChildIds[t].join(",")}}'`)))[0].c;
+  ok(aChildIds[t].length > 0 && left === 0, `A's rows removed from ${t}`);
 }
 ok((await q(`select count(*)::int c from relationships where user_id = '${B}'`))[0].c === 1, "B's data untouched");
 console.log(fails ? `${fails} FAILED` : "ALL PASSED");
