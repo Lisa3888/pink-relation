@@ -1,7 +1,7 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Mode, Rhythm } from "./constants";
-import { decideToday, orderQuestions, type HistoryItem } from "./selection";
+import { decideToday, needsCheckIn, orderQuestions, type HistoryItem } from "./selection";
 
 export type Question = { id: number; category: string; text: string; tip: string; position: number };
 
@@ -12,6 +12,8 @@ export type TodayView =
       question: Question;
       note: string;
       result: string;
+      /** Ask gently before showing the question (after repeated or hard skips). */
+      checkIn: boolean;
     }
   | { kind: "wait"; nextDue: Date; last: LastQuestion | null }
   | { kind: "done"; last: LastQuestion | null };
@@ -24,7 +26,8 @@ export type LastQuestion = {
   feedback: Partial<Record<"question" | "conversation" | "self", Record<string, unknown>>>;
 };
 
-const HISTORY_COLUMNS = "id, question_id, status, shown_at, answered_at, skip_count, return_after";
+const HISTORY_COLUMNS =
+  "id, question_id, status, shown_at, answered_at, skipped_at, skip_reason, skip_count, return_after";
 
 /** Works out today's question for the user and records it as shown. */
 export async function getToday(
@@ -76,6 +79,7 @@ export async function getToday(
     question: byId.get(decision.questionId)!,
     note: refl?.note ?? "",
     result: refl?.result ?? "",
+    checkIn: needsCheckIn(rows),
   };
 }
 

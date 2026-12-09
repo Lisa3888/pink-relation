@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { HelpTip } from "@/components/help-tip";
@@ -80,6 +81,16 @@ export function QuestionFlow({ userQuestionId, mode, question, initialNote, init
             </OptionButton>
           ))}
         </div>
+        {reason === "too_hard" && (
+          <p className="mt-3 rounded-2xl bg-blush px-4 py-3 text-sm leading-relaxed">
+            Danke, dass du auf dich achtest. Wenn dich das Thema gerade sehr belastet, findest du
+            auf der{" "}
+            <Link href="/hilfe" className="text-berry underline underline-offset-4">
+              Hilfeseite
+            </Link>{" "}
+            Menschen, die dir zuhören.
+          </p>
+        )}
         {reason === "other" && (
           <textarea
             aria-label="Dein Grund"

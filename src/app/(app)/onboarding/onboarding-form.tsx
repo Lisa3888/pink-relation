@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState, useState } from "react";
 import { MODES, RHYTHMS, type Mode, type Rhythm } from "@/lib/constants";
 import { saveOnboarding, type OnboardingState } from "./actions";
@@ -42,16 +43,58 @@ function Choice({
 }
 
 export function OnboardingForm() {
-  const [step, setStep] = useState<1 | 2>(1);
+  const [step, setStep] = useState<0 | 1 | 2>(0);
+  const [consent, setConsent] = useState(false);
   const [mode, setMode] = useState<Mode | null>(null);
   const [rhythm, setRhythm] = useState<Rhythm>("daily");
   const [state, action, pending] = useActionState(saveOnboarding, initial);
 
   return (
     <form action={action} className="flex flex-1 flex-col">
-      <p className="text-sm text-muted">Schritt {step} von 2</p>
+      <p className="text-sm text-muted">Schritt {step + 1} von 3</p>
+      <input type="hidden" name="consent" value={consent ? "yes" : ""} />
 
-      {step === 1 ? (
+      {step === 0 ? (
+        <div className="mt-3 flex flex-col">
+          <h1 className="font-serif text-2xl leading-snug text-berry">Bevor es losgeht</h1>
+          <div className="mt-6 space-y-4 leading-relaxed text-muted">
+            <p>
+              Pink Relation hilft dir, dich in wenigen Minuten am Tag auf ein Gespräch
+              vorzubereiten. Es ist ein Coaching und keine Therapie.
+            </p>
+            <p>
+              Deine Gedanken und Ergebnisse sind privat. Nur du siehst sie, und du kannst sie
+              jederzeit mit deinem Konto löschen.
+            </p>
+            <p>
+              Wenn dich ein Thema sehr belastet, findest du auf der{" "}
+              <Link href="/hilfe" className="text-berry underline underline-offset-4">
+                Hilfeseite
+              </Link>{" "}
+              Menschen, die dir zuhören.
+            </p>
+          </div>
+          <label className="mt-8 flex cursor-pointer items-start gap-3 rounded-2xl border border-rose/40 bg-white px-4 py-4 text-sm leading-relaxed">
+            <input
+              type="checkbox"
+              checked={consent}
+              onChange={(e) => setConsent(e.target.checked)}
+              className="mt-1 h-5 w-5 shrink-0 accent-berry"
+            />
+            <span>
+              Ich habe die{" "}
+              <Link href="/datenschutz" target="_blank" className="text-berry underline underline-offset-4">
+                Datenschutzerklärung
+              </Link>{" "}
+              gelesen und willige ein, dass meine Antworten, auch sehr persönliche, für mich
+              gespeichert werden. Mir ist klar, dass Pink Relation keine Therapie ersetzt.
+            </span>
+          </label>
+          <button type="button" className="btn-primary mt-8" disabled={!consent} onClick={() => setStep(1)}>
+            Weiter
+          </button>
+        </div>
+      ) : step === 1 ? (
         <fieldset className="mt-3 flex flex-col gap-3">
           <legend className="mb-6 font-serif text-2xl leading-snug text-berry">
             Um welche Beziehung möchtest du dich kümmern?
@@ -74,6 +117,9 @@ export function OnboardingForm() {
             onClick={() => setStep(2)}
           >
             Weiter
+          </button>
+          <button type="button" className="btn-quiet" onClick={() => setStep(0)}>
+            Zurück
           </button>
         </fieldset>
       ) : (

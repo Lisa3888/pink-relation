@@ -12,6 +12,8 @@ export type HistoryItem = {
   answered_at: string | null;
   skip_count: number;
   return_after: string | null;
+  skipped_at?: string | null;
+  skip_reason?: string | null;
 };
 
 export const REVIEW_CATEGORY = "Rückblick";
@@ -223,4 +225,25 @@ export function decideToday(params: {
 
   if (returning) return { kind: "return", questionId: returning.question_id };
   return { kind: "new", questionId: nextFresh!.id };
+}
+
+// ---------------------------------------------------------------------------
+// Gentle check-in after skipping
+// ---------------------------------------------------------------------------
+
+/**
+ * True if the user skipped the last two questions in a row, or the last action was a skip
+ * because the topic felt too hard. Then the app asks gently and points to help offers.
+ */
+export function needsCheckIn(history: HistoryItem[]): boolean {
+  const events = history
+    .filter((h) => h.status === "skipped" || h.status === "answered")
+    .map((h) => ({
+      h,
+      at: (h.status === "skipped" ? h.skipped_at : h.answered_at) ?? h.shown_at,
+    }))
+    .sort((a, b) => b.at.localeCompare(a.at));
+  if (!events.length || events[0].h.status !== "skipped") return false;
+  if (events[0].h.skip_reason === "too_hard") return true;
+  return events.length >= 2 && events[1].h.status === "skipped";
 }

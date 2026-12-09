@@ -5,6 +5,7 @@ import { requireUser } from "@/lib/auth";
 import type { Mode } from "@/lib/constants";
 import { getSetup } from "@/lib/setup";
 import { formatNextDue, getToday, type LastQuestion } from "@/lib/today";
+import { CheckIn } from "./check-in";
 import { ConversationFeedback, QuestionFeedbackForm, SelfFeedbackForm } from "./feedback-forms";
 import { QuestionFlow } from "./question-flow";
 import { ResultEditor } from "./result-editor";
@@ -19,18 +20,17 @@ export default async function TodayPage() {
   const today = await getToday(supabase, userId, setup.mode, setup.rhythm);
 
   if (today.kind === "question") {
-    return (
-      <main className="page">
-        <QuestionFlow
-          key={today.userQuestionId}
-          userQuestionId={today.userQuestionId}
-          mode={setup.mode}
-          question={today.question}
-          initialNote={today.note}
-          initialResult={today.result}
-        />
-      </main>
+    const flow = (
+      <QuestionFlow
+        key={today.userQuestionId}
+        userQuestionId={today.userQuestionId}
+        mode={setup.mode}
+        question={today.question}
+        initialNote={today.note}
+        initialResult={today.result}
+      />
     );
+    return <main className="page">{today.checkIn ? <CheckIn>{flow}</CheckIn> : flow}</main>;
   }
 
   // Feedback right after a question, one screen at a time.

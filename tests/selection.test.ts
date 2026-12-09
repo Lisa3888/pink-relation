@@ -5,6 +5,7 @@ import fs from "node:fs";
 import {
   decideToday,
   isNewQuestionDue,
+  needsCheckIn,
   orderQuestions,
   REVIEW_CATEGORY,
   type HistoryItem,
@@ -143,4 +144,20 @@ test("only paused skipped questions left: wait until the earliest returns", () =
   assert.equal(r.kind, "wait");
   const later = decideToday({ ordered: order, history, rhythm: "daily", now: d("2026-12-20T10:00:00Z") });
   assert.deepEqual(later, { kind: "return", questionId: order[5].id });
+});
+
+test("gentle check-in after two skips in a row or a 'too hard' skip", () => {
+  const skip = (id: number, at: string, reason = "more_time"): HistoryItem => ({
+    question_id: id, status: "skipped", shown_at: at, answered_at: null, skip_count: 1,
+    return_after: null, skipped_at: at, skip_reason: reason,
+  });
+  assert.equal(needsCheckIn([]), false);
+  assert.equal(needsCheckIn([skip(1, "2026-12-01T09:00:00Z")]), false);
+  assert.equal(needsCheckIn([skip(1, "2026-12-01T09:00:00Z", "too_hard")]), true);
+  assert.equal(needsCheckIn([skip(1, "2026-12-01T09:00:00Z"), skip(2, "2026-12-01T09:05:00Z")]), true);
+  // An answer in between resets the streak.
+  assert.equal(
+    needsCheckIn([skip(1, "2026-12-01T09:00:00Z"), answered(3, "2026-12-02T09:00:00Z"), skip(2, "2026-12-03T09:00:00Z")]),
+    false,
+  );
 });

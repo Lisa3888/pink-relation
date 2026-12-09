@@ -1,0 +1,82 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { LegalPage, Todo } from "@/components/legal-page";
+
+export const metadata: Metadata = { title: "Datenschutz · Pink Relation" };
+
+// Draft. Must be reviewed before public launch.
+export default function PrivacyPage() {
+  return (
+    <LegalPage title="Datenschutzerklärung">
+      <p>Stand: Dezember 2026</p>
+
+      <h2>Wer ist verantwortlich?</h2>
+      <p>
+        <Todo>Vor- und Nachname, Anschrift, E-Mail-Adresse</Todo>
+      </p>
+
+      <h2>Was wir speichern</h2>
+      <ul>
+        <li>Deine E-Mail-Adresse, damit du dich per Anmeldelink anmelden kannst.</li>
+        <li>Deine Einstellungen: gewählter Modus und Rhythmus.</li>
+        <li>Welche Fragen dir gezeigt wurden, ob du sie beantwortet oder übersprungen hast und aus welchem Grund.</li>
+        <li>Deine Gedanken, Ergebnisse und dein Feedback zu den Fragen.</li>
+        <li>Den Zeitpunkt deiner Einwilligung.</li>
+      </ul>
+      <p>
+        Deine Notizen können sehr persönliche Inhalte enthalten, etwa zu Gesundheit oder
+        Partnerschaft. Wir speichern sie nur mit deiner ausdrücklichen Einwilligung (Art. 6
+        Abs. 1 lit. a und Art. 9 Abs. 2 lit. a DSGVO). Für die Anmeldung und die Funktionen der
+        App verarbeiten wir deine Daten zur Erfüllung des Nutzungsvertrags (Art. 6 Abs. 1
+        lit. b DSGVO).
+      </p>
+
+      <h2>Wer deine Daten sieht</h2>
+      <p>
+        Deine Antworten sind privat. Andere Nutzerinnen und Nutzer können sie nicht sehen. Wenn
+        du eine Frage mit deinem Partner teilst, wird nur der Text der Frage geteilt, nie deine
+        Notizen. Wir werten deine Inhalte nicht für Werbung aus und verkaufen keine Daten. Es
+        gibt keine KI-Auswertung.
+      </p>
+
+      <h2>Dienstleister</h2>
+      <ul>
+        <li>
+          Supabase (Datenbank und Anmeldung), Server in der EU. <Todo>Region und Firmensitz prüfen</Todo>
+        </li>
+        <li>
+          Vercel Inc. (Hosting der Website). Dabei können technische Zugriffsdaten wie
+          IP-Adresse und Zeitpunkt verarbeitet werden, auch in den USA, auf Grundlage von
+          Standardvertragsklauseln bzw. des EU-US Data Privacy Framework.{" "}
+          <Todo>Auftragsverarbeitungsverträge abschließen und hier bestätigen</Todo>
+        </li>
+      </ul>
+
+      <h2>Cookies</h2>
+      <p>
+        Wir verwenden nur technisch notwendige Cookies, die deine Anmeldung speichern. Es gibt
+        kein Tracking und keine Analyse-Cookies.
+      </p>
+
+      <h2>Wie lange wir speichern</h2>
+      <p>
+        Solange dein Konto besteht. Du kannst dein Konto jederzeit in den Einstellungen löschen.
+        Dabei werden alle deine Daten sofort und endgültig entfernt.
+      </p>
+
+      <h2>Deine Rechte</h2>
+      <p>
+        Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung,
+        Datenübertragbarkeit und Widerspruch. Eine Einwilligung kannst du jederzeit widerrufen,
+        am einfachsten, indem du dein Konto löschst. Außerdem kannst du dich bei einer
+        Datenschutz-Aufsichtsbehörde beschweren.
+      </p>
+
+      <h2>Kein Ersatz für Therapie</h2>
+      <p>
+        Pink Relation ist Coaching und keine Therapie. Hilfe in schweren Momenten findest du auf
+        der <Link href="/hilfe" className="text-berry underline underline-offset-4">Hilfeseite</Link>.
+      </p>
+    </LegalPage>
+  );
+}
