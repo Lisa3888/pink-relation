@@ -5,7 +5,9 @@ import { useState, useTransition } from "react";
 import { HelpTip } from "@/components/help-tip";
 import { ShareQuestion } from "@/components/share-question";
 import type { Mode } from "@/lib/constants";
-import { completeQuestion, saveReflection } from "./actions";
+import { OptionButton } from "@/components/options";
+import { SKIP_REASONS, type SkipReason } from "@/lib/feedback";
+import { completeQuestion, saveReflection, skipQuestion } from "./actions";
 
 type Props = {
   userQuestionId: string;
@@ -22,7 +24,9 @@ const RESULT_PROMPT: Record<Mode, string> = {
 
 export function QuestionFlow({ userQuestionId, mode, question, initialNote, initialResult }: Props) {
   const router = useRouter();
-  const [step, setStep] = useState<"question" | "result">("question");
+  const [step, setStep] = useState<"question" | "result" | "skip">("question");
+  const [reason, setReason] = useState<SkipReason | null>(null);
+  const [ownReason, setOwnReason] = useState("");
   const [note, setNote] = useState(initialNote);
   const [result, setResult] = useState(initialResult);
   const [error, setError] = useState<string | null>(null);
@@ -46,6 +50,56 @@ export function QuestionFlow({ userQuestionId, mode, question, initialNote, init
       if (r.ok) router.refresh();
       else fail();
     });
+  }
+
+  function skip() {
+    if (!reason) return;
+    setError(null);
+    startTransition(async () => {
+      if (note) await saveReflection({ userQuestionId, note });
+      const r = await skipQuestion({ userQuestionId, reason, ownReason });
+      if (r.ok) router.refresh();
+      else fail();
+    });
+  }
+
+  if (step === "skip") {
+    return (
+      <section className="flex flex-1 flex-col">
+        <p className="text-sm text-muted">Frage überspringen</p>
+        <h1 className="mt-3 font-serif text-2xl leading-snug text-berry">
+          Das ist völlig in Ordnung. Magst du sagen, warum?
+        </h1>
+        <p className="mt-3 text-sm text-muted">
+          Die Frage geht nicht verloren. Sie kommt später wieder, wenn es besser passt.
+        </p>
+        <div className="mt-6 flex flex-col gap-2" role="radiogroup">
+          {SKIP_REASONS.map((r) => (
+            <OptionButton key={r.value} selected={reason === r.value} onClick={() => setReason(r.value)}>
+              {r.label}
+            </OptionButton>
+          ))}
+        </div>
+        {reason === "other" && (
+          <textarea
+            aria-label="Dein Grund"
+            value={ownReason}
+            onChange={(e) => setOwnReason(e.target.value)}
+            rows={3}
+            maxLength={500}
+            placeholder="Dein Grund (freiwillig)"
+            className="mt-3 rounded-2xl border border-rose/50 bg-white px-4 py-3 text-base outline-none focus:border-berry"
+          />
+        )}
+        {error && <p className="mt-4 text-sm text-berry" role="alert">{error}</p>}
+        <button type="button" className="btn-primary mt-8" onClick={skip} disabled={pending || !reason}>
+          {pending ? "Einen Moment …" : "Überspringen"}
+        </button>
+        <button type="button" className="btn-quiet mt-2" onClick={() => setStep("question")} disabled={pending}>
+          Zurück zur Frage
+        </button>
+      </section>
+    );
   }
 
   if (step === "question") {
@@ -73,6 +127,9 @@ export function QuestionFlow({ userQuestionId, mode, question, initialNote, init
         {error && <p className="mt-4 text-sm text-berry" role="alert">{error}</p>}
         <button type="button" className="btn-primary mt-8" onClick={next} disabled={pending}>
           {pending ? "Wird gespeichert …" : "Weiter"}
+        </button>
+        <button type="button" className="btn-quiet mt-2" onClick={() => setStep("skip")} disabled={pending}>
+          Frage überspringen
         </button>
       </section>
     );

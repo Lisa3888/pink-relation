@@ -104,3 +104,43 @@ test("review question only after all others; then done", () => {
   const all30 = [...history, answered(order[29].id, "2026-03-01T09:00:00Z")];
   assert.deepEqual(decideToday({ ordered: order, history: all30, rhythm: "daily", now: d("2026-03-05T09:00:00Z") }), { kind: "done" });
 });
+
+test("skipped question does not block, returns after its pause, at most twice", () => {
+  const order = orderQuestions(selfQs, "u3");
+  const skipped = (count: number, returnAfter: string): HistoryItem => ({
+    question_id: order[0].id, status: "skipped", shown_at: "2026-12-01T09:00:00Z",
+    answered_at: null, skip_count: count, return_after: returnAfter,
+  });
+  // Right after skipping: the next new question comes the same day.
+  const sameDay = decideToday({ ordered: order, history: [skipped(1, "2026-12-08T09:00:00Z")], rhythm: "daily", now: d("2026-12-01T10:00:00Z") });
+  assert.deepEqual(sameDay, { kind: "new", questionId: order[1].id });
+  // After the pause it comes back (before new questions).
+  const history = [skipped(1, "2026-12-08T09:00:00Z"), answered(order[1].id, "2026-12-01T10:00:00Z")];
+  assert.deepEqual(decideToday({ ordered: order, history, rhythm: "daily", now: d("2026-12-08T10:00:00Z") }), {
+    kind: "return", questionId: order[0].id,
+  });
+  // Not before the pause is over.
+  assert.deepEqual(decideToday({ ordered: order, history, rhythm: "daily", now: d("2026-12-05T10:00:00Z") }), {
+    kind: "new", questionId: order[2].id,
+  });
+  // Skipped a second time: still returns. Third time: it rests.
+  const twice = [skipped(2, "2026-12-08T09:00:00Z"), answered(order[1].id, "2026-12-01T10:00:00Z")];
+  assert.equal(decideToday({ ordered: order, history: twice, rhythm: "daily", now: d("2026-12-08T10:00:00Z") }).kind, "return");
+  const thrice = [skipped(3, "2026-12-08T09:00:00Z"), answered(order[1].id, "2026-12-01T10:00:00Z")];
+  assert.deepEqual(decideToday({ ordered: order, history: thrice, rhythm: "daily", now: d("2026-12-08T10:00:00Z") }), {
+    kind: "new", questionId: order[2].id,
+  });
+});
+
+test("only paused skipped questions left: wait until the earliest returns", () => {
+  const order = orderQuestions(selfQs, "u4");
+  const history: HistoryItem[] = order.map((q, i) =>
+    i === 5
+      ? { question_id: q.id, status: "skipped", shown_at: "2026-12-01T09:00:00Z", answered_at: null, skip_count: 1, return_after: "2026-12-20T09:00:00Z" }
+      : answered(q.id, "2026-11-01T09:00:00Z"),
+  );
+  const r = decideToday({ ordered: order, history, rhythm: "daily", now: d("2026-12-10T09:00:00Z") });
+  assert.equal(r.kind, "wait");
+  const later = decideToday({ ordered: order, history, rhythm: "daily", now: d("2026-12-20T10:00:00Z") });
+  assert.deepEqual(later, { kind: "return", questionId: order[5].id });
+});

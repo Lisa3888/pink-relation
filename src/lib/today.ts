@@ -13,8 +13,16 @@ export type TodayView =
       note: string;
       result: string;
     }
-  | { kind: "wait"; nextDue: Date; last: { userQuestionId: string; question: Question; result: string } | null }
-  | { kind: "done" };
+  | { kind: "wait"; nextDue: Date; last: LastQuestion | null }
+  | { kind: "done"; last: LastQuestion | null };
+
+export type LastQuestion = {
+  userQuestionId: string;
+  question: Question;
+  result: string;
+  /** Feedback already given (or dismissed), by type. */
+  feedback: Partial<Record<"question" | "conversation" | "self", Record<string, unknown>>>;
+};
 
 const HISTORY_COLUMNS = "id, question_id, status, shown_at, answered_at, skip_count, return_after";
 
@@ -41,20 +49,18 @@ export async function getToday(
     now: new Date(),
   });
 
-  if (decision.kind === "done") return { kind: "done" };
-
-  if (decision.kind === "wait") {
-    const lastRow = rows.find((r) => r.question_id === decision.lastQuestionId);
-    let last = null;
-    if (lastRow) {
-      const { data: refl } = await supabase
-        .from("reflections")
-        .select("result")
-        .eq("user_question_id", lastRow.id)
-        .maybeSingle();
-      last = { userQuestionId: lastRow.id, question: byId.get(lastRow.question_id)!, result: refl?.result ?? "" };
-    }
-    return { kind: "wait", nextDue: decision.nextDue, last };
+  if (decision.kind === "done" || decision.kind === "wait") {
+    const lastId =
+      decision.kind === "wait"
+        ? decision.lastQuestionId
+        : [...rows]
+            .filter((r) => r.status === "answered")
+            .sort((a, b) => (b.answered_at ?? "").localeCompare(a.answered_at ?? ""))[0]?.question_id;
+    const lastRow = rows.find((r) => r.question_id === lastId);
+    const last = lastRow ? await loadLast(supabase, lastRow.id, byId.get(lastRow.question_id)!) : null;
+    return decision.kind === "wait"
+      ? { kind: "wait", nextDue: decision.nextDue, last }
+      : { kind: "done", last };
   }
 
   const userQuestionId = await markShown(supabase, userId, decision.kind, decision.questionId, rows);
@@ -71,6 +77,20 @@ export async function getToday(
     note: refl?.note ?? "",
     result: refl?.result ?? "",
   };
+}
+
+async function loadLast(
+  supabase: SupabaseClient,
+  userQuestionId: string,
+  question: Question,
+): Promise<LastQuestion> {
+  const [{ data: refl }, { data: fb }] = await Promise.all([
+    supabase.from("reflections").select("result").eq("user_question_id", userQuestionId).maybeSingle(),
+    supabase.from("feedback").select("type, answers").eq("user_question_id", userQuestionId),
+  ]);
+  const feedback: LastQuestion["feedback"] = {};
+  for (const f of fb ?? []) feedback[f.type as keyof LastQuestion["feedback"]] = f.answers;
+  return { userQuestionId, question, result: refl?.result ?? "", feedback };
 }
 
 async function markShown(

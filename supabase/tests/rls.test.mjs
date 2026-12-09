@@ -80,6 +80,14 @@ await as("authenticated", A, async () => {
 await as("authenticated", B, async () => {
   ok(!!(await err(`insert into reflections (user_question_id, note) values ('${uqA}', 'x') on conflict (user_question_id) do update set note = excluded.note`)), "B cannot upsert A's note");
 });
+// Feedback upsert per type and skipping
+await as("authenticated", A, async () => {
+  await q(`insert into feedback (user_question_id, type, answers) values ('${uqA}', 'question', '{"dismissed":true}') on conflict (user_question_id, type) do update set answers = excluded.answers`);
+  ok((await q("select count(*)::int c from feedback where type = 'question'"))[0].c === 1, "feedback upsert keeps one row per type");
+  const uq2 = (await q(`insert into user_questions (user_id, question_id) values ('${A}', 2) returning id`))[0].id;
+  await q(`update user_questions set status = 'skipped', skip_reason = 'too_hard', skip_count = skip_count + 1, return_after = now() + interval '7 days' where id = '${uq2}'`);
+  ok((await q(`select skip_count from user_questions where id = '${uq2}'`))[0].skip_count === 1, "A can skip own question");
+});
 // Onboarding: upsert of own settings works and persists
 await as("authenticated", B, async () => {
   for (let i = 0; i < 2; i++) {

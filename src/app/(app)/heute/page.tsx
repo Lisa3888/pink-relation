@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { ShareQuestion } from "@/components/share-question";
 import { requireUser } from "@/lib/auth";
+import type { Mode } from "@/lib/constants";
 import { getSetup } from "@/lib/setup";
-import { formatNextDue, getToday } from "@/lib/today";
+import { formatNextDue, getToday, type LastQuestion } from "@/lib/today";
+import { ConversationFeedback, QuestionFeedbackForm, SelfFeedbackForm } from "./feedback-forms";
 import { QuestionFlow } from "./question-flow";
 import { ResultEditor } from "./result-editor";
-import { ShareQuestion } from "@/components/share-question";
 
 export const metadata: Metadata = { title: "Heute · Pink Relation" };
 
@@ -31,34 +33,57 @@ export default async function TodayPage() {
     );
   }
 
-  if (today.kind === "done") {
+  // Feedback right after a question, one screen at a time.
+  const last = today.last;
+  if (last && !last.feedback.question) {
     return (
       <main className="page">
-        <h1 className="font-serif text-3xl leading-snug text-berry">Du hast alle Fragen beantwortet.</h1>
-        <p className="mt-4 leading-relaxed text-muted">
-          Danke, dass du dir die Zeit genommen hast. Deine Antworten findest du jederzeit in deinem
-          Verlauf.
-        </p>
+        <QuestionFeedbackForm userQuestionId={last.userQuestionId} />
+      </main>
+    );
+  }
+  if (last && setup.mode === "self" && !last.feedback.self) {
+    return (
+      <main className="page">
+        <SelfFeedbackForm userQuestionId={last.userQuestionId} />
       </main>
     );
   }
 
   return (
     <main className="page">
-      <h1 className="font-serif text-3xl leading-snug text-berry">Für heute bist du fertig.</h1>
-      <p className="mt-4 leading-relaxed text-muted">
-        Deine nächste Frage kommt {formatNextDue(today.nextDue)}.
-      </p>
-      {today.last && (
-        <section className="mt-10 rounded-2xl bg-blush px-5 py-5">
-          <p className="text-sm text-muted">Deine letzte Frage</p>
-          <p className="mt-2 font-serif text-lg leading-snug text-berry">{today.last.question.text}</p>
-          {setup.mode === "partner" && (
-            <ShareQuestion questionId={today.last.question.id} text={today.last.question.text} />
-          )}
-          <ResultEditor userQuestionId={today.last.userQuestionId} initial={today.last.result} />
-        </section>
+      {today.kind === "done" ? (
+        <>
+          <h1 className="font-serif text-3xl leading-snug text-berry">Du hast alle Fragen beantwortet.</h1>
+          <p className="mt-4 leading-relaxed text-muted">
+            Danke, dass du dir die Zeit genommen hast. Deine Antworten findest du jederzeit in
+            deinem Verlauf.
+          </p>
+        </>
+      ) : (
+        <>
+          <h1 className="font-serif text-3xl leading-snug text-berry">Für heute bist du fertig.</h1>
+          <p className="mt-4 leading-relaxed text-muted">
+            Deine nächste Frage kommt {formatNextDue(today.nextDue)}.
+          </p>
+        </>
       )}
+      {last && <LastQuestionCard last={last} mode={setup.mode} />}
     </main>
+  );
+}
+
+function LastQuestionCard({ last, mode }: { last: LastQuestion; mode: Mode }) {
+  const discussed = last.feedback.conversation?.discussed as string | undefined;
+  return (
+    <section className="mt-10 rounded-2xl bg-blush px-5 py-5">
+      <p className="text-sm text-muted">Deine letzte Frage</p>
+      <p className="mt-2 font-serif text-lg leading-snug text-berry">{last.question.text}</p>
+      {mode === "partner" && <ShareQuestion questionId={last.question.id} text={last.question.text} />}
+      {mode === "partner" && (!discussed || discussed === "not_yet") && (
+        <ConversationFeedback userQuestionId={last.userQuestionId} previous={discussed} />
+      )}
+      <ResultEditor userQuestionId={last.userQuestionId} initial={last.result} />
+    </section>
   );
 }
