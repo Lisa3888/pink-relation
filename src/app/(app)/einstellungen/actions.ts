@@ -18,6 +18,7 @@ export async function deleteAccount(): Promise<{ ok: boolean }> {
   const { supabase } = await requireUser();
   const { error } = await supabase.rpc("delete_my_account");
   if (error) return { ok: false };
-  await supabase.auth.signOut();
+  // The user no longer exists on the server: only clear the local session cookies.
+  await supabase.auth.signOut({ scope: "local" });
   redirect("/?geloescht=1");
 }
