@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+/* Pink Relation palette */
+@theme {
+  --color-rose: #c4959a;      /* Dusty Rose */
+  --color-blush: #f4e1df;     /* Soft Blush */
+  --color-berry: #7b2d4b;     /* Deep Berry */
+  --color-berry-dark: #5e2139;
+  --color-cream: #fbf6f0;     /* Warm Cream */
+  --color-charcoal: #2f2b2d;  /* Charcoal */
+  --color-muted: #6b6266;
+
+  --font-serif: var(--font-lora), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+html {
+  background: var(--color-cream);
+  color: var(--color-charcoal);
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-berry);
+  outline-offset: 2px;
+}

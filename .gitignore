@@ -1,13 +1,29 @@
+# dependencies
 node_modules/
+
+# next.js / build output
 .next/
 out/
 build/
+*.tsbuildinfo
+next-env.d.ts
+
+# env files: secrets only in .env.local and Vercel
 .env
 .env.*
 !.env.example
+
+# platform
 .vercel/
-*.log
-.DS_Store
-*.tsbuildinfo
-next-env.d.ts
 .supabase/
+
+# local tooling
+.claude/settings.local.json
+
+# documents (not part of the repo)
+*.docx
+
+# misc
+*.log
+*.pem
+.DS_Store
