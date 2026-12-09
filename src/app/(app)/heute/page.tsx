@@ -5,6 +5,7 @@ import { getSetup } from "@/lib/setup";
 import { formatNextDue, getToday } from "@/lib/today";
 import { QuestionFlow } from "./question-flow";
 import { ResultEditor } from "./result-editor";
+import { ShareQuestion } from "@/components/share-question";
 
 export const metadata: Metadata = { title: "Heute · Pink Relation" };
 
@@ -52,6 +53,9 @@ export default async function TodayPage() {
         <section className="mt-10 rounded-2xl bg-blush px-5 py-5">
           <p className="text-sm text-muted">Deine letzte Frage</p>
           <p className="mt-2 font-serif text-lg leading-snug text-berry">{today.last.question.text}</p>
+          {setup.mode === "partner" && (
+            <ShareQuestion questionId={today.last.question.id} text={today.last.question.text} />
+          )}
           <ResultEditor userQuestionId={today.last.userQuestionId} initial={today.last.result} />
         </section>
       )}

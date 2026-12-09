@@ -3,13 +3,14 @@
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { HelpTip } from "@/components/help-tip";
+import { ShareQuestion } from "@/components/share-question";
 import type { Mode } from "@/lib/constants";
 import { completeQuestion, saveReflection } from "./actions";
 
 type Props = {
   userQuestionId: string;
   mode: Mode;
-  question: { text: string; tip: string };
+  question: { id: number; text: string; tip: string };
   initialNote: string;
   initialResult: string;
 };
@@ -55,6 +56,7 @@ export function QuestionFlow({ userQuestionId, mode, question, initialNote, init
           {question.text}
         </h1>
         <HelpTip tip={question.tip} />
+        {mode === "partner" && <ShareQuestion questionId={question.id} text={question.text} />}
         <label htmlFor="note" className="mt-8 text-sm font-medium">
           Deine Gedanken dazu
         </label>
