@@ -12,11 +12,11 @@ Nach jeder Frage und nach einem möglichen Gespräch gibt die Person ein kurzes,
 
 ## Feedback zum Gespräch (nur Partnermodus, wenn es ein Gespräch gab)
 
-1.  **Hast du die Frage mit deinem Partner besprochen?** Ja, nein oder noch nicht.
+1.  **Hast du die Frage mit deiner*m Partner*in besprochen?** Ja, nein oder noch nicht.
 
 2.  **Wie hast du das Gespräch erlebt?** Ich habe mich wertgeschätzt gefühlt. Wir konnten uns gut austauschen. Es sind Vorwürfe gefallen. Ich habe mich nicht verstanden gefühlt. Wir konnten mit der Frage beide wenig anfangen.
 
-3.  **Wie hast du deinen Partner bei dieser Frage erlebt?** Aus meiner Empfindung hatte er es leichter, ähnlich schwer oder schwerer als ich, oder: Das kann ich nicht einschätzen.
+3.  **Wie hast du deine*n Partner*in bei dieser Frage erlebt?** Aus meiner Empfindung fiel es meiner*m Partner*in leichter, ähnlich schwer oder schwerer als mir, oder: Das kann ich nicht einschätzen.
 
 4.  **Was nimmst du aus dem Gespräch mit?** Freitext, optional. Das ist das Ergebnis des Gesprächs und bleibt privat, außer die Person teilt es freiwillig.
 
@@ -28,7 +28,7 @@ Nach jeder Frage und nach einem möglichen Gespräch gibt die Person ein kurzes,
 
 ## Was die Antworten zeigen
 
-Die App wertet die Einordnungen später aus. Fragen, die oft als herausfordernd gelten oder bei denen der Partner als schwerer erlebt wird, markiert sie als Themen mit Vertiefungsbedarf. Fragen, die glasklar und leicht waren, gelten als geklärt und bekommen weniger Aufmerksamkeit. Mit der KI-Ausbaustufe wählt die App die nächsten Fragen danach aus. Wichtig: Die Einschätzung, wie der Partner es erlebt hat, ist nur die Wahrnehmung der Person und kein Urteil über den Partner.
+Die App wertet die Einordnungen später aus. Fragen, die oft als herausfordernd gelten oder bei denen die*der Partner*in als schwerer erlebt wird, markiert sie als Themen mit Vertiefungsbedarf. Fragen, die glasklar und leicht waren, gelten als geklärt und bekommen weniger Aufmerksamkeit. Mit der KI-Ausbaustufe wählt die App die nächsten Fragen danach aus. Wichtig: Die Einschätzung, wie die*der Partner*in es erlebt hat, ist nur die Wahrnehmung der Person und kein Urteil über die*den Partner*in.
 
 ## Frage überspringen mit Begründung
 

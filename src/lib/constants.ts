@@ -11,8 +11,8 @@ export const MODES: { value: Mode; label: string; description: string }[] = [
   },
   {
     value: "partner",
-    label: "Die Beziehung zu meinem Partner",
-    description: "Du klärst eine Frage für dich und entscheidest, ob du sie mit ihm besprichst.",
+    label: "Die Beziehung zu meiner*m Partner*in",
+    description: "Du klärst eine Frage für dich und entscheidest, ob ihr sie gemeinsam besprecht.",
   },
 ];
 

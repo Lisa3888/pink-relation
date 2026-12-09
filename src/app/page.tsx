@@ -17,7 +17,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
       </h1>
       <p className="mt-6 text-base leading-relaxed text-muted">
         Jeden Tag eine Frage, die dich auf ein Gespräch vorbereitet, mit dir selbst oder mit
-        deinem Partner. Das Gespräch selbst findet ganz bei euch statt.
+        deiner*m Partner*in. Das Gespräch selbst findet ganz bei euch statt.
       </p>
       <div className="mt-10">
         {signedIn ? (

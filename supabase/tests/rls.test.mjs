@@ -34,6 +34,13 @@ ok((await q("select count(*)::int c from questions"))[0].c === 60, "60 questions
 ok((await q("select count(*)::int c from questions where mode='self'"))[0].c === 30, "30 self");
 ok((await q("select category from questions where mode='partner' and position=30"))[0].category === "Rückblick", "partner #30 is Rückblick");
 
+// Partner questions use inclusive wording (Partner*in, no er/ihn/sein)
+{
+  const bad = await q(`select position, text, tip from questions where mode = 'partner' and (
+    text || ' ' || tip ~ '\\m(er|ihn|ihm|seine|seiner|seinen|seinem)\\M'
+    or text || ' ' || tip ~ 'Partner(?!\\*in)')`);
+  ok(bad.length === 0, "partner questions use inclusive wording" + (bad.length ? ": " + bad.map((b) => b.position).join(",") : ""));
+}
 // Anon: questions readable, user tables not
 await as("anon", null, async () => {
   ok(!!(await err("select public.owns_user_question(gen_random_uuid())")), "anon cannot call RLS helper");

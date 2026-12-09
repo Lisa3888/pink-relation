@@ -9,7 +9,7 @@ const lora = Lora({ variable: "--font-lora", subsets: ["latin"] });
 export const metadata: Metadata = {
   title: "Pink Relation",
   description:
-    "Fünf Minuten am Tag, um dich auf ein Gespräch mit dir selbst oder deinem Partner vorzubereiten.",
+    "Fünf Minuten am Tag, um dich auf ein Gespräch mit dir selbst oder deiner*m Partner*in vorzubereiten.",
 };
 
 export const viewport: Viewport = {

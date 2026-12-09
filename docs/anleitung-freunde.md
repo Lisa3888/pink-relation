@@ -1,7 +1,7 @@
 # Pink Relation ausprobieren
 
 Danke, dass du mittestest! Pink Relation bereitet dich in höchstens fünf Minuten am Tag auf
-ein Gespräch vor, mit dir selbst oder mit deinem Partner. Das Gespräch selbst findet
+ein Gespräch vor, mit dir selbst oder mit deiner*m Partner*in. Das Gespräch selbst findet
 außerhalb der App statt.
 
 **So geht's**

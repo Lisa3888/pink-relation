@@ -34,7 +34,7 @@ export default function PrivacyPage() {
       <h2>Wer deine Daten sieht</h2>
       <p>
         Deine Antworten sind privat. Andere Nutzerinnen und Nutzer können sie nicht sehen. Wenn
-        du eine Frage mit deinem Partner teilst, wird nur der Text der Frage geteilt, nie deine
+        du eine Frage mit deiner*m Partner*in teilst, wird nur der Text der Frage geteilt, nie deine
         Notizen. Wir werten deine Inhalte nicht für Werbung aus und verkaufen keine Daten. Es
         gibt keine KI-Auswertung.
       </p>

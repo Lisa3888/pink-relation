@@ -35,7 +35,7 @@ export function ShareQuestion({ questionId, text }: { questionId: number; text: 
   return (
     <div className="mt-6">
       <button type="button" className="btn-secondary w-full" onClick={share}>
-        Frage mit deinem Partner teilen
+        Frage mit deiner*m Partner*in teilen
       </button>
       {open && (
         <div className="mt-3 flex flex-col gap-2 rounded-2xl border border-rose/40 bg-white px-5 py-4">

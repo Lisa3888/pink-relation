@@ -210,7 +210,7 @@ export function ConversationFeedback({
 
   return (
     <section className="mt-6 rounded-2xl border border-rose/40 bg-white px-5 py-5">
-      <FieldTitle>Hast du die Frage mit deinem Partner besprochen?</FieldTitle>
+      <FieldTitle>Hast du die Frage mit deiner*m Partner*in besprochen?</FieldTitle>
       <div className="flex flex-col gap-2" role="radiogroup">
         {DISCUSSED.map((o) => (
           <OptionButton key={o.value} selected={discussed === o.value} onClick={() => setDiscussed(o.value)}>
@@ -232,7 +232,7 @@ export function ConversationFeedback({
             </div>
           </div>
           <div className="mt-8">
-            <FieldTitle>Wie hast du deinen Partner bei dieser Frage erlebt?</FieldTitle>
+            <FieldTitle>Wie hast du deine*n Partner*in bei dieser Frage erlebt?</FieldTitle>
             <div className="flex flex-col gap-2" role="radiogroup">
               {PARTNER_EASE.map((o) => (
                 <OptionButton key={o.value} selected={partnerEase === o.value} onClick={() => setPartnerEase(o.value)}>
@@ -241,7 +241,7 @@ export function ConversationFeedback({
               ))}
             </div>
             <p className="mt-2 text-xs text-muted">
-              Das ist nur deine Wahrnehmung und kein Urteil über deinen Partner.
+              Das ist nur deine Wahrnehmung und kein Urteil über deine*n Partner*in.
             </p>
           </div>
           <div className="mt-8">

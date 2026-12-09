@@ -38,7 +38,7 @@ Konto A auf dem Laptop, Konto B auf dem Handy. Zwei verschiedene E-Mail-Adressen
 | 3 | Migrationen 4 und 5 müssen in Supabase laufen, sonst hängt das Onboarding (fehlende Spalte `consented_at`) und Löschen schlägt fehl. | offen (Lisa) |
 | 4 | Impressum und Datenschutz enthalten Platzhalter; rechtlich prüfen lassen, AV-Verträge mit Supabase und Vercel. | offen (Lisa) |
 | 5 | Nummern auf der Hilfeseite vor dem Start einmal prüfen. | offen (Lisa) |
-| 6 | Partnerfragen und Feedbacktexte sprechen vom Partner als „er/ihn“ (aus dem Fragenset). Für gleichgeschlechtliche Paare ggf. neutral formulieren. | Entscheidung offen |
+| 6 | Partnerfragen und Texte sprachen vom Partner als „er/ihn“. Jetzt durchgehend „Partner*in“ ohne Pronomen (Migration 20261210000006). | behoben |
 | 7 | Silbentrennung in Überschriften und linksbündiger Text in zweizeiligen Buttons | behoben |
 | 8 | Verlauf zeigte Notizen nicht, falls Supabase sie als Liste liefert | behoben |
 | 9 | Abmelden nach Kontolöschung fragte den Server nach dem gelöschten Konto | behoben |

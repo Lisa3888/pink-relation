@@ -31,9 +31,9 @@ export const EXPERIENCES = [
 ] as const;
 
 export const PARTNER_EASE = [
-  { value: "easier", label: "Aus meiner Empfindung hatte er es leichter als ich." },
-  { value: "similar", label: "Aus meiner Empfindung war es für ihn ähnlich schwer." },
-  { value: "harder", label: "Aus meiner Empfindung hatte er es schwerer als ich." },
+  { value: "easier", label: "Aus meiner Empfindung fiel es meiner*m Partner*in leichter als mir." },
+  { value: "similar", label: "Aus meiner Empfindung fiel es meiner*m Partner*in ähnlich schwer wie mir." },
+  { value: "harder", label: "Aus meiner Empfindung fiel es meiner*m Partner*in schwerer als mir." },
   { value: "unknown", label: "Das kann ich nicht einschätzen." },
 ] as const;
 
