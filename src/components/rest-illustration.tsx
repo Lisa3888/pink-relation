@@ -1,5 +1,5 @@
 // Calm illustration for "Für heute bist du fertig": the logo's two leaves on a soft hill
-// under a pale sun, in the brand colours (salbei, tanne, nebel, creme). Decorative only.
+// under a pale sun, in the brand colours (salbei, tanne, nebel, creme; second leaf rosa as in the logo). Decorative only.
 const LEAF = "M0,-150 C70,-85 70,85 0,150 C-70,85 -70,-85 0,-150 Z";
 
 export function RestIllustration({ className = "" }: { className?: string }) {
@@ -21,7 +21,7 @@ export function RestIllustration({ className = "" }: { className?: string }) {
       </g>
       <g transform="translate(118 104) scale(0.2) translate(-256 -256)">
         <path d={LEAF} fill="#4F7F6B" transform="translate(216 256) rotate(-24)" />
-        <path d={LEAF} fill="#A9C2B3" transform="translate(296 256) rotate(24)" />
+        <path d={LEAF} fill="#D9A0B0" transform="translate(296 256) rotate(24)" />
         <g clipPath="url(#rest-leaf)">
           <path d={LEAF} fill="#2F4A40" transform="translate(296 256) rotate(24)" />
         </g>

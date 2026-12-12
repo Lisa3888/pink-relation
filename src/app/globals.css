@@ -7,6 +7,7 @@
   --color-nebel: #a9c2b3;         /* accent: reflection / review areas (surface only, never text) */
   --color-creme: #f3efe3;         /* surface: page background, info boxes */
   --color-salbei-leise: #e3ede7;  /* quiet action, e.g. tip pill */
+  --color-rosa: #d9a0b0;          /* rosé accent: logo leaf, answer line (surface/line/mark only, never text) */
 
   --font-display: var(--font-fraunces), Georgia, serif;
   --font-sans: var(--font-inter), system-ui, sans-serif;

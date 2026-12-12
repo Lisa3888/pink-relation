@@ -1,6 +1,6 @@
 import { DISCUSSED, EXPERIENCES, NOT_DISCUSSED_REASONS, PARTNER_EASE } from "@/lib/feedback";
 
-// Answer block, variant C (docs/design.md): small tanne label, answer with a decorative nebel line.
+// Answer block, variant C (docs/design.md): small tanne label, answer with a decorative rosé line.
 // Used wherever the user's own answers are shown (last-question card, history, conversation).
 export function AnswerBlock({
   label,
@@ -18,7 +18,7 @@ export function AnswerBlock({
     <div>
       <p className="text-xs font-medium text-tanne">{label}</p>
       <div
-        className={`mt-1.5 whitespace-pre-wrap border-l-[3px] border-nebel pl-3 text-base leading-relaxed text-gray-900 ${
+        className={`mt-1.5 whitespace-pre-wrap border-l-[3px] border-rosa pl-3 text-base leading-relaxed text-gray-900 ${
           clamp ? "line-clamp-4" : ""
         }`}
       >
