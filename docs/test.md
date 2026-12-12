@@ -70,7 +70,8 @@ Fragen in Folge erscheint jedes Mal die ruhige Nachfrage, dort „Ich möchte we
 25. Verlauf: A sieht nichts von B und umgekehrt.
 26. Einstellungen: Rhythmus ändern, neu laden, bleibt erhalten.
 27. Navigation mit vier Einträgen (Heute, Verlauf, Einstellungen, Anleitung) passt auf das Handy, jeder Eintrag
-    gut antippbar.
+    gut antippbar. Der aktuelle Eintrag ist fett und unterstrichen, auch auf „Anleitung“ (dort mit Navigation,
+    wenn angemeldet).
 28. Zum Schluss mit einem Konto „Konto und alle Daten löschen“ → „Ja, endgültig löschen“: Startseite mit Bestätigung;
     im Supabase Table Editor keine Zeilen mehr für dieses Konto.
 

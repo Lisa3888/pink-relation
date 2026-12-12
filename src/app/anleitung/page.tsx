@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AppHeader } from "@/components/app-header";
 import { getUserId } from "@/lib/auth";
 import type { Mode } from "@/lib/constants";
 import { getSetup } from "@/lib/setup";
@@ -230,44 +231,52 @@ export default async function GuidePage() {
   const { signedIn, mode } = await currentMode();
 
   return (
-    <main className="page">
-      <Link href="/" className="text-sm tracking-wide text-tanne uppercase">
-        Pink Relation
-      </Link>
-      <h1 className="mt-4 font-display text-3xl leading-snug text-tanne">So funktioniert&apos;s</h1>
-      <p className="mt-4 leading-relaxed text-gray-700">
-        Pink Relation bereitet dich in höchstens fünf Minuten am Tag auf ein Gespräch vor, mit dir selbst oder mit
-        deiner*m Partner*in. Das Gespräch selbst findet außerhalb der App statt. Die App gibt dir die Frage, ein
-        bisschen Hilfe beim Nachdenken und einen Ort für deine Gedanken. Was du aufschreibst, ist privat. Andere
-        Nutzer*innen sehen es nicht.
-      </p>
+    <>
+      {/* Signed-in users keep the app navigation here (with "Anleitung" marked as current). */}
+      {signedIn && <AppHeader />}
+      <main className="page">
+        {!signedIn && (
+          <Link href="/" className="text-sm tracking-wide text-tanne uppercase">
+            Pink Relation
+          </Link>
+        )}
+        <h1 className={`${signedIn ? "" : "mt-4 "}font-display text-3xl leading-snug text-tanne`}>
+          So funktioniert&apos;s
+        </h1>
+        <p className="mt-4 leading-relaxed text-gray-700">
+          Pink Relation bereitet dich in höchstens fünf Minuten am Tag auf ein Gespräch vor, mit dir selbst oder mit
+          deiner*m Partner*in. Das Gespräch selbst findet außerhalb der App statt. Die App gibt dir die Frage, ein
+          bisschen Hilfe beim Nachdenken und einen Ort für deine Gedanken. Was du aufschreibst, ist privat. Andere
+          Nutzer*innen sehen es nicht.
+        </p>
 
-      <div className="mt-8 flex flex-col gap-3">
-        {arrange(mode).map(({ section, open }) => (
-          <details
-            key={section.id}
-            open={open}
-            className="group rounded-2xl border border-gray-100 bg-white shadow-sm"
-          >
-            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-2xl px-5 py-3 [&::-webkit-details-marker]:hidden">
-              <h2 className="font-display text-lg font-medium text-tanne">{section.title}</h2>
-              <span aria-hidden className="text-tanne transition-transform group-open:rotate-180">
-                ▾
-              </span>
-            </summary>
-            <div className="px-5 pb-5 text-sm leading-relaxed text-gray-700">{section.body}</div>
-          </details>
-        ))}
-      </div>
+        <div className="mt-8 flex flex-col gap-3">
+          {arrange(mode).map(({ section, open }) => (
+            <details
+              key={section.id}
+              open={open}
+              className="group rounded-2xl border border-gray-100 bg-white shadow-sm"
+            >
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-2xl px-5 py-3 [&::-webkit-details-marker]:hidden">
+                <h2 className="font-display text-lg font-medium text-tanne">{section.title}</h2>
+                <span aria-hidden className="text-tanne transition-transform group-open:rotate-180">
+                  ▾
+                </span>
+              </summary>
+              <div className="px-5 pb-5 text-sm leading-relaxed text-gray-700">{section.body}</div>
+            </details>
+          ))}
+        </div>
 
-      <div className="mt-10 flex flex-col gap-3">
-        <Link href={signedIn ? "/heute" : "/login"} className="btn-primary w-full">
-          {signedIn ? "Zu meiner Frage" : "Anmelden"}
-        </Link>
-        <Link href="/hilfe" className="btn-quiet self-start px-0">
-          Zur Hilfe in schweren Momenten
-        </Link>
-      </div>
-    </main>
+        <div className="mt-10 flex flex-col gap-3">
+          <Link href={signedIn ? "/heute" : "/login"} className="btn-primary w-full">
+            {signedIn ? "Zu meiner Frage" : "Anmelden"}
+          </Link>
+          <Link href="/hilfe" className="btn-quiet self-start px-0">
+            Zur Hilfe in schweren Momenten
+          </Link>
+        </div>
+      </main>
+    </>
   );
 }
