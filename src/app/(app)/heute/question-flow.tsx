@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
+import { AutoTextarea, CharCount } from "@/components/auto-textarea";
 import { HelpPills } from "@/components/help-pills";
 import { ShareQuestion } from "@/components/share-question";
 import type { Mode } from "@/lib/constants";
@@ -104,6 +105,7 @@ export function QuestionFlow({ userQuestionId, mode, question, initialNote, init
               placeholder="Ein Satz reicht."
               className="mt-2 min-h-11 rounded-full border border-gray-200 bg-white px-4 text-base outline-none focus:border-salbei"
             />
+            <CharCount length={insight.length} max={300} />
           </>
         )}
         {error && <p className="mt-4 text-sm text-red-600" role="alert">! {error}</p>}
@@ -153,11 +155,11 @@ export function QuestionFlow({ userQuestionId, mode, question, initialNote, init
           </p>
         )}
         {reason === "other" && (
-          <textarea
+          <AutoTextarea
             aria-label="Dein Grund"
             value={ownReason}
             onChange={(e) => setOwnReason(e.target.value)}
-            rows={3}
+            minRows={4}
             maxLength={500}
             placeholder="Dein Grund (freiwillig)"
             className="mt-3 rounded-2xl border border-gray-200 bg-white px-4 py-3 text-base outline-none focus:border-salbei"
@@ -190,11 +192,11 @@ export function QuestionFlow({ userQuestionId, mode, question, initialNote, init
         <label htmlFor="note" className="mt-8 text-sm font-medium">
           Deine Gedanken dazu
         </label>
-        <textarea
+        <AutoTextarea
           id="note"
           value={note}
           onChange={(e) => setNote(e.target.value)}
-          rows={6}
+          minRows={4}
           maxLength={5000}
           placeholder="Schreib auf, was dir einfällt. Stichworte reichen."
           className="mt-2 rounded-2xl border border-gray-200 bg-white px-4 py-3 text-base leading-relaxed outline-none focus:border-salbei"
@@ -217,12 +219,12 @@ export function QuestionFlow({ userQuestionId, mode, question, initialNote, init
       <p className="text-sm text-gray-700">Dein Ergebnis (freiwillig)</p>
       <h1 className="mt-3 font-display text-2xl leading-snug text-tanne">{resultQ.question}</h1>
       <p className="mt-3 text-sm text-gray-700">Ein Satz genügt. Du kannst das auch später ergänzen.</p>
-      <textarea
+      <AutoTextarea
         aria-label="Dein Ergebnis"
         placeholder={resultQ.starter || undefined}
         value={result}
         onChange={(e) => setResult(e.target.value)}
-        rows={4}
+        minRows={3}
         maxLength={5000}
         className="mt-6 rounded-2xl border border-gray-200 bg-white px-4 py-3 text-base leading-relaxed outline-none focus:border-salbei"
       />

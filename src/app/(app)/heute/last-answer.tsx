@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { AutoTextarea } from "@/components/auto-textarea";
 import { saveReflection } from "./actions";
 
 // The last answered question's texts, read-only by default; "Bearbeiten" opens both fields.
@@ -50,22 +51,22 @@ export function LastAnswer({
         <label htmlFor="last-note" className="text-xs font-medium text-gray-700">
           Deine Gedanken
         </label>
-        <textarea
+        <AutoTextarea
           id="last-note"
           value={draft.note}
           onChange={(e) => setDraft({ ...draft, note: e.target.value })}
-          rows={4}
+          minRows={4}
           maxLength={5000}
           className={field}
         />
         <label htmlFor="last-result" className="mt-4 text-xs font-medium text-gray-700">
           {resultLabel}
         </label>
-        <textarea
+        <AutoTextarea
           id="last-result"
           value={draft.result}
           onChange={(e) => setDraft({ ...draft, result: e.target.value })}
-          rows={3}
+          minRows={3}
           maxLength={5000}
           placeholder={resultPlaceholder}
           className={field}
