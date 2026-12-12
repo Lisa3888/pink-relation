@@ -54,7 +54,7 @@ export default async function HistoryPage() {
   return (
     <main className="page">
       <h1 className="font-display text-3xl leading-snug text-tanne">Dein Verlauf</h1>
-      <p className="mt-3 text-sm text-gray-700">Alle bisherigen Fragen mit deinen Gedanken. Nur für dich.</p>
+      <p className="mt-3 text-sm text-gray-700">Alle bisherigen Fragen mit deinen Gedanken. Andere Nutzer*innen sehen das nicht.</p>
 
       {error && (
         <p className="mt-8 text-sm text-tanne" role="alert">

@@ -219,7 +219,7 @@ export function QuestionFlow({ userQuestionId, mode, question, initialNote, init
           placeholder="Schreib auf, was dir einfällt. Stichworte reichen."
           className="mt-2 rounded-2xl border border-gray-200 bg-white px-4 py-3 text-base leading-relaxed outline-none focus:border-salbei"
         />
-        <p className="mt-2 text-xs text-gray-500">Nur für dich sichtbar.</p>
+        <p className="mt-2 text-xs text-gray-500">Andere Nutzer*innen sehen das nicht.</p>
         {error && <p className="mt-4 text-sm text-tanne" role="alert">{error}</p>}
         <button type="button" className="btn-primary mt-8" onClick={next} disabled={pending}>
           {pending ? "Wird gespeichert …" : "Weiter"}
