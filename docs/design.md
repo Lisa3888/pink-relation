@@ -45,15 +45,14 @@ Weil Salbei und Erfolgs-Grün nah beieinander liegen, trägt jede Statusmeldung 
 ## 1a. Logo-Fassungen (freigegeben 12.12.2026)
 
 Das Zeichen besteht aus zwei Blättern, die sich begegnen; die dunkle Überlappung steht für das Gespräch. Linkes Blatt `salbei`,
-rechtes Blatt `rosa`, Überlappung `tanne`. Es gibt genau drei erlaubte Fassungen (Dateien in `design/logo/`):
+rechtes Blatt `rosa`, Überlappung `tanne`. Es gibt genau zwei erlaubte Fassungen (Dateien in `design/logo/`):
 
 | Fassung | Hintergrund | Farben | Einsatz | Datei |
 |---|---|---|---|---|
 | Standard | `creme` | Blätter `salbei` und `rosa`, Überlappung `tanne` | Kopfzeile, Login, Dokumente, Folien auf Creme | `logo-mark.svg` |
-| App-Icon | `salbei` | linkes Blatt `creme`, rechtes `rosa`, Überlappung `tanne` | App-Icon, Favicon, Apple-Touch-Icon | `app-icon.svg` |
-| Kreis | `nebel`, darin ein Kreis in `creme` | Blätter wie Standard, Blätter etwas größer (Maßstab 0,84, Kreisradius 210 von 512) | Titelflächen, Social Media, Folien-Titel; auch in 32 px lesbar | `logo-circle.svg` |
+| Kreis (auch App-Icon) | `nebel`, darin ein Kreis in `creme` | Blätter wie Standard, etwas größer (Maßstab 0,84, Kreisradius 210 von 512) | App-Icon, Favicon, Apple-Touch-Icon, Titelflächen, Social Media, Folien-Titel; auch in 32 px lesbar | `logo-circle.svg`, App-Icon-Dateien `app-icon*.png`, `app-icon.svg` (identisch) |
 
-Verboten: Logo auf Weiß, auf `tanne`, auf `rosa` als Fläche, einfarbige Fassungen, Strahlen oder andere Zusätze, geänderter
+Das App-Icon ist die Fassung Kreis als vollflächiges Quadrat; die Rundung der Ecken übernimmt das Betriebssystem. Verboten: Logo auf Weiß, auf `tanne`, auf `rosa` als Fläche, einfarbige Fassungen, Strahlen oder andere Zusätze, geänderter
 Abstand oder andere Maßstäbe der Blätter, gedrehte oder gestreckte Zeichen. `rosa` ist nie Hintergrund. Hinweis: Eine einfarbige
 Fassung (Druck, Stempel) ist bewusst nicht vorgesehen; bei Bedarf neu entscheiden.
 
