@@ -96,8 +96,10 @@ Unter `src/components/`. Eigenschaften statt `className`-Überschreibung für Gr
 - Icons: Linien-Icons im Stil von Lucide (Strich 2, runde Enden), 16 px (`size-4`), Farbe `currentColor`
   (also `text-tanne` in leisen Pillen), immer vor dem Wort und `aria-hidden`; das Wort trägt die Bedeutung.
   Bisher: Glühbirne für "Tipp", Sprechblase mit Fragezeichen für "Impulse". Keine Icons ohne Beschriftung.
-- Illustration: ruhige Fläche aus den Markenfarben (Kreis in `salbei-leise`, Hügel in `nebel`, Sonne in `creme`
-  mit `nebel`-Rand) mit den zwei Blättern aus dem Logo. Nur dekorativ (`aria-hidden`), Breite `w-48`,
+- Illustration (Variante "Keimling", freigegeben 12.12.2026): runder Kreis in `salbei-leise` (viewBox 240 x 170, Kreis Mitte 120/85,
+  Radius 78), darin die zwei Blätter aus dem Logo (zweites Blatt `rosa`), etwa Mitte 120/88, Maßstab 0,27. Darunter eine weiche
+  Erdlinie als Ellipse in `nebel` (Mitte 120/128, Radien 46 und 7). Links und rechts je zwei kleine aufsteigende Punkte in `nebel`
+  (Radius 3 und 2). Keine Sonne, keine Hügel, keine weiteren Kreise. Nur dekorativ (`aria-hidden`), Breite `w-48`,
   zentriert über der Überschrift. Bisher nur auf "Für heute bist du fertig" und "Du hast alle Fragen beantwortet"
   (`src/components/rest-illustration.tsx`).
 
