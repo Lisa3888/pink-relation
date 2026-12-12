@@ -16,6 +16,7 @@ Tailwind-Erweiterung (`tailwind.config.js`, `theme.extend.colors`):
 | `nebel` | `#A9C2B3` | Akzent: Reflexions-/Rückblick-Kontexte, Zusatzflächen (achtsamkeit) |
 | `creme` | `#F3EFE3` | Fläche: Seitenhintergrund, warme Hinweiskästen (leichtigkeit) |
 | `salbei-leise` | `#E3EDE7` | leise Aktion, z. B. Tipp-Pille (Salbei, sehr hell) |
+| `rosa` | `#D9A0B0` | Rosé-Akzent (aus PinkMind: achtsamkeit). Verbindet Pink Relation mit PinkMind. Freigegeben 12.12.2026 |
 
 Verwendung:
 - Seitenhintergrund: `bg-creme`. Karten: `bg-white`, `rounded-2xl`, `shadow-sm border border-gray-100`.
@@ -24,10 +25,16 @@ Verwendung:
 - Textlinks und sekundäre Aktionen: `text-tanne` (unterstrichen oder klar als Link erkennbar).
 - Rückblick-Frage (Nr. 30) und Reflexions-Blöcke: `nebel` als Fläche (`bg-nebel/30`), Text `text-tanne`.
 
+**Rosé (`rosa`, freigegeben 12.12.2026):** zweites Blatt im Logo, Linie am Antwortblock (`border-rosa`), dünne Akzentlinien und Zeichen,
+in Präsentationen der Akzentstrich. Nur als Fläche, Linie oder Zeichen, **nie als Textfarbe und nie als Hintergrund eines Buttons mit Text**
+(zu wenig Kontrast). Höchstens ein Rosé-Element pro Bildschirm oder Folie. Das kräftige Pink von PinkMind (`#E8527D`) ist kein Teil der
+Marke Pink Relation. Es gibt keinen Dunkelmodus (Entscheidung 12.12.2026).
+`nebel` bleibt für ruhige Flächen (Rückblick, Illustration), nicht mehr für das Logo und die Antwortlinie.
+
 **Kontrastregeln (geprüft):**
 - Weiße Schrift auf `salbei` hat ca. 4,6:1 und ist damit nur knapp ausreichend. Nur für Button-Text ab `text-sm` nutzen, nicht für Kleingedrucktes.
 - `salbei` als Textfarbe nur auf Weiß, nicht auf `creme` (dort ca. 4:1). Kleine Schrift auf `creme` immer `text-tanne` oder `text-gray-700`.
-- `nebel` nie als Textfarbe, nur als Fläche oder Linie.
+- `nebel` und `rosa` nie als Textfarbe, nur als Fläche, Linie oder Zeichen.
 - Meta- und Hilfetexte mindestens `text-gray-500` (nicht `gray-400`, zu schwach auf Creme und Weiß).
 
 **Statusfarben bleiben getrennt von der Marke** (wie bei PinkMind): Fehler Rot, Erfolg Grün, Info `creme`.
@@ -79,7 +86,7 @@ Unter `src/components/`. Eigenschaften statt `className`-Überschreibung für Gr
   Antwortblöcke (nächster Punkt), `mt-5`, zwischen den Blöcken `mt-4`.
 - Antwortblock (Variante C, freigegeben 12.12.2026): überall, wo eigene Antworten gezeigt werden (Karte "Deine letzte Frage",
   Verlauf, Gespräch festhalten). Beschriftung `text-xs font-medium text-tanne`; darunter die Antwort mit `mt-1.5`,
-  `border-l-[3px] border-nebel pl-3`, `text-base leading-relaxed text-gray-900`. Die Linie ist rein dekorativ und trägt keine
+  `border-l-[3px] border-rosa pl-3`, `text-base leading-relaxed text-gray-900`. Die Linie ist rein dekorativ und trägt keine
   Information; kein Hintergrund, keine Kursivschrift. Leere Antworten: `text-gray-500` ("Nichts notiert."). Beim Bearbeiten behalten
   die Felder dieselbe Beschriftung `text-xs font-medium text-tanne` über dem Textfeld.
 - Schriftregel für Karten mit Antworten: Fraunces nur für die Frage. Alles andere Inter in nur zwei Größen
