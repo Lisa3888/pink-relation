@@ -21,6 +21,10 @@ export default function PrivacyPage() {
         <li>Deine Einstellungen: gewählter Modus und Rhythmus.</li>
         <li>Welche Fragen dir gezeigt wurden, ob du sie beantwortet oder übersprungen hast und aus welchem Grund.</li>
         <li>Deine Gedanken, Ergebnisse und dein Feedback zu den Fragen.</li>
+        <li>
+          Im Partnermodus: ob ihr über eine Frage gesprochen habt, wie du das Gespräch erlebt hast, freiwillig den
+          Grund, wenn ihr (noch) nicht gesprochen habt, und an welchen Tagen die App dich daran erinnert hat.
+        </li>
         <li>Deine kurze Einschätzung nach jeder Frage (1 bis 5) und deine Antworten im Runden-Check, deine kurzen Erkenntnisse und Vorhaben, und ob du Tipp oder Impulse geöffnet hast.</li>
         <li>Den Zeitpunkt deiner Einwilligung.</li>
       </ul>

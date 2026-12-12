@@ -1,23 +1,35 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
+import { AutoTextarea } from "@/components/auto-textarea";
 import { FieldTitle, OptionButton, Scale } from "@/components/options";
-import { DISCUSSED, EXPERIENCES, PARTNER_EASE, ROUND_EXPERIENCES, type FeedbackType } from "@/lib/feedback";
+import {
+  DISCUSSED,
+  EXPERIENCES,
+  NOT_DISCUSSED_REASONS,
+  PARTNER_EASE,
+  ROUND_EXPERIENCES,
+  type FeedbackType,
+} from "@/lib/feedback";
 import { saveFeedback } from "./actions";
 
 function useSubmit(userQuestionId: string, type: FeedbackType) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState(false);
+  const [saved, setSaved] = useState(false);
   const submit = (answers: Record<string, unknown>) =>
     startTransition(async () => {
       setError(false);
       const r = await saveFeedback({ userQuestionId, type, answers });
-      if (r.ok) router.refresh();
-      else setError(true);
+      if (r.ok) {
+        setSaved(true);
+        router.refresh();
+      } else setError(true);
     });
-  return { pending, error, submit };
+  return { pending, error, saved, submit };
 }
 
 const toggle = <T,>(list: T[], v: T) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
@@ -128,41 +140,96 @@ export function RoundCheckForm({
 export function ConversationFeedback({
   userQuestionId,
   previous,
+  reminder,
 }: {
   userQuestionId: string;
   previous?: string;
+  /** Shown above a new question: asks about the last one, can be closed (docs/feedback.md). */
+  reminder?: { questionText: string };
 }) {
-  const [open, setOpen] = useState(false);
-  const { pending, error, submit } = useSubmit(userQuestionId, "conversation");
+  const { pending, error, saved, submit } = useSubmit(userQuestionId, "conversation");
+  const [closed, setClosed] = useState(false);
   const [discussed, setDiscussed] = useState<string | null>(null);
+  const [reasons, setReasons] = useState<string[]>([]);
   const [experiences, setExperiences] = useState<string[]>([]);
   const [partnerEase, setPartnerEase] = useState<string | null>(null);
   const [takeaway, setTakeaway] = useState("");
-
-  if (!open) {
+  if (closed) return null;
+  // "Noch nicht" keeps the card; confirm calmly instead of showing the filled form again.
+  if (saved && discussed === "not_yet") {
     return (
-      <div className="mt-6 rounded-2xl border border-gray-100 bg-white px-5 py-4">
-        <p className="font-medium">
-          {previous === "not_yet" ? "Habt ihr inzwischen darüber gesprochen?" : "Habt ihr schon darüber gesprochen?"}
-        </p>
-        <p className="mt-1 text-sm text-gray-700">Wenn ja, halte kurz fest, wie es für dich war.</p>
-        <button type="button" className="btn-secondary mt-4" onClick={() => setOpen(true)}>
-          Gespräch festhalten
-        </button>
-      </div>
+      <p className={`${reminder ? "mb-8" : "mt-6"} text-sm text-gray-700`} role="status">
+        ✓ Gespeichert.
+      </p>
     );
   }
 
+  const title = reminder
+    ? "Zur letzten Frage: Habt ihr inzwischen gesprochen?"
+    : previous === "not_yet"
+      ? "Habt ihr inzwischen darüber gesprochen?"
+      : "Habt ihr schon darüber gesprochen?";
+
   return (
-    <section className="mt-6 rounded-2xl border border-gray-100 bg-white px-5 py-5">
-      <FieldTitle>Hast du die Frage mit deiner*m Partner*in besprochen?</FieldTitle>
-      <div className="flex flex-col gap-2" role="radiogroup">
+    <section
+      aria-label={title}
+      className={
+        reminder
+          ? "mb-8 rounded-2xl border border-gray-100 bg-white/60 px-5 py-4"
+          : "mt-6 rounded-2xl border border-gray-100 bg-white px-5 py-5"
+      }
+    >
+      <div className="flex items-start justify-between gap-3">
+        <p className="font-medium leading-snug">{title}</p>
+        {reminder && (
+          <button
+            type="button"
+            onClick={() => setClosed(true)}
+            aria-label="Erinnerung schließen"
+            className="-mt-3 -mr-3 inline-flex size-11 shrink-0 items-center justify-center rounded-full text-lg text-gray-500 hover:text-tanne"
+          >
+            <span aria-hidden>×</span>
+          </button>
+        )}
+      </div>
+      {reminder && <p className="mt-1 font-display text-base leading-snug text-tanne">{reminder.questionText}</p>}
+
+      <div className="mt-4 flex flex-col gap-2" role="radiogroup" aria-label={title}>
         {DISCUSSED.map((o) => (
           <OptionButton key={o.value} selected={discussed === o.value} onClick={() => setDiscussed(o.value)}>
             {o.label}
           </OptionButton>
         ))}
       </div>
+
+      {(discussed === "not_yet" || discussed === "no") && (
+        <div className="mt-8">
+          <FieldTitle>
+            Magst du sagen, warum? <span className="font-normal text-gray-500">(freiwillig)</span>
+          </FieldTitle>
+          <div className="flex flex-col gap-2" role="group">
+            {NOT_DISCUSSED_REASONS.map((r) => (
+              <OptionButton
+                key={r.value}
+                role="checkbox"
+                selected={reasons.includes(r.value)}
+                onClick={() => setReasons(toggle(reasons, r.value))}
+              >
+                {r.label}
+              </OptionButton>
+            ))}
+          </div>
+          {reasons.includes("too_hard") && (
+            <p className="mt-3 rounded-2xl bg-salbei-leise px-4 py-3 text-sm leading-relaxed">
+              Danke, dass du auf dich achtest. Wenn dich das Thema gerade sehr belastet, findest du auf der{" "}
+              <Link href="/hilfe" className="text-tanne underline underline-offset-4">
+                Hilfeseite
+              </Link>{" "}
+              Menschen, die dir zuhören.
+            </p>
+          )}
+        </div>
+      )}
 
       {discussed === "yes" && (
         <>
@@ -189,15 +256,15 @@ export function ConversationFeedback({
               Das ist nur deine Wahrnehmung und kein Urteil über deine*n Partner*in.
             </p>
           </div>
-          <div className="mt-8">
-            <label htmlFor="takeaway" className="mb-3 block font-medium">
+          <div className="mt-8 flex flex-col">
+            <label htmlFor={`takeaway-${userQuestionId}`} className="mb-3 block font-medium">
               Was nimmst du aus dem Gespräch mit?
             </label>
-            <textarea
-              id="takeaway"
+            <AutoTextarea
+              id={`takeaway-${userQuestionId}`}
               value={takeaway}
               onChange={(e) => setTakeaway(e.target.value)}
-              rows={3}
+              minRows={3}
               maxLength={2000}
               placeholder="Freiwillig"
               className="w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-base outline-none focus:border-salbei"
@@ -207,14 +274,15 @@ export function ConversationFeedback({
         </>
       )}
 
-      <Actions
-        pending={pending}
-        error={error}
-        canSave={!!discussed}
-        onSave={() => submit({ discussed, experiences, partnerEase, takeaway })}
-        onLater={() => setOpen(false)}
-        laterLabel="Abbrechen"
-      />
+      {discussed && (
+        <Actions
+          pending={pending}
+          error={error}
+          onSave={() =>
+            submit(discussed === "yes" ? { discussed, experiences, partnerEase, takeaway } : { discussed, reasons })
+          }
+        />
+      )}
     </section>
   );
 }

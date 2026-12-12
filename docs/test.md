@@ -62,8 +62,16 @@ Fragen in Folge erscheint jedes Mal die ruhige Nachfrage, dort „Ich möchte we
 21. Ergebnisfrage „Was ist dir klar geworden, und was möchtest du ansprechen?“ (ohne Satzanfang). Einschätzung nach
     der Frage: „Wie bereit fühle ich mich, darüber zu sprechen?“, nach Wahl einer Zahl „Was ist mir klar geworden?“.
 22. „Frage mit deiner*m Partner*in teilen“, Link in einem privaten Fenster öffnen: nur die Frage, kein Tipp, keine Notizen.
-23. Nach dem Abschließen auf Heute: „Gespräch festhalten“ mit „Ja“ ausfüllen. Mit „Noch nicht“ fragt die App
-    später erneut.
+23. Nach dem Abschließen auf Heute: „Habt ihr schon darüber gesprochen?“ mit drei sofort sichtbaren Antworten.
+    „Ja, wir haben gesprochen“ öffnet die Fragen zum Gespräch. „Noch nicht“ und „Nein, wir sprechen nicht darüber“
+    öffnen die freiwilligen Gründe; bei „Das Thema ist mir gerade zu schwer.“ erscheint der Hinweis auf die Hilfeseite.
+    „Noch nicht“ speichern: „✓ Gespeichert.“
+23a. Am nächsten Tag (neue Frage): über der Frage die Erinnerung „Zur letzten Frage: Habt ihr inzwischen gesprochen?“
+    mit der letzten Frage und denselben drei Antworten. × schließt sie, die neue Frage ist jederzeit bedienbar.
+    Neu laden am selben Tag: Sie erscheint wieder, zählt aber nicht doppelt. An höchstens zwei Tagen pro Frage;
+    nach „Ja“ oder „Nein“ nie wieder; nach „Noch nicht“ am selben Tag nicht noch einmal.
+23b. Textfelder: Notiz und Ergebnis wachsen beim Tippen bis etwa zum halben Bildschirm und scrollen dann innen.
+    Kurz vor dem Limit erscheint „noch … Zeichen“ (Notiz 5.000, Satz nach der Zahl 300).
 24. `/anleitung`: „Beziehung zu meiner*m Partner*in“ steht oben und ist offen.
 
 ### Beide Konten

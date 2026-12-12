@@ -5,6 +5,7 @@ import { ShareQuestion } from "@/components/share-question";
 import { requireUser } from "@/lib/auth";
 import type { Mode } from "@/lib/constants";
 import { getPendingAssessment } from "@/lib/assessment-server";
+import { getConversationReminder } from "@/lib/conversation-reminder";
 import { getPendingRoundCheck } from "@/lib/round-check";
 import { getSetup } from "@/lib/setup";
 import { resultPrompt } from "@/lib/rating";
@@ -47,6 +48,9 @@ export default async function TodayPage() {
       .eq("user_id", userId)
       .neq("status", "open");
     const isNew = count === 0;
+    // Partner mode: gentle reminder about the last question; never blocks the new one.
+    const reminder =
+      setup.mode === "partner" && !today.checkIn ? await getConversationReminder(supabase, userId, today.question.id) : null;
     const flow = (
       <QuestionFlow
         key={today.userQuestionId}
@@ -60,6 +64,12 @@ export default async function TodayPage() {
     return (
       <main className="page">
         {isNew && <NewHereCard />}
+        {reminder && (
+          <ConversationFeedback
+            userQuestionId={reminder.userQuestionId}
+            reminder={{ questionText: reminder.questionText }}
+          />
+        )}
         {today.checkIn ? <CheckIn>{flow}</CheckIn> : flow}
       </main>
     );

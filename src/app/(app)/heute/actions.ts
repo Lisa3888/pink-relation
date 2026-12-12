@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { requireUser } from "@/lib/auth";
 import { cleanAnswers, returnDaysFor, SKIP_REASONS, type FeedbackType, type SkipReason } from "@/lib/feedback";
 import { themesOfSelfRound } from "@/lib/round-check";
+import { dayKey } from "@/lib/selection";
 
 const MAX_TEXT = 5000;
 const clean = (v: unknown) => (typeof v === "string" ? v.slice(0, MAX_TEXT) : "");
@@ -95,8 +96,20 @@ export async function saveFeedback(input: {
   const raw = input.answers ?? {};
   const themes =
     input.type === "round" && typeof raw.round === "number" ? await themesOfSelfRound(supabase, raw.round) : [];
-  const answers = cleanAnswers(input.type, raw, { themes });
-  if (!answers) return { ok: false };
+  const cleaned = cleanAnswers(input.type, raw, { themes });
+  if (!cleaned) return { ok: false };
+  let answers = cleaned;
+  if (input.type === "conversation" && cleaned.discussed) {
+    // Keep the reminder days and note the day of the answer (reminder logic, docs/feedback.md).
+    const { data: prev } = await supabase
+      .from("feedback")
+      .select("answers")
+      .eq("user_question_id", input.userQuestionId)
+      .eq("type", "conversation")
+      .maybeSingle();
+    const reminded = (prev?.answers as { reminded?: unknown } | undefined)?.reminded;
+    answers = { ...cleaned, on: dayKey(new Date()), ...(Array.isArray(reminded) ? { reminded } : {}) };
+  }
   const { error } = await supabase.from("feedback").upsert(
     {
       user_question_id: input.userQuestionId,

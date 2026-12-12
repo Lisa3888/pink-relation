@@ -8,11 +8,38 @@ export const ROUND_EXPERIENCES = [
   "Sie hat mich kaum beschäftigt.",
 ] as const;
 
+/** Partner mode: all three answers are visible at once (docs/feedback.md, milestone F1). */
 export const DISCUSSED = [
-  { value: "yes", label: "Ja" },
-  { value: "no", label: "Nein" },
+  { value: "yes", label: "Ja, wir haben gesprochen" },
   { value: "not_yet", label: "Noch nicht" },
+  { value: "no", label: "Nein, wir sprechen nicht darüber" },
 ] as const;
+
+/** Optional reasons after "Noch nicht" or "Nein" (several possible, own perspective only). */
+export const NOT_DISCUSSED_REASONS = [
+  { value: "no_chance", label: "Es gab noch keine Gelegenheit." },
+  { value: "how_to_start", label: "Ich weiß nicht, wie ich anfangen soll." },
+  { value: "partner_not_ready", label: "Mein*e Partner*in ist noch nicht bereit." },
+  { value: "too_hard", label: "Das Thema ist mir gerade zu schwer." },
+  { value: "other", label: "Etwas anderes." },
+] as const;
+
+/** The reminder about the last partner question appears on at most this many days. */
+export const MAX_CONVERSATION_REMINDERS = 2;
+
+/**
+ * Should today's new question carry a reminder about the last partner question?
+ * Stored conversation answers: `discussed` (if any), `on` (day of the answer) and
+ * `reminded` (days on which the reminder was shown). Days are YYYY-MM-DD (Europe/Berlin).
+ */
+export function needsConversationReminder(answers: Record<string, unknown> | undefined, today: string): boolean {
+  const a = answers ?? {};
+  if (a.discussed === "yes" || a.discussed === "no") return false;
+  // "Noch nicht" given today (e.g. in the reminder itself): do not ask again the same day.
+  if (a.discussed === "not_yet" && a.on === today) return false;
+  const days = Array.isArray(a.reminded) ? (a.reminded as string[]) : [];
+  return days.includes(today) || days.length < MAX_CONVERSATION_REMINDERS;
+}
 
 export const EXPERIENCES = [
   "Ich habe mich wertgeschätzt gefühlt.",
@@ -80,7 +107,12 @@ export function cleanAnswers(
   // conversation
   if (raw.dismissed === true) return { dismissed: true };
   if (!has(values(DISCUSSED), raw.discussed)) return null;
-  if (raw.discussed !== "yes") return { discussed: raw.discussed };
+  if (raw.discussed !== "yes") {
+    const reasons = Array.isArray(raw.reasons)
+      ? [...new Set(raw.reasons.filter((r) => has(values(NOT_DISCUSSED_REASONS), r)))]
+      : [];
+    return reasons.length ? { discussed: raw.discussed, reasons } : { discussed: raw.discussed };
+  }
   const experiences = Array.isArray(raw.experiences)
     ? raw.experiences.filter((e) => has(EXPERIENCES, e))
     : [];
