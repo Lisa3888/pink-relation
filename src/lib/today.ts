@@ -38,6 +38,7 @@ export type TodayView =
 export type LastQuestion = {
   userQuestionId: string;
   question: Question;
+  note: string;
   result: string;
   /** Feedback already given (or dismissed), by type. */
   feedback: Partial<Record<"question" | "conversation" | "self" | "round", Record<string, unknown>>>;
@@ -139,12 +140,12 @@ async function loadLast(
   question: Question,
 ): Promise<LastQuestion> {
   const [{ data: refl }, { data: fb }] = await Promise.all([
-    supabase.from("reflections").select("result").eq("user_question_id", userQuestionId).maybeSingle(),
+    supabase.from("reflections").select("note, result").eq("user_question_id", userQuestionId).maybeSingle(),
     supabase.from("feedback").select("type, answers").eq("user_question_id", userQuestionId),
   ]);
   const feedback: LastQuestion["feedback"] = {};
   for (const f of fb ?? []) feedback[f.type as keyof LastQuestion["feedback"]] = f.answers;
-  return { userQuestionId, question, result: refl?.result ?? "", feedback };
+  return { userQuestionId, question, note: refl?.note ?? "", result: refl?.result ?? "", feedback };
 }
 
 async function markShown(

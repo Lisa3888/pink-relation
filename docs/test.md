@@ -40,7 +40,9 @@ Fragen in Folge erscheint jedes Mal die ruhige Nachfrage, dort „Ich möchte we
     für die nächsten Wochen?“, im leeren Feld grau „Ich wünsche mir, dass …“. „Abschließen“.
 11. Einschätzung: Zeile „Eine Zahl reicht. Es gibt keine richtige Antwort.“, darüber die Frage passend zur Stufe
     (Frage 1: „Wie deutlich spüre ich das gerade?“). Kein weiteres Textfeld. „Weiter“ geht auch ohne Zahl.
-12. Neu laden: „Für heute bist du fertig.“ Die Karte „Neu hier?“ erscheint nicht mehr. Ergebnis lässt sich nachtragen.
+12. Neu laden: Bild und „Für heute bist du fertig.“ stehen oben. Darunter, bewusst zurückhaltend, „Deine letzte Frage“
+    mit deinen Gedanken und deinem Ergebnis als Text (kein leeres Eingabefeld). „Bearbeiten“ öffnet beide Felder,
+    „Speichern“ zeigt „✓ Gespeichert.“. Die Karte „Neu hier?“ erscheint nicht mehr.
 13. `/anleitung` angemeldet: „Beziehung zu mir selbst“ steht oben und ist offen, unten „Zu meiner Frage“.
 14. Am nächsten Tag (oder per Überspringen, siehe Tipp) die sieben Fragen der Runde 1 durchgehen. Danach erscheint
     der Runden-Check: oberste Zeile „Kurzer Blick zurück, höchstens eine Minute. Andere Nutzer*innen sehen es nicht.“

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { RestIllustration } from "@/components/rest-illustration";
 import { ShareQuestion } from "@/components/share-question";
 import { requireUser } from "@/lib/auth";
 import type { Mode } from "@/lib/constants";
@@ -12,7 +13,7 @@ import { CheckIn } from "./check-in";
 import { NewHereCard } from "./new-here";
 import { ConversationFeedback, RoundCheckForm } from "./feedback-forms";
 import { QuestionFlow } from "./question-flow";
-import { ResultEditor } from "./result-editor";
+import { LastAnswer } from "./last-answer";
 
 export const metadata: Metadata = { title: "Heute · Pink Relation" };
 
@@ -67,47 +68,46 @@ export default async function TodayPage() {
   const last = today.last;
   return (
     <main className="page">
-      {today.kind === "done" ? (
-        <>
-          <h1 className="font-display text-3xl leading-snug text-tanne">Du hast alle Fragen beantwortet.</h1>
-          <p className="mt-4 leading-relaxed text-gray-700">
-            Danke, dass du dir die Zeit genommen hast. Deine Antworten findest du jederzeit in
-            deinem Verlauf.
-          </p>
-        </>
-      ) : (
-        <>
-          <h1 className="font-display text-3xl leading-snug text-tanne">Für heute bist du fertig.</h1>
-          <p className="mt-4 leading-relaxed text-gray-700">
-            Deine nächste Frage kommt {formatNextDue(today.nextDue)}.
-          </p>
-        </>
-      )}
+      <section className="flex flex-col items-center text-center">
+        <RestIllustration className="w-48" />
+        {today.kind === "done" ? (
+          <>
+            <h1 className="mt-6 font-display text-3xl leading-snug text-tanne">Du hast alle Fragen beantwortet.</h1>
+            <p className="mt-3 leading-relaxed text-gray-700">
+              Danke, dass du dir die Zeit genommen hast. Deine Antworten findest du jederzeit in deinem Verlauf.
+            </p>
+          </>
+        ) : (
+          <>
+            <h1 className="mt-6 font-display text-3xl leading-snug text-tanne">Für heute bist du fertig.</h1>
+            <p className="mt-3 leading-relaxed text-gray-700">Deine nächste Frage kommt {formatNextDue(today.nextDue)}.</p>
+          </>
+        )}
+      </section>
       {last && <LastQuestionCard last={last} mode={setup.mode} />}
     </main>
   );
 }
 
+// Kept quiet on purpose: smaller type, light surface, texts read-only until "Bearbeiten".
 function LastQuestionCard({ last, mode }: { last: LastQuestion; mode: Mode }) {
   const discussed = last.feedback.conversation?.discussed as string | undefined;
+  const prompt = mode === "self" ? resultPrompt(last.question.depth) : null;
   return (
-    <section className="mt-10 rounded-2xl bg-salbei-leise px-5 py-5">
-      <p className="text-sm text-gray-700">Deine letzte Frage</p>
-      <p className="mt-2 font-display text-lg leading-snug text-tanne">{last.question.text}</p>
-      {mode === "partner" && <ShareQuestion questionId={last.question.id} text={last.question.text} />}
+    <section className="mt-12 rounded-2xl border border-gray-100 bg-white/60 px-5 py-4">
+      <p className="text-xs text-gray-500">Deine letzte Frage</p>
+      <p className="mt-1 font-display text-base leading-snug text-tanne">{last.question.text}</p>
+      <LastAnswer
+        userQuestionId={last.userQuestionId}
+        note={last.note}
+        result={last.result}
+        resultLabel={prompt ? prompt.question : "Dein Ergebnis"}
+        resultPlaceholder={prompt?.starter}
+      />
       {mode === "partner" && (!discussed || discussed === "not_yet") && (
         <ConversationFeedback userQuestionId={last.userQuestionId} previous={discussed} />
       )}
-      {mode === "self" ? (
-        <ResultEditor
-          userQuestionId={last.userQuestionId}
-          initial={last.result}
-          label={`${resultPrompt(last.question.depth).question} (freiwillig)`}
-          placeholder={resultPrompt(last.question.depth).starter}
-        />
-      ) : (
-        <ResultEditor userQuestionId={last.userQuestionId} initial={last.result} />
-      )}
+      {mode === "partner" && <ShareQuestion questionId={last.question.id} text={last.question.text} />}
     </section>
   );
 }
