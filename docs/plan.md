@@ -73,6 +73,7 @@ Meilenstein kurz sagen, was passiert; danach die Abnahmekriterien selbst prüfen
 
 Entscheidungen mit Begründung, neueste zuerst. Das Datum steht vorn. Details zum Feedback stehen in docs/feedback.md.
 
+- 2026-12-12: Drei erlaubte Logo-Fassungen: Standard auf Creme, App-Icon auf Salbei, Kreis (Creme-Kreis auf Nebel). Keine Fassung auf Weiß, Tanne oder Rosé und keine einfarbige Fassung. Grund: ruhige, wiedererkennbare Marke, Rosé bleibt Akzent. Details in docs/design.md Abschnitt 1a.
 - 2026-12-12: Rosé darf auf einem Bildschirm mehrfach vorkommen (Logo, Blatt in der Illustration, Antwortlinien). Grund: Der Akzent wirkt so stimmig; die frühere Regel "höchstens ein Rosé-Element" entfällt. Unverändert: nie als Text, nie als Hintergrund eines Buttons mit Text.
 - 2026-12-12: Neue Ruheillustration "Keimling" (Blätter auf Erdlinie, kleine Punkte) statt Sonne und Hügel. Grund: Die Sonne wurde nicht als Sonne erkannt und wirkte wie ein Fleck (Meilenstein F4).
 - 2026-12-12: Marke bekommt einen Rosé-Akzent (`rosa` #D9A0B0, aus PinkMind). Er ersetzt Nebel im Logo und in der Antwortlinie. Nur Fläche, Linie, Zeichen, nie Text. Kräftiges Pink (#E8527D) und Dunkelmodus entfallen. Schriften bleiben Fraunces und Inter wie bei PinkMind. Schreibweise der Marke: "Pink Relation" (Meilenstein F3).
