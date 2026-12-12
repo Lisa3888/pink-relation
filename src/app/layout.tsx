@@ -19,7 +19,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="de" className={`${inter.variable} ${fraunces.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col bg-creme text-gray-700">
+      <body className="min-h-full flex flex-col bg-creme text-gray-700 has-[[data-bottom-nav]]:pb-24">
         {children}
         <SiteFooter />
       </body>

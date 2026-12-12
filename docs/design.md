@@ -100,10 +100,13 @@ Keine weiteren Pflichtfelder auf diesem Bildschirm.
 (höchstens vier Zeilen) und Ergebnis als Text, kein leeres Eingabefeld; "Bearbeiten" als `text`-Button öffnet beide Felder.
 Im Partnermodus folgen "Gespräch festhalten" und "Teilen" in derselben Karte.
 
-**Untere Navigation:** vier beschriftete Einträge ohne Mittelknopf: Heute, Verlauf, Hilfe, Einstellungen.
+**Untere Navigation:** vier beschriftete Einträge ohne Mittelknopf, gleich breit: Heute, Verlauf, Einstellungen, Anleitung
+(die Hilfe steht stattdessen im Footer jeder Seite). Fest am unteren Rand, `text-xs`, Einträge mindestens 56 px hoch (`min-h-14`),
+Abstand für die Leiste unten auf der Seite (`pb-24`), Platz für den Home-Balken am iPhone (`safe-area-inset-bottom`).
+"Abmelden" steht oben im Kopf neben der Wortmarke. Angemeldete sehen die Leiste auch auf `/anleitung`.
 Aktiver Eintrag in `text-tanne`, fett und mit Unterstreichung in `salbei` (2 px, `aria-current="page"`); nicht `salbei`
 als Schriftfarbe, weil sie auf `creme` zu schwach ist (Entscheidung 12.12.2026). Inaktive in `text-gray-500`. Weiße Leiste mit `border-t border-gray-100`.
-Die Hilfe-Seite ist von jeder Seite erreichbar.
+Die Hilfe-Seite ist über den Footer von jeder Seite erreichbar.
 
 **Login:** Logo-Wortmarke "Pink Relation" in Fraunces, ein Feld für die E-Mail, ein Hauptbutton
 "Link senden". Danach eine ruhige Bestätigung ("Wir haben dir einen Link geschickt").
