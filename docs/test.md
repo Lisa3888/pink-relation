@@ -73,16 +73,16 @@ Fragen in Folge erscheint jedes Mal die ruhige Nachfrage, dort „Ich möchte we
 ## Fehlerliste und offene Punkte
 | Nr. | Punkt | Status |
 |---|---|---|
-| 1 | Supabase sendet mit dem eingebauten Mailversand nur wenige E-Mails pro Stunde. Für den Test mit Freunden eigenes SMTP einrichten: Gmail mit App-Passwort, siehe `docs/supabase-mail.md`. | offen (Lisa) |
-| 2 | Magic Link auf anderem Gerät öffnen klappt erst nach Anpassung der E-Mail-Vorlage (siehe README). | offen (Lisa) |
-| 3 | Alle Migrationen bis einschließlich `20261210000010_rating.sql` müssen in Supabase angewendet sein, sonst fehlen Spalten (Onboarding, Spirale, Einschätzung, Selbsteinschätzung). | offen (Lisa) |
+| 1 | Supabase sendet mit dem eingebauten Mailversand nur wenige E-Mails pro Stunde. Für den Test mit Freunden eigenes SMTP einrichten: Gmail mit App-Passwort, siehe `docs/supabase-mail.md`. | erledigt (12.12.2026) |
+| 2 | Magic Link auf anderem Gerät öffnen klappt erst nach Anpassung der E-Mail-Vorlage (siehe README). | erledigt, Link funktioniert geräteübergreifend (12.12.2026) |
+| 3 | Alle Migrationen bis einschließlich `20261210000010_rating.sql` müssen in Supabase angewendet sein, sonst fehlen Spalten (Onboarding, Spirale, Einschätzung, Selbsteinschätzung). | erledigt, per SQL-Abfrage geprüft (12.12.2026) |
 | 4 | Impressum und Datenschutz enthalten Platzhalter; rechtlich prüfen lassen, AV-Verträge mit Supabase und Vercel. | offen (Lisa) |
 | 5 | Nummern auf der Hilfeseite vor dem Start einmal prüfen. | offen (Lisa) |
 | 6 | Partnerfragen und Texte sprachen vom Partner als „er/ihn“. Jetzt durchgehend „Partner*in“ ohne Pronomen (Migration 20261210000006). | behoben |
 | 7 | Silbentrennung in Überschriften und linksbündiger Text in zweizeiligen Buttons | behoben |
 | 8 | Verlauf zeigte Notizen nicht, falls Supabase sie als Liste liefert | behoben |
 | 9 | Abmelden nach Kontolöschung fragte den Server nach dem gelöschten Konto | behoben |
-| 10 | Supabase-Region „EU (Irland)“ steht in der Datenschutzerklärung; im Supabase-Dashboard bestätigen. | offen (Lisa) |
+| 10 | Supabase-Region „EU (Irland)“ steht in der Datenschutzerklärung; im Supabase-Dashboard bestätigen. | erledigt, Region bestätigt (12.12.2026) |
 | 11 | Texte sagten „Nur du siehst …“, obwohl Betreiberin und Supabase technisch Zugriff haben. Jetzt überall „Andere Nutzer*innen sehen … nicht“. | behoben |
 | 12 | Gespräch festhalten (Partnermodus) geht nur für die letzte Frage, solange keine neue fällig ist. Ältere Gespräche lassen sich nicht nachtragen. | bekannt, im MVP so gelassen |
 | 13 | Die Antwort „Welches Thema möchtest du als Nächstes vertiefen?“ im Runden-Check wird gespeichert, ändert aber die Reihenfolge nicht. | bekannt, im MVP so gelassen |
