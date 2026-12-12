@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Brand } from "@/components/brand";
 import { LoginForm } from "./login-form";
 
@@ -21,6 +22,12 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
         </p>
       )}
       <LoginForm />
+      <p className="mt-8 text-sm text-gray-700">
+        Neugierig, wie es funktioniert?{" "}
+        <Link href="/anleitung" className="whitespace-nowrap text-tanne underline underline-offset-4">
+          So funktioniert&apos;s
+        </Link>
+      </p>
     </main>
   );
 }

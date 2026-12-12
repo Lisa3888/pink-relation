@@ -8,6 +8,7 @@ import { getPendingRoundCheck } from "@/lib/round-check";
 import { getSetup } from "@/lib/setup";
 import { formatNextDue, getToday, type LastQuestion } from "@/lib/today";
 import { CheckIn } from "./check-in";
+import { NewHereCard } from "./new-here";
 import { ConversationFeedback, RoundCheckForm } from "./feedback-forms";
 import { QuestionFlow } from "./question-flow";
 import { ResultEditor } from "./result-editor";
@@ -37,6 +38,13 @@ export default async function TodayPage() {
   const today = await getToday(supabase, userId, setup.mode, setup.rhythm);
 
   if (today.kind === "question") {
+    // "Neu hier" card until the first question is answered or skipped (any mode).
+    const { count } = await supabase
+      .from("user_questions")
+      .select("id", { count: "exact", head: true })
+      .eq("user_id", userId)
+      .neq("status", "open");
+    const isNew = count === 0;
     const flow = (
       <QuestionFlow
         key={today.userQuestionId}
@@ -47,7 +55,12 @@ export default async function TodayPage() {
         initialResult={today.result}
       />
     );
-    return <main className="page">{today.checkIn ? <CheckIn>{flow}</CheckIn> : flow}</main>;
+    return (
+      <main className="page">
+        {isNew && <NewHereCard />}
+        {today.checkIn ? <CheckIn>{flow}</CheckIn> : flow}
+      </main>
+    );
   }
 
   const last = today.last;
