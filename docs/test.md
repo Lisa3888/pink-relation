@@ -1,44 +1,88 @@
-# Test (Meilenstein 10)
+# Test (Meilenstein 10, Stand nach Meilenstein A)
 
 ## Automatisch geprüft
 | Prüfung | Wie | Ergebnis |
 |---|---|---|
-| Kein Datenzugriff über Kontengrenzen | `npm run test:db`: alle Migrationen in Postgres (PGlite), zwei Konten A und B | bestanden |
-| `questions` lesbar, nicht änderbar; Nutzertabellen ohne Login gesperrt | Live gegen Supabase mit öffentlichem Schlüssel | bestanden |
-| Fragenauswahl, Rhythmus, Wiederkehr, sanfte Nachfrage, Feedback-Prüfung | `npm test` (14 Tests) | bestanden |
-| Konto löschen entfernt alle eigenen Zeilen, fremde bleiben | `npm run test:db` | bestanden |
-| Mobilansicht ohne Layoutfehler | Headless-Browser, 320 px und 390 px, alle Bildschirme | kein Überlauf |
+| Kein Datenzugriff über Kontengrenzen, auch für `theme_orders` und `assessments` | `npm run test:db`: alle Migrationen in Postgres (PGlite), zwei Konten A und B | bestanden (12.12.2026) |
+| `questions` lesbar, nicht änderbar; Nutzertabellen ohne Login gesperrt | `npm run test:db` und live gegen Supabase mit öffentlichem Schlüssel | bestanden |
+| Konto löschen entfernt alle eigenen Zeilen (inkl. Themen-Reihenfolge und Selbsteinschätzungen), fremde bleiben | `npm run test:db` | bestanden (12.12.2026) |
+| Fragenauswahl, Spirale, Rhythmus, Wiederkehr, sanfte Nachfrage, Feedback-Prüfung, Einschätzung je Stufe, Selbsteinschätzung | `npm test` (27 Tests) | bestanden (12.12.2026) |
+| Mobilansicht ohne Layoutfehler | Headless-Browser, 320 px und 390 px, alle Bildschirme (Meilenstein 10); `/anleitung`, `/login`, `/datenschutz` zusätzlich bei 360 px (Meilenstein A) | kein Überlauf |
 | Kein service_role-Schlüssel, keine Secrets im Repo | Code-Durchsicht | bestanden |
-| Hilfeseite von jeder Seite erreichbar | Fußzeile im Root-Layout, auch auf 404 | bestanden |
+| Hilfeseite und Anleitung von jeder Seite erreichbar | Fußzeile im Root-Layout, auch auf 404 | bestanden |
 
 ## Manuell mit zwei Testkonten (im Browser)
-Konto A auf dem Laptop, Konto B auf dem Handy. Zwei verschiedene E-Mail-Adressen.
+Konto A auf dem Laptop (Selbstmodus), Konto B auf dem Handy (Partnermodus). Zwei verschiedene E-Mail-Adressen,
+beide neu. Dauer: etwa 30 bis 40 Minuten.
 
-1. Startseite öffnen, „Anmelden oder Konto anlegen“, E-Mail eingeben, Link öffnen.
-   Einmal Link auf dem anderen Gerät öffnen (nach Anpassung der E-Mail-Vorlage).
-2. Onboarding: Einwilligung, A = „mir selbst“, B = „meinem Partner“, Rhythmus täglich.
-3. Abmelden, wieder anmelden: Onboarding erscheint nicht erneut.
-4. Heute: Hilfe-Button zeigt Tipp. Gedanken schreiben, Weiter, Ergebnis, Abschließen.
-5. Feedback zur Frage ausfüllen; A zusätzlich Feedback zum Selbstgespräch.
-6. Seite neu laden: „Für heute bist du fertig“, Ergebnis lässt sich nachtragen.
-7. B: „Frage mit deinem Partner teilen“, Link in privatem Fenster öffnen: nur die Frage.
-8. B: „Gespräch festhalten“ mit „Ja“ ausfüllen.
-9. Überspringen (am nächsten Tag, wenn eine neue Frage da ist): „Frage überspringen“,
-   Grund „zu schwer“. Eine andere Frage erscheint sofort, davor die ruhige Nachfrage
-   mit Hinweis auf die Hilfeseite. Die übersprungene Frage kommt nach 7 Tagen wieder.
-10. Verlauf: Fragen mit Notizen. A sieht nichts von B und umgekehrt.
-11. Einstellungen: Rhythmus ändern. Zum Schluss mit einem Konto „Konto und alle Daten
-    löschen“: Startseite mit Bestätigung; im Supabase Table Editor keine Zeilen mehr.
+**Tipp zum schnellen Durchspielen:** Überspringen verbraucht keinen Rhythmus-Takt. Nach dem Überspringen kommt
+sofort die nächste Frage. So lassen sich Runden-Check und Halbzeit an einem Tag erreichen. Nach zwei übersprungenen
+Fragen in Folge erscheint jedes Mal die ruhige Nachfrage, dort „Ich möchte weitermachen“ tippen.
+
+### Ohne Anmeldung
+1. Startseite und `/login` öffnen. Unter dem Formular steht „Neugierig, wie es funktioniert? So funktioniert's“.
+2. `/anleitung` öffnen: lesbar ohne Login, „Dein Tag mit der App“ offen, die anderen Abschnitte zu und per
+   Tippen und Tastatur aufklappbar. Unten „Anmelden“ und „Zur Hilfe in schweren Momenten“.
+3. Fußzeile auf jeder Seite: Hilfe in schweren Momenten, Anleitung, Impressum, Datenschutz.
+
+### Anmeldung und Onboarding (A und B)
+4. „Anmelden oder Konto anlegen“, E-Mail eingeben, Link öffnen. Einmal den Link auf dem anderen Gerät öffnen.
+5. Onboarding: Einwilligung, „Weiter“, Modus (A = mir selbst, B = Partner*in), Rhythmus täglich, „Los geht’s“.
+6. Abmelden, wieder anmelden: Das Onboarding erscheint nicht erneut.
+
+### Konto A: Selbstmodus
+7. Vor der ersten Frage: „Magst du festhalten, wo du gerade stehst?“ → „Ja, ich mache mit“, dann 19 Aussagen.
+   Hinweis „Selbsteinschätzung, keine Diagnose.“ ist sichtbar.
+8. Heute: Karte „Neu hier?“ über der Frage. × blendet sie aus; nach Neuladen ist sie wieder da.
+9. Unter Tipp und Impulse steht „Tipp gibt einen Anstoß, Impulse stellen weitere Fragen. Beides ist freiwillig.“
+   Nach dem ersten Antippen verschwindet die Zeile. Beide Pillen klappen an Ort und Stelle auf.
+10. Gedanken schreiben, „Weiter“, Ergebnis (freiwillig), „Abschließen“.
+11. Einschätzung: Zeile „Eine Zahl reicht. Es gibt keine richtige Antwort.“, darüber die Frage passend zur Stufe
+    (Frage 1: „Wie deutlich spüre ich das gerade?“). Nach Wahl einer Zahl erscheint „Was ist mir klar geworden?“.
+    „Weiter“ geht auch ohne Zahl.
+12. Neu laden: „Für heute bist du fertig.“ Die Karte „Neu hier?“ erscheint nicht mehr. Ergebnis lässt sich nachtragen.
+13. `/anleitung` angemeldet: „Beziehung zu mir selbst“ steht oben und ist offen, unten „Zu meiner Frage“.
+14. Am nächsten Tag (oder per Überspringen, siehe Tipp) die sieben Fragen der Runde 1 durchgehen. Danach erscheint
+    der Runden-Check: oberste Zeile „Kurzer Blick zurück, höchstens eine Minute. Andere Nutzer*innen sehen es nicht.“
+    Speichern oder „Jetzt nicht“; er kommt pro Runde nur einmal.
+15. Überspringen mit Grund „Das Thema ist mir gerade zu schwer.“: Hinweis auf die Hilfeseite im Überspringen-Bildschirm,
+    vor der nächsten Frage die ruhige Nachfrage „Wie geht es dir gerade?“. Die Frage kommt nach 7 Tagen wieder,
+    insgesamt höchstens zweimal.
+16. Nach 15 beantworteten oder übersprungenen Fragen: erst Runden-Check 2, dann Selbsteinschätzung „Halbzeit“.
+17. Bei einer Frage der Stufe Handeln (Runde 4): zusätzlich „Was nehme ich mir vor?“.
+18. Verlauf: Fragen mit Notizen, Selbsteinschätzung mit Veränderung gegenüber dem Start (ohne Bewertung),
+    Einschätzungen pro Thema.
+19. Einstellungen → Selbsteinschätzung → „Einwilligung widerrufen“: Die Selbsteinschätzungen verschwinden aus dem Verlauf.
+
+### Konto B: Partnermodus
+20. Heute: Karte „Neu hier?“. Unter dem Tipp steht „Der Tipp gibt dir einen Anstoß. Er ist freiwillig.“ (keine Impulse).
+21. Einschätzung nach der Frage: „Wie bereit fühle ich mich, darüber zu sprechen?“
+22. „Frage mit deiner*m Partner*in teilen“, Link in einem privaten Fenster öffnen: nur die Frage, kein Tipp, keine Notizen.
+23. Nach dem Abschließen auf Heute: „Gespräch festhalten“ mit „Ja“ ausfüllen. Mit „Noch nicht“ fragt die App
+    später erneut.
+24. `/anleitung`: „Beziehung zu meiner*m Partner*in“ steht oben und ist offen.
+
+### Beide Konten
+25. Verlauf: A sieht nichts von B und umgekehrt.
+26. Einstellungen: Rhythmus ändern, neu laden, bleibt erhalten.
+27. Navigation mit vier Einträgen (Heute, Verlauf, Einstellungen, Anleitung) passt auf das Handy, jeder Eintrag
+    gut antippbar.
+28. Zum Schluss mit einem Konto „Konto und alle Daten löschen“ → „Ja, endgültig löschen“: Startseite mit Bestätigung;
+    im Supabase Table Editor keine Zeilen mehr für dieses Konto.
 
 ## Fehlerliste und offene Punkte
 | Nr. | Punkt | Status |
 |---|---|---|
 | 1 | Supabase sendet mit dem eingebauten Mailversand nur wenige E-Mails pro Stunde. Für den Test mit Freunden eigenes SMTP einrichten: Gmail mit App-Passwort, siehe `docs/supabase-mail.md`. | offen (Lisa) |
 | 2 | Magic Link auf anderem Gerät öffnen klappt erst nach Anpassung der E-Mail-Vorlage (siehe README). | offen (Lisa) |
-| 3 | Migrationen 4 und 5 müssen in Supabase laufen, sonst hängt das Onboarding (fehlende Spalte `consented_at`) und Löschen schlägt fehl. | offen (Lisa) |
+| 3 | Alle Migrationen bis einschließlich `20261210000010_rating.sql` müssen in Supabase angewendet sein, sonst fehlen Spalten (Onboarding, Spirale, Einschätzung, Selbsteinschätzung). | offen (Lisa) |
 | 4 | Impressum und Datenschutz enthalten Platzhalter; rechtlich prüfen lassen, AV-Verträge mit Supabase und Vercel. | offen (Lisa) |
 | 5 | Nummern auf der Hilfeseite vor dem Start einmal prüfen. | offen (Lisa) |
 | 6 | Partnerfragen und Texte sprachen vom Partner als „er/ihn“. Jetzt durchgehend „Partner*in“ ohne Pronomen (Migration 20261210000006). | behoben |
 | 7 | Silbentrennung in Überschriften und linksbündiger Text in zweizeiligen Buttons | behoben |
 | 8 | Verlauf zeigte Notizen nicht, falls Supabase sie als Liste liefert | behoben |
 | 9 | Abmelden nach Kontolöschung fragte den Server nach dem gelöschten Konto | behoben |
+| 10 | Supabase-Region „EU (Irland)“ steht in der Datenschutzerklärung; im Supabase-Dashboard bestätigen. | offen (Lisa) |
+| 11 | Texte sagten „Nur du siehst …“, obwohl Betreiberin und Supabase technisch Zugriff haben. Jetzt überall „Andere Nutzer*innen sehen … nicht“. | behoben |
+| 12 | Gespräch festhalten (Partnermodus) geht nur für die letzte Frage, solange keine neue fällig ist. Ältere Gespräche lassen sich nicht nachtragen. | bekannt, im MVP so gelassen |
+| 13 | Die Antwort „Welches Thema möchtest du als Nächstes vertiefen?“ im Runden-Check wird gespeichert, ändert aber die Reihenfolge nicht. | bekannt, im MVP so gelassen |
