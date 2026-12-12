@@ -66,7 +66,11 @@ Das ersetzt die frühere Einzelfrage zur Frage, zum Tipp und zum Vertiefen nach 
 
 ## Feedback zum Gespräch (nur Partnermodus, wenn es ein Gespräch gab)
 
-1.  **Hast du die Frage mit deiner*m Partner*in besprochen?** Ja, nein oder noch nicht.
+1.  **Habt ihr schon darüber gesprochen?** Drei Antworten, alle sofort sichtbar und mit einem Tipp erreichbar: "Ja, wir haben gesprochen", "Noch nicht" und "Nein, wir sprechen nicht darüber". Nicht erst hinter einem zweiten Knopf.
+
+    **Bei "Noch nicht" und "Nein" folgt freiwillig die Frage nach dem Grund** (Mehrfachauswahl, kein Pflichtfeld, nur aus der eigenen Sicht): Es gab noch keine Gelegenheit. Ich weiß nicht, wie ich anfangen soll. Mein*e Partner*in ist noch nicht bereit. Das Thema ist mir gerade zu schwer. Etwas anderes. Nur bei "Ja" folgen die Fragen 2 bis 4.
+
+    **Erinnerung bei der nächsten Frage:** Ist zur letzten Partnerfrage kein Gespräch festgehalten oder steht dort "Noch nicht", zeigt die Heute-Seite über der neuen Frage eine ruhige Zeile: "Zur letzten Frage: Habt ihr inzwischen gesprochen?" mit denselben drei Antworten. Sie lässt sich wegtippen, blockiert die neue Frage nie und erscheint höchstens zweimal pro Frage. Nach "Ja" oder "Nein" erscheint sie nicht mehr.
 
 2.  **Wie hast du das Gespräch erlebt?** Ich habe mich wertgeschätzt gefühlt. Wir konnten uns gut austauschen. Es sind Vorwürfe gefallen. Ich habe mich nicht verstanden gefühlt. Wir konnten mit der Frage beide wenig anfangen.
 
@@ -127,6 +131,8 @@ Jede Frage kann übersprungen werden, besonders wenn ein Thema schwer oder unang
   - **Behutsam nachfragen:** Wer mehrere Fragen hintereinander überspringt oder einen ernsten Grund angibt, bekommt ruhig eine Nachfrage und einen Hinweis auf passende Hilfsangebote, statt dass die App einfach weitermacht. Dazu gelten die Regeln aus dem Abschnitt Umgang mit ernsten Themen im Konzeptdokument.
 
 ## Entschieden
+
+  - Partnermodus: "Ja", "Noch nicht" und "Nein" sind sofort wählbar. Bei "Noch nicht" und "Nein" kann man freiwillig den Grund nennen. Bei der nächsten Frage erinnert die App höchstens zweimal, ohne die Frage zu blockieren. (12.12.2026)
 
   - Eine übersprungene Frage kommt höchstens zweimal wieder, danach ruht sie. (9.12.2026)
 

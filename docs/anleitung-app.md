@@ -69,8 +69,10 @@ Ort für deine Gedanken. Was du aufschreibst, ist privat. Andere Nutzer*innen se
   du sie mit deiner*m Partner*in besprichst.
 - **Frage teilen.** Du kannst die Frage als Link oder Text weitergeben. Geteilt wird nur die Frage. Deine*r Partner*in braucht kein
   Konto und sieht nichts von deinen Antworten.
-- **Nach dem Gespräch.** Auf "Heute" fragt die App bei deiner letzten Frage nach, ob ihr darüber gesprochen habt. Dann kannst du in
-  wenigen Antippern festhalten, wie es war, und optional, was du mitnimmst. Auch das sehen andere Nutzer*innen nicht.
+- **Nach dem Gespräch.** Auf "Heute" fragt die App bei deiner letzten Frage nach, ob ihr darüber gesprochen habt: "Ja", "Noch nicht"
+  oder "Nein". Bei "Ja" kannst du in wenigen Antippern festhalten, wie es war, und optional, was du mitnimmst. Bei "Noch nicht" oder
+  "Nein" kannst du, wenn du magst, den Grund auswählen. Wenn ihr noch nicht gesprochen habt, erinnert die App dich bei der nächsten
+  Frage kurz daran, höchstens zweimal. Die neue Frage wartet deshalb nicht. Auch das sehen andere Nutzer*innen nicht.
 - **Die Zahl nach jeder Frage** zeigt, wie bereit du dich fühlst, darüber zu sprechen. Sie ist eine Einschätzung für dich, kein Urteil
   über euch.
 

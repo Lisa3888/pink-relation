@@ -67,7 +67,9 @@ Unter `src/components/`. Eigenschaften statt `className`-Überschreibung für Gr
 - `Button`: Varianten `primary` (salbei), `secondary` (tanne), `leise` (salbei-leise), `neutral` (grau),
   `text`, `destructive` (rot). Größen `sm`, `md` (Standard), `lg`. Mindest-Trefferfläche 44 px.
 - `FormField` (`Label`, `TextInput`, `TextArea`, `Select`): einzeilig `rounded-full`, Textarea `rounded-2xl`,
-  sichtbarer Fokusring in `salbei` für **alle** Felder.
+  sichtbarer Fokusring in `salbei` für **alle** Felder. Mehrzeilige Felder wachsen beim Tippen mit: mindestens 4 Zeilen
+  (Ergebnis und Rückblick 3), höchstens etwa der halbe Bildschirm, danach scrollt das Feld innen. Ein Zeichenzähler
+  ("noch 300 Zeichen", `text-xs text-gray-500`) erscheint erst ab 90 % des Limits.
 - `Hinweis`: Varianten Fehler, Erfolg, Info mit Zeichen.
 - `EmptyState`: Block mit Hinweistext in `text-gray-500`, für ganze leere Bereiche.
 - `Karte`: weiße Karte nach Abschnitt 3.
@@ -98,7 +100,9 @@ Keine weiteren Pflichtfelder auf diesem Bildschirm.
 **Heute, wenn die Frage erledigt ist:** oben zentriert die Illustration, darunter "Für heute bist du fertig." als H1 und
 "Deine nächste Frage kommt …". Darunter mit Abstand (`mt-12`) die zurückhaltende Karte "Deine letzte Frage": Gedanken
 (höchstens vier Zeilen) und Ergebnis als Text, kein leeres Eingabefeld; "Bearbeiten" als `text`-Button öffnet beide Felder.
-Im Partnermodus folgen "Gespräch festhalten" und "Teilen" in derselben Karte.
+Im Partnermodus folgen in derselben Karte die Frage "Habt ihr schon darüber gesprochen?" mit drei sofort sichtbaren Antworten
+(Ja, Noch nicht, Nein; Auswahlbuttons wie in den Formularen) und "Teilen". Die Erinnerung bei der nächsten Frage ist eine
+zurückhaltende Karte über der Frage, mit denselben drei Antworten und einem Schließen-Knopf (mindestens 44 px).
 
 **Untere Navigation:** vier beschriftete Einträge ohne Mittelknopf, gleich breit: Heute, Verlauf, Einstellungen, Anleitung
 (die Hilfe steht stattdessen im Footer jeder Seite). Fest am unteren Rand, `text-xs`, Einträge mindestens 56 px hoch (`min-h-14`),
