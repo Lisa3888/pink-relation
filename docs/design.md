@@ -74,8 +74,16 @@ Unter `src/components/`. Eigenschaften statt `className`-Überschreibung für Gr
 - `EmptyState`: Block mit Hinweistext in `text-gray-500`, für ganze leere Bereiche.
 - `Karte`: weiße Karte nach Abschnitt 3.
 - Zurückhaltende Karte: für Inhalte, die bewusst im Hintergrund stehen (z. B. "Deine letzte Frage" unter
-  "Für heute bist du fertig"): `bg-white/60 border border-gray-100 rounded-2xl`, ohne Schatten, `px-5 py-4`.
-  Titel `text-xs text-gray-500`, Frage `text-base font-display text-tanne`, Text `text-sm`.
+  "Für heute bist du fertig"): `bg-white border border-gray-100 rounded-2xl`, ohne Schatten, `px-5 py-5`.
+  Titel `text-xs text-gray-500`, Frage `mt-1.5 text-lg font-display font-medium leading-snug text-tanne`. Darunter
+  Antwortblöcke (nächster Punkt), `mt-5`, zwischen den Blöcken `mt-4`.
+- Antwortblock (Variante C, freigegeben 12.12.2026): überall, wo eigene Antworten gezeigt werden (Karte "Deine letzte Frage",
+  Verlauf, Gespräch festhalten). Beschriftung `text-xs font-medium text-tanne`; darunter die Antwort mit `mt-1.5`,
+  `border-l-[3px] border-nebel pl-3`, `text-base leading-relaxed text-gray-900`. Die Linie ist rein dekorativ und trägt keine
+  Information; kein Hintergrund, keine Kursivschrift. Leere Antworten: `text-gray-500` ("Nichts notiert."). Beim Bearbeiten behalten
+  die Felder dieselbe Beschriftung `text-xs font-medium text-tanne` über dem Textfeld.
+- Schriftregel für Karten mit Antworten: Fraunces nur für die Frage. Alles andere Inter in nur zwei Größen
+  (`text-xs`, `text-base`) und zwei Gewichten (normal, medium). "Bearbeiten" ist ein `text`-Button (`text-tanne`, unterstrichen, 44 px hoch).
 - Icons: Linien-Icons im Stil von Lucide (Strich 2, runde Enden), 16 px (`size-4`), Farbe `currentColor`
   (also `text-tanne` in leisen Pillen), immer vor dem Wort und `aria-hidden`; das Wort trägt die Bedeutung.
   Bisher: Glühbirne für "Tipp", Sprechblase mit Fragezeichen für "Impulse". Keine Icons ohne Beschriftung.
