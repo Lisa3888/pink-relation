@@ -46,6 +46,13 @@ export function HelpPills({
         {pill("tip", "Tipp")}
         {impulses.length > 0 && pill("impulses", "Impulse")}
       </div>
+      {seen.size === 0 && (
+        <p className="mt-2 text-xs text-gray-500">
+          {impulses.length > 0
+            ? "Tipp gibt einen Anstoß, Impulse stellen weitere Fragen. Beides ist freiwillig."
+            : "Der Tipp gibt dir einen Anstoß. Er ist freiwillig."}
+        </p>
+      )}
       {open === "tip" && (
         <p id="help-tip" className="mt-3 rounded-2xl border border-gray-100 bg-white px-5 py-4 text-sm leading-relaxed">
           {tip}

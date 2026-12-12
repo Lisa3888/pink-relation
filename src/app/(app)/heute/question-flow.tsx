@@ -74,7 +74,8 @@ export function QuestionFlow({ userQuestionId, mode, question, initialNote, init
     return (
       <section className="flex flex-1 flex-col">
         <p className="text-sm font-medium text-tanne">Danke für deine Zeit.</p>
-        <p className="mt-6 text-base font-medium">{prompt}</p>
+        <p className="mt-6 text-xs text-gray-500">Eine Zahl reicht. Es gibt keine richtige Antwort.</p>
+        <p className="mt-1 text-base font-medium">{prompt}</p>
         <div role="radiogroup" aria-label={`${prompt} 1 bis 5`} className="mt-3 flex gap-2">
           {[1, 2, 3, 4, 5].map((n) => (
             <button

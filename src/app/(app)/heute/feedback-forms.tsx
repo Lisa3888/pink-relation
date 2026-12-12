@@ -56,15 +56,6 @@ function Actions({
   );
 }
 
-function Intro({ title, text }: { title: string; text: string }) {
-  return (
-    <>
-      <h1 className="font-display text-2xl leading-snug text-tanne">{title}</h1>
-      <p className="mt-3 mb-8 text-sm text-gray-700">{text}</p>
-    </>
-  );
-}
-
 // ---------------------------------------------------------------------------
 
 export function RoundCheckForm({
@@ -83,10 +74,8 @@ export function RoundCheckForm({
 
   return (
     <section>
-      <Intro
-        title={`Runde ${round} ist geschafft.`}
-        text="Ein kurzer Blick zurück, unter einer Minute. Nur du siehst deine Antworten."
-      />
+      <p className="text-sm text-gray-700">Kurzer Blick zurück, höchstens eine Minute. Andere Nutzer*innen sehen es nicht.</p>
+      <h1 className="mt-3 mb-8 font-display text-2xl leading-snug text-tanne">{`Runde ${round} ist geschafft.`}</h1>
       <FieldTitle>Wie hast du diese Runde erlebt?</FieldTitle>
       <div className="flex flex-col gap-2" role="group">
         {ROUND_EXPERIENCES.map((e) => (

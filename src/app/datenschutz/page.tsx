@@ -21,7 +21,7 @@ export default function PrivacyPage() {
         <li>Deine Einstellungen: gewählter Modus und Rhythmus.</li>
         <li>Welche Fragen dir gezeigt wurden, ob du sie beantwortet oder übersprungen hast und aus welchem Grund.</li>
         <li>Deine Gedanken, Ergebnisse und dein Feedback zu den Fragen.</li>
-        <li>Wie klar dir ein Thema nach einer Frage war (1 bis 5), deine kurzen Erkenntnisse und Vorhaben, und ob du Tipp oder Impulse geöffnet hast.</li>
+        <li>Deine kurze Einschätzung nach jeder Frage (1 bis 5) und deine Antworten im Runden-Check, deine kurzen Erkenntnisse und Vorhaben, und ob du Tipp oder Impulse geöffnet hast.</li>
         <li>Den Zeitpunkt deiner Einwilligung.</li>
       </ul>
       <p>
@@ -37,15 +37,18 @@ export default function PrivacyPage() {
         Im Modus „Mit mir selbst“ kannst du zu Beginn, nach 15 und nach 30 Fragen kurze Aussagen über dich
         beantworten (sieben eigene Aussagen und die Kurzform der Self-Compassion Scale). Wir speichern deine
         Antworten und den Zeitpunkt nur mit deiner gesonderten, ausdrücklichen Einwilligung (Art. 9 Abs. 2 lit. a
-        DSGVO), weil sie Rückschlüsse auf deine Gesundheit erlauben können. Nur du siehst sie, im Verlauf als
-        Veränderung gegenüber deiner ersten Messung. Es gibt keine Bewertung, keine Normwerte und keine Diagnose.
+        DSGVO), weil sie Rückschlüsse auf deine Gesundheit erlauben können. Andere Nutzer*innen sehen sie nicht. Du
+        siehst sie im Verlauf als Veränderung gegenüber deiner ersten Messung. Es gibt keine Bewertung, keine Normwerte und keine Diagnose.
         Du kannst die Einwilligung in den Einstellungen jederzeit widerrufen; dann werden alle deine
         Selbsteinschätzungen gelöscht. Beim Löschen deines Kontos werden sie ebenfalls entfernt.
       </p>
 
       <h2>Wer deine Daten sieht</h2>
       <p>
-        Deine Antworten sind privat. Andere Nutzerinnen und Nutzer können sie nicht sehen. Wenn
+        Deine Antworten sind für andere Nutzerinnen und Nutzer nicht sichtbar. Wir lesen sie im normalen
+        Betrieb nicht. Technisch haben die Betreiberin und unser Datenbank-Dienstleister (Supabase) Zugriff auf
+        die gespeicherten Daten, etwa für Wartung oder Fehlersuche. Wir greifen nur darauf zu, wenn es dafür
+        nötig ist. Wenn
         du eine Frage mit deiner*m Partner*in teilst, wird nur der Text der Frage geteilt, nie deine
         Notizen. Wir werten deine Inhalte nicht für Werbung aus und verkaufen keine Daten. Es
         gibt keine KI-Auswertung.
@@ -54,7 +57,8 @@ export default function PrivacyPage() {
       <h2>Dienstleister</h2>
       <ul>
         <li>
-          Supabase (Datenbank und Anmeldung), Server in der EU. <Todo>Region und Firmensitz prüfen</Todo>
+          Supabase (Datenbank und Anmeldung), Server in der EU (Irland).{" "}
+          <Todo>Firmensitz prüfen und Auftragsverarbeitungsvertrag abschließen</Todo>
         </li>
         <li>
           Vercel Inc. (Hosting der Website). Dabei können technische Zugriffsdaten wie
