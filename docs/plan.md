@@ -65,6 +65,14 @@ Fragenauswahl Partnermodus: Kategorien zufällig gemischt, Rückblick am Ende. D
 Faustregel: Dauert ein Meilenstein länger als einen Tag, in zwei Teile teilen. Vor jedem
 Meilenstein kurz sagen, was passiert; danach die Abnahmekriterien selbst prüfen.
 
+## Entschieden
+
+Entscheidungen mit Begründung, neueste zuerst. Das Datum steht vorn. Details zum Feedback stehen in docs/feedback.md.
+
+- 2026-12-12: Arbeitsregeln in CLAUDE.md festgehalten (Dokumentation im selben Schritt, Freigabe vor dem Ablegen von Konzepten, Gestaltung nach docs/design.md). Grund: Doku und App sollen sich nicht auseinanderentwickeln.
+- 2026-12-12: Die Anleitung in der App (Meilenstein A) und die Datenschutzseite sagen dasselbe. Die Texte versprechen "privat", nicht "nur du", weil die Betreiberin und Supabase technisch Zugriff haben.
+- 2026-12: Farbkonzept "Salbei und Creme". Grund: ruhig, gut lesbar, klar abgesetzt von PinkMind.
+
 ## Offen vor der öffentlichen Nutzung
 - Namen "Pink Relation" im Markenregister prüfen (DPMA, EUIPO), bevor die App öffentlich genutzt wird.
 - Impressum und Datenschutzerklärung vervollständigen und prüfen lassen, Nummern auf der Hilfeseite prüfen.
