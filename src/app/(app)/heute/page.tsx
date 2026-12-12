@@ -108,7 +108,7 @@ function LastQuestionCard({ last, mode }: { last: LastQuestion; mode: Mode }) {
   return (
     <section className="mt-12 rounded-2xl border border-gray-100 bg-white px-5 py-5">
       <p className="text-xs text-gray-500">Deine letzte Frage</p>
-      <p className="mt-1.5 font-display text-lg font-medium leading-snug text-tanne">{last.question.text}</p>
+      <p className="mt-1.5 font-display text-lg font-bold leading-snug text-tanne">{last.question.text}</p>
       <LastAnswer
         userQuestionId={last.userQuestionId}
         note={last.note}

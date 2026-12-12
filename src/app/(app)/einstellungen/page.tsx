@@ -20,7 +20,7 @@ export default async function SettingsPage() {
       <h1 className="font-display text-3xl leading-snug text-tanne">Einstellungen</h1>
 
       <section className="mt-10">
-        <h2 className="font-medium">Wie oft möchtest du eine neue Frage bekommen?</h2>
+        <h2 className="font-bold">Wie oft möchtest du eine neue Frage bekommen?</h2>
         <div className="mt-4">
           <RhythmForm current={setup.rhythm} />
         </div>
@@ -28,7 +28,7 @@ export default async function SettingsPage() {
 
       {setup.mode === "self" && (
         <section className="mt-10">
-          <h2 className="font-medium">Selbsteinschätzung</h2>
+          <h2 className="font-bold">Selbsteinschätzung</h2>
           <div className="mt-2">
             <AssessmentConsent consent={assessmentConsent} />
           </div>
@@ -36,13 +36,13 @@ export default async function SettingsPage() {
       )}
 
       <section className="mt-10 text-sm leading-relaxed text-gray-700">
-        <h2 className="font-medium text-gray-700">Dein Konto</h2>
+        <h2 className="font-bold text-gray-700">Dein Konto</h2>
         <p className="mt-2">Angemeldet als {email}</p>
         <p>Modus: {MODES.find((m) => m.value === setup.mode)?.label}</p>
       </section>
 
       <section className="mt-10">
-        <h2 className="font-medium">Konto löschen</h2>
+        <h2 className="font-bold">Konto löschen</h2>
         <p className="mt-2 mb-4 text-sm leading-relaxed text-gray-700">
           Du kannst dein Konto jederzeit löschen. Dabei werden alle deine Daten entfernt.
         </p>

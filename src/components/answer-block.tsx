@@ -16,7 +16,7 @@ export function AnswerBlock({
   const hasContent = Array.isArray(children) ? children.length > 0 : Boolean(children);
   return (
     <div>
-      <p className="text-xs font-medium text-tanne">{label}</p>
+      <p className="text-xs font-bold text-tanne">{label}</p>
       <div
         className={`mt-1.5 whitespace-pre-wrap border-l-[3px] border-rosa pl-3 text-base leading-relaxed text-gray-900 ${
           clamp ? "line-clamp-4" : ""

@@ -48,7 +48,7 @@ const OFFERS: Offer[] = [
 function OfferCard({ o }: { o: Offer }) {
   return (
     <li className="rounded-2xl border border-gray-100 bg-white px-5 py-4">
-      <p className="font-medium">{o.name}</p>
+      <p className="font-bold">{o.name}</p>
       {o.phone && (
         <a href={`tel:${o.tel}`} className="mt-1 block font-display text-xl text-tanne">
           {o.phone}
@@ -77,14 +77,14 @@ export default function HelpPage() {
         die dafür ausgebildet sind.
       </p>
 
-      <h2 className="mt-10 font-medium">Sofort Hilfe</h2>
+      <h2 className="mt-10 font-bold">Sofort Hilfe</h2>
       <ul className="mt-3 flex flex-col gap-3">
         {URGENT.map((o) => (
           <OfferCard key={o.name} o={o} />
         ))}
       </ul>
 
-      <h2 className="mt-10 font-medium">Zuhören und Beratung</h2>
+      <h2 className="mt-10 font-bold">Zuhören und Beratung</h2>
       <ul className="mt-3 flex flex-col gap-3">
         {OFFERS.map((o) => (
           <OfferCard key={o.name} o={o} />

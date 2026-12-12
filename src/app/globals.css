@@ -9,8 +9,8 @@
   --color-salbei-leise: #e3ede7;  /* quiet action, e.g. tip pill */
   --color-rosa: #d9a0b0;          /* rosé accent: logo leaf, answer line (surface/line/mark only, never text) */
 
-  --font-display: var(--font-fraunces), Georgia, serif;
-  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: Cambria, var(--font-caladea), Georgia, serif;   /* titles, question of the day */
+  --font-sans: Calibri, var(--font-carlito), system-ui, sans-serif; /* everything else */
 }
 
 html {
@@ -33,10 +33,10 @@ body {
     @apply mx-auto flex w-full max-w-md flex-1 flex-col px-6 py-10;
   }
   .btn-primary {
-    @apply inline-flex items-center justify-center text-center rounded-full bg-salbei px-6 py-3 text-base font-medium text-white transition-colors hover:bg-tanne disabled:opacity-60;
+    @apply inline-flex items-center justify-center text-center rounded-full bg-salbei px-6 py-3 text-base font-bold text-white transition-colors hover:bg-tanne disabled:opacity-60;
   }
   .btn-secondary {
-    @apply inline-flex items-center justify-center text-center rounded-full border border-tanne px-6 py-3 text-base font-medium text-tanne transition-colors hover:bg-salbei-leise disabled:opacity-60;
+    @apply inline-flex items-center justify-center text-center rounded-full border border-tanne px-6 py-3 text-base font-bold text-tanne transition-colors hover:bg-salbei-leise disabled:opacity-60;
   }
   .btn-quiet {
     @apply inline-flex min-h-11 items-center justify-center text-center rounded-full px-4 py-2 text-sm text-tanne underline underline-offset-4;
@@ -44,7 +44,7 @@ body {
 }
 
 .legal h2 {
-  @apply mt-8 mb-2 font-display text-base font-semibold text-tanne;
+  @apply mt-8 mb-2 font-display text-base font-bold text-tanne;
 }
 .legal p,
 .legal ul {

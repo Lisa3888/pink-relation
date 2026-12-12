@@ -46,7 +46,7 @@ Fragen in Folge erscheint jedes Mal die ruhige Nachfrage, dort „Ich möchte we
     (Frage 1: „Wie deutlich spüre ich das gerade?“). Kein weiteres Textfeld. „Weiter“ geht auch ohne Zahl.
 12. Neu laden: Illustration „Keimling“ (Blätter auf Erdlinie, je zwei Punkte, keine Sonne, keine Hügel) und „Für heute bist du fertig.“ stehen oben. Darunter die weiße Karte „Deine letzte Frage“
     mit deinen Gedanken und deinem Ergebnis als Antwortblöcke: kleine Beschriftung in Tanne, Antwort mit Linie am Rand
-    (kein leeres Eingabefeld). Nur die Frage in Fraunces, sonst zwei Schriftgrößen. „Bearbeiten“ öffnet beide Felder,
+    (kein leeres Eingabefeld). Nur die Frage in Cambria, sonst Calibri in zwei Schriftgrößen. „Bearbeiten“ öffnet beide Felder,
     „Speichern“ zeigt „✓ Gespeichert.“. Die Karte „Neu hier?“ erscheint nicht mehr.
 13. `/anleitung` angemeldet: „Beziehung zu mir selbst“ steht oben und ist offen, unten „Zu meiner Frage“.
 14. Am nächsten Tag (oder per Überspringen, siehe Tipp) die sieben Fragen der Runde 1 durchgehen. Danach erscheint

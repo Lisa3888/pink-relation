@@ -33,7 +33,7 @@ export function MainNav() {
               >
                 <span
                   className={`rounded-full px-3 py-2 ${
-                    active ? "bg-salbei-leise font-semibold text-tanne" : "text-creme group-hover:underline"
+                    active ? "bg-salbei-leise font-bold text-tanne" : "text-creme group-hover:underline"
                   }`}
                 >
                   {n.label}

@@ -18,7 +18,7 @@ function Steps({ items }: { items: [string, React.ReactNode][] }) {
     <ol className="flex list-decimal flex-col gap-3 pl-5">
       {items.map(([title, text]) => (
         <li key={title}>
-          <strong className="font-semibold text-tanne">{title}</strong> {text}
+          <strong className="font-bold text-tanne">{title}</strong> {text}
         </li>
       ))}
     </ol>
@@ -30,7 +30,7 @@ function Points({ items }: { items: [string | null, React.ReactNode][] }) {
     <ul className="flex list-disc flex-col gap-3 pl-5">
       {items.map(([title, text], i) => (
         <li key={i}>
-          {title && <strong className="font-semibold text-tanne">{title}</strong>} {text}
+          {title && <strong className="font-bold text-tanne">{title}</strong>} {text}
         </li>
       ))}
     </ul>
@@ -258,7 +258,7 @@ export default async function GuidePage() {
               className="group rounded-2xl border border-gray-100 bg-white shadow-sm"
             >
               <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-2xl px-5 py-3 [&::-webkit-details-marker]:hidden">
-                <h2 className="font-display text-lg font-medium text-tanne">{section.title}</h2>
+                <h2 className="font-display text-lg font-bold text-tanne">{section.title}</h2>
                 <span aria-hidden className="text-tanne transition-transform group-open:rotate-180">
                   ▾
                 </span>

@@ -49,7 +49,7 @@ export function LastAnswer({
   if (editing) {
     return (
       <div className="mt-5 flex flex-col">
-        <label htmlFor="last-note" className="text-xs font-medium text-tanne">
+        <label htmlFor="last-note" className="text-xs font-bold text-tanne">
           Deine Gedanken
         </label>
         <AutoTextarea
@@ -60,7 +60,7 @@ export function LastAnswer({
           maxLength={5000}
           className={field}
         />
-        <label htmlFor="last-result" className="mt-4 text-xs font-medium text-tanne">
+        <label htmlFor="last-result" className="mt-4 text-xs font-bold text-tanne">
           {resultLabel}
         </label>
         <AutoTextarea

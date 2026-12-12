@@ -86,7 +86,7 @@ export default async function HistoryPage() {
                     <span className="block text-xs text-gray-500">
                       {formatDate(r.answered_at ?? r.shown_at)} · {STATUS_LABEL[r.status]}
                     </span>
-                    <span className="mt-1.5 block font-display text-lg font-medium leading-snug text-tanne">
+                    <span className="mt-1.5 block font-display text-lg font-bold leading-snug text-tanne">
                       {q?.text}
                     </span>
                   </span>

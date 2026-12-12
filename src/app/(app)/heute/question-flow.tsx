@@ -68,9 +68,9 @@ export function QuestionFlow({ userQuestionId, mode, question, initialNote, init
     const prompt = ratingPrompt(question.depth);
     return (
       <section className="flex flex-1 flex-col">
-        <p className="text-sm font-medium text-tanne">Danke für deine Zeit.</p>
+        <p className="text-sm font-bold text-tanne">Danke für deine Zeit.</p>
         <p className="mt-6 text-xs text-gray-500">Eine Zahl reicht. Es gibt keine richtige Antwort.</p>
-        <p className="mt-1 text-base font-medium">{prompt}</p>
+        <p className="mt-1 text-base font-bold">{prompt}</p>
         <div role="radiogroup" aria-label={`${prompt} 1 bis 5`} className="mt-3 flex gap-2">
           {[1, 2, 3, 4, 5].map((n) => (
             <button
@@ -80,7 +80,7 @@ export function QuestionFlow({ userQuestionId, mode, question, initialNote, init
               aria-checked={rating === n}
               onClick={() => setRating(n)}
               className={`h-12 min-w-11 flex-1 rounded-xl border text-base ${
-                rating === n ? "border-salbei bg-salbei-leise font-semibold text-tanne" : "border-gray-200 bg-white"
+                rating === n ? "border-salbei bg-salbei-leise font-bold text-tanne" : "border-gray-200 bg-white"
               }`}
             >
               {n}
@@ -94,7 +94,7 @@ export function QuestionFlow({ userQuestionId, mode, question, initialNote, init
         {/* Self mode: the depth-specific result question already asked this; no second text field. */}
         {mode === "partner" && rating !== null && (
           <>
-            <label htmlFor="insight" className="mt-6 text-sm font-medium">
+            <label htmlFor="insight" className="mt-6 text-sm font-bold">
               Was ist mir klar geworden? <span className="font-normal text-gray-500">(freiwillig)</span>
             </label>
             <input
@@ -189,7 +189,7 @@ export function QuestionFlow({ userQuestionId, mode, question, initialNote, init
           onOpen={(kind) => void markOpened({ userQuestionId, kind })}
         />
         {mode === "partner" && <ShareQuestion questionId={question.id} text={question.text} />}
-        <label htmlFor="note" className="mt-8 text-sm font-medium">
+        <label htmlFor="note" className="mt-8 text-sm font-bold">
           Deine Gedanken dazu
         </label>
         <AutoTextarea

@@ -141,7 +141,7 @@ export function AssessmentFlow({ kind, needsConsent }: { kind: AssessmentKind; n
             disabled={pending}
             onClick={() => choose(n)}
             className={`h-12 min-w-11 flex-1 rounded-xl border text-base ${
-              value === n ? "border-salbei bg-salbei-leise font-semibold text-tanne" : "border-gray-200 bg-white"
+              value === n ? "border-salbei bg-salbei-leise font-bold text-tanne" : "border-gray-200 bg-white"
             }`}
           >
             {n}

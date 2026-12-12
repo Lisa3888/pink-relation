@@ -36,7 +36,7 @@ function Choice({
         onChange={onChange}
         className="sr-only"
       />
-      <span className="block font-medium">{label}</span>
+      <span className="block font-bold">{label}</span>
       {description && <span className="mt-1 block text-sm text-gray-700">{description}</span>}
     </label>
   );

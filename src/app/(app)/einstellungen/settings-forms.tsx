@@ -50,7 +50,7 @@ export function DeleteAccount() {
 
   return (
     <div className="rounded-2xl border border-red-200 bg-white px-5 py-4">
-      <p className="font-medium">Bist du sicher?</p>
+      <p className="font-bold">Bist du sicher?</p>
       <p className="mt-2 text-sm leading-relaxed text-gray-700">
         Dein Konto, deine Einstellungen, alle Notizen, Ergebnisse und dein Feedback werden
         endgültig gelöscht. Das lässt sich nicht rückgängig machen.

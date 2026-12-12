@@ -59,16 +59,24 @@ Fassung (Druck, Stempel) ist bewusst nicht vorgesehen; bei Bedarf neu entscheide
 
 ## 2. Typografie
 
-Zwei Schriften, per `next/font` eingebunden: **Inter** (`font-sans`, Fließtext und Bedienung)
-und **Fraunces** (`font-display`, Serif, nur für Überschriften und die Frage des Tages, nie Fließtext).
+Zwei Schriften wie bei PinkMind (Entscheidung 12.12.2026): **Cambria** (`font-display`, Serif, nur für Überschriften
+und die Frage des Tages, nie Fließtext) und **Calibri** (`font-sans`, Fließtext und Bedienung).
+
+- Schriftlisten: `font-display` = Cambria, Caladea, Georgia, serif; `font-sans` = Calibri, Carlito, system-ui, sans-serif.
+- Caladea und Carlito sind maßgleicher Ersatz für Geräte ohne Cambria und Calibri (Handys, Linux), damit die Zeilen gleich
+  umbrechen. Eingebunden per `next/font/google` (Regular 400 und Bold 700): Die Dateien liegen auf unserem Server, der
+  Browser fragt nie bei Google an.
+- Nur zwei Gewichte: normal (400) und fett (`font-bold`, 700). Cambria und Calibri haben kein 500 und kein 600, also kein
+  `font-medium` und kein `font-semibold`.
+- Calibri wirkt bei gleicher Größe kleiner als die frühere Inter. Kleinste Schrift ist `text-xs` (12 px), nie kleiner.
 
 | Rolle | Klassen |
 |---|---|
-| Seitentitel (H1) | `text-2xl font-display font-semibold text-tanne` |
-| Frage des Tages | `text-xl font-display font-medium text-tanne leading-snug` |
-| Abschnitts-Überschrift (H2) | `text-lg font-display font-medium text-tanne` |
-| Zwischenüberschrift (H3) | `text-base font-display font-semibold text-tanne` |
-| Eyebrow/Kategorie | `text-xs font-medium tracking-wide text-salbei` (auf Weiß) |
+| Seitentitel (H1) | `text-2xl font-display font-bold text-tanne` |
+| Frage des Tages | `text-xl font-display font-bold text-tanne leading-snug` |
+| Abschnitts-Überschrift (H2) | `text-lg font-display font-bold text-tanne` |
+| Zwischenüberschrift (H3) | `text-base font-display font-bold text-tanne` |
+| Eyebrow/Kategorie | `text-xs font-bold tracking-wide text-salbei` (auf Weiß) |
 | Fließtext | `text-sm text-gray-700 leading-relaxed` |
 | Meta/Hilfetext | `text-xs text-gray-500` |
 
@@ -98,15 +106,15 @@ Unter `src/components/`. Eigenschaften statt `className`-Überschreibung für Gr
 - `Karte`: weiße Karte nach Abschnitt 3.
 - Zurückhaltende Karte: für Inhalte, die bewusst im Hintergrund stehen (z. B. "Deine letzte Frage" unter
   "Für heute bist du fertig"): `bg-white border border-gray-100 rounded-2xl`, ohne Schatten, `px-5 py-5`.
-  Titel `text-xs text-gray-500`, Frage `mt-1.5 text-lg font-display font-medium leading-snug text-tanne`. Darunter
+  Titel `text-xs text-gray-500`, Frage `mt-1.5 text-lg font-display font-bold leading-snug text-tanne`. Darunter
   Antwortblöcke (nächster Punkt), `mt-5`, zwischen den Blöcken `mt-4`.
 - Antwortblock (Variante C, freigegeben 12.12.2026): überall, wo eigene Antworten gezeigt werden (Karte "Deine letzte Frage",
-  Verlauf, Gespräch festhalten). Beschriftung `text-xs font-medium text-tanne`; darunter die Antwort mit `mt-1.5`,
+  Verlauf, Gespräch festhalten). Beschriftung `text-xs font-bold text-tanne`; darunter die Antwort mit `mt-1.5`,
   `border-l-[3px] border-rosa pl-3`, `text-base leading-relaxed text-gray-900`. Die Linie ist rein dekorativ und trägt keine
   Information; kein Hintergrund, keine Kursivschrift. Leere Antworten: `text-gray-500` ("Nichts notiert."). Beim Bearbeiten behalten
-  die Felder dieselbe Beschriftung `text-xs font-medium text-tanne` über dem Textfeld.
-- Schriftregel für Karten mit Antworten: Fraunces nur für die Frage. Alles andere Inter in nur zwei Größen
-  (`text-xs`, `text-base`) und zwei Gewichten (normal, medium). "Bearbeiten" ist ein `text`-Button (`text-tanne`, unterstrichen, 44 px hoch,
+  die Felder dieselbe Beschriftung `text-xs font-bold text-tanne` über dem Textfeld.
+- Schriftregel für Karten mit Antworten: Cambria nur für die Frage, alles andere Calibri in 12 und 16 px
+  (`text-xs`, `text-base`) und zwei Gewichten (normal, fett). "Bearbeiten" ist ein `text`-Button (`text-tanne`, unterstrichen, 44 px hoch,
   in diesen Karten `text-base`). Auch Formulare in solchen Karten ("Gespräch festhalten") halten die Regel ein: Auswahlbuttons mit
   `size="base"`, Hinweise und Fehlermeldungen `text-base`, verschachtelte Formular-Karte `rounded-xl`.
 - Icons: Linien-Icons im Stil von Lucide (Strich 2, runde Enden), 16 px (`size-4`), Farbe `currentColor`
@@ -122,7 +130,7 @@ Unter `src/components/`. Eigenschaften statt `className`-Überschreibung für Gr
 ## 5. Bildschirme
 
 **Heute (Frage des Tages):** eine Frage pro Bildschirm, viel Ruhe, kein Spielcharakter.
-Reihenfolge in einer weißen Karte: Eyebrow "Frage 3 von 30", Frage in Fraunces, darunter eine Reihe mit
+Reihenfolge in einer weißen Karte: Eyebrow "Frage 3 von 30", Frage in Cambria, darunter eine Reihe mit
 Tipp-Pille und Impulse-Pille (beide `leise`; klappen den Tipp bzw. die bis zu drei Impulse als kurze Liste darunter auf) und Hauptbutton "Antwort notieren".
 Darunter das optionale Ergebnisfeld und "Überspringen" als `text`-Button.
 Der Tipp klappt an Ort und Stelle auf, kein neuer Bildschirm.
@@ -144,13 +152,13 @@ zurückhaltende Karte über der Frage, mit denselben drei Antworten und einem Sc
 Abstand für die Leiste unten auf der Seite (`pb-24`), Platz für den Home-Balken am iPhone (`safe-area-inset-bottom`).
 "Abmelden" steht oben im Kopf neben der Wortmarke. Angemeldete sehen die Leiste auch auf `/anleitung`.
 Leiste in `bg-tanne` (ohne Rand). Inaktive Einträge in `text-creme` (Kontrast ca. 8,4:1). Aktiver Eintrag als helle Pille
-`bg-salbei-leise rounded-full px-3 py-2` mit `text-tanne font-semibold` (ca. 8,1:1) und `aria-current="page"`; erkennbar an Form
+`bg-salbei-leise rounded-full px-3 py-2` mit `text-tanne font-bold` (ca. 8,1:1) und `aria-current="page"`; erkennbar an Form
 und Helligkeit, nicht nur an der Farbe. Fokusring auf der Leiste in `creme`, weil `salbei` auf `tanne` zu schwach ist.
 Nicht Salbei mit weißer Schrift (nur 4,6:1, für `text-xs` nicht erlaubt) und nicht `salbei-leise` als Leiste (hebt sich von `creme`
 kaum ab). Entscheidungen 12.12.2026.
 Die Hilfe-Seite ist über den Footer von jeder Seite erreichbar.
 
-**Login:** Logo-Wortmarke "Pink Relation" in Fraunces, ein Feld für die E-Mail, ein Hauptbutton
+**Login:** Logo-Wortmarke "Pink Relation" in Cambria, ein Feld für die E-Mail, ein Hauptbutton
 "Link senden". Danach eine ruhige Bestätigung ("Wir haben dir einen Link geschickt").
 
 **Feedback und Überspringen:** Auswahl als Pillen (`rounded-full`), mehrfach wählbar wo vorgesehen;

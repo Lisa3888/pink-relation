@@ -26,7 +26,7 @@ export function LoginForm() {
 
   return (
     <form action={action} className="flex flex-col gap-4">
-      <label htmlFor="email" className="text-sm font-medium">
+      <label htmlFor="email" className="text-sm font-bold">
         Deine E-Mail-Adresse
       </label>
       <input

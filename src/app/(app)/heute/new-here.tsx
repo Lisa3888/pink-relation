@@ -19,7 +19,7 @@ export function NewHereCard() {
   return (
     <aside aria-labelledby="new-here-title" className="mb-8 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
       <div className="flex items-start justify-between gap-3">
-        <h2 id="new-here-title" className="font-display text-base font-semibold text-tanne">
+        <h2 id="new-here-title" className="font-display text-base font-bold text-tanne">
           Neu hier?
         </h2>
         <button

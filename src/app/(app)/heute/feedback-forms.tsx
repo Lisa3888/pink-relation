@@ -180,7 +180,7 @@ export function ConversationFeedback({
       }
     >
       <div className="flex items-start justify-between gap-3">
-        <p className="font-medium leading-snug">{title}</p>
+        <p className="font-bold leading-snug">{title}</p>
         {reminder && (
           <button
             type="button"
@@ -193,7 +193,7 @@ export function ConversationFeedback({
         )}
       </div>
       {reminder && (
-        <p className="mt-1.5 font-display text-lg font-medium leading-snug text-tanne">{reminder.questionText}</p>
+        <p className="mt-1.5 font-display text-lg font-bold leading-snug text-tanne">{reminder.questionText}</p>
       )}
 
       <div className="mt-4 flex flex-col gap-2" role="radiogroup" aria-label={title}>
@@ -259,7 +259,7 @@ export function ConversationFeedback({
             </p>
           </div>
           <div className="mt-8 flex flex-col">
-            <label htmlFor={`takeaway-${userQuestionId}`} className="mb-3 block font-medium">
+            <label htmlFor={`takeaway-${userQuestionId}`} className="mb-3 block font-bold">
               Was nimmst du aus dem Gespräch mit?
             </label>
             <AutoTextarea

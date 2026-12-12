@@ -32,7 +32,7 @@ export function AssessmentSummary({ assessments }: { assessments: StoredAssessme
               {list.map((a, i) => (
                 <div key={a.kind} className="flex gap-1">
                   <dt>{KIND_LABEL[a.kind]}:</dt>
-                  <dd className="font-medium text-tanne">
+                  <dd className="font-bold text-tanne">
                     {num(r.values[i])}
                     {i > 0 && <span className="font-normal text-gray-500"> ({formatChange(r.values[0], r.values[i])})</span>}
                   </dd>
@@ -60,12 +60,12 @@ export function RatingsByTheme({ themes, review }: { themes: { theme: string; va
       <ul className="mt-5 flex flex-col gap-3">
         {themes.map((t) => (
           <li key={t.theme} className="rounded-2xl border border-gray-100 bg-white px-4 py-4">
-            <p className="text-sm font-medium">{t.theme}</p>
+            <p className="text-sm font-bold">{t.theme}</p>
             <dl className="mt-3 grid grid-cols-2 gap-x-6 gap-y-2 text-sm">
               {t.values.map((v, i) => (
                 <div key={STAGES[i].depth} className="flex items-baseline justify-between gap-2">
                   <dt className="text-gray-600">{STAGES[i].label}</dt>
-                  <dd className="font-medium text-tanne">
+                  <dd className="font-bold text-tanne">
                     {v ?? <span className="font-normal text-gray-400" aria-label="noch offen">–</span>}
                   </dd>
                 </div>
@@ -76,7 +76,7 @@ export function RatingsByTheme({ themes, review }: { themes: { theme: string; va
       </ul>
       {review !== null && (
         <p className="mt-4 text-sm leading-relaxed text-gray-700">
-          Rückblick, „Wie sehr spüre ich, dass sich etwas verändert hat?“: <span className="font-medium text-tanne">{review}</span>
+          Rückblick, „Wie sehr spüre ich, dass sich etwas verändert hat?“: <span className="font-bold text-tanne">{review}</span>
         </p>
       )}
     </section>

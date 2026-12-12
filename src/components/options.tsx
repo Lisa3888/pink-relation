@@ -61,5 +61,5 @@ export function Scale({
 }
 
 export function FieldTitle({ children }: { children: React.ReactNode }) {
-  return <p className="mb-3 font-medium leading-snug">{children}</p>;
+  return <p className="mb-3 font-bold leading-snug">{children}</p>;
 }

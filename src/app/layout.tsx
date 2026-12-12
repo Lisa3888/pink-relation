@@ -1,10 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import { Caladea, Carlito } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import "./globals.css";
 
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
-const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"] });
+// Fonts as in PinkMind (docs/design.md): Cambria and Calibri where installed, otherwise the
+// metric-compatible Caladea and Carlito, so line breaks match. next/font self-hosts them at build time:
+// browsers never contact Google. Only weights 400 and 700 exist.
+const caladea = Caladea({ variable: "--font-caladea", subsets: ["latin", "latin-ext"], weight: ["400", "700"] });
+const carlito = Carlito({ variable: "--font-carlito", subsets: ["latin", "latin-ext"], weight: ["400", "700"] });
 
 export const metadata: Metadata = {
   title: "Pink Relation",
@@ -18,7 +21,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="de" className={`${inter.variable} ${fraunces.variable} h-full antialiased`}>
+    <html lang="de" className={`${caladea.variable} ${carlito.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-creme text-gray-700 has-[[data-bottom-nav]]:pb-24">
         {children}
         <SiteFooter />
