@@ -55,7 +55,7 @@ export default async function HistoryPage() {
 
   return (
     <main className="page">
-      <h1 className="font-display text-3xl leading-snug text-tanne">Dein Verlauf</h1>
+      <h1 className="font-display font-bold text-3xl leading-snug text-tanne">Dein Verlauf</h1>
       <p className="mt-3 text-sm text-gray-700">Alle bisherigen Fragen mit deinen Gedanken. Andere Nutzer*innen sehen das nicht.</p>
 
       {error && (
@@ -70,7 +70,7 @@ export default async function HistoryPage() {
       <AssessmentSummary assessments={assessments} />
       <RatingsByTheme themes={ratings} review={review} />
 
-      {rows.length > 0 && <h2 className="mt-10 font-display text-2xl leading-snug text-tanne">Deine Fragen</h2>}
+      {rows.length > 0 && <h2 className="mt-10 font-display font-bold text-2xl leading-snug text-tanne">Deine Fragen</h2>}
       <ul className="mt-5 flex flex-col gap-3">
         {rows.map((r) => {
           const refl = one(r.reflections);

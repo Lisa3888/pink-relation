@@ -131,7 +131,7 @@ export function QuestionFlow({ userQuestionId, mode, question, initialNote, init
     return (
       <section className="flex flex-1 flex-col">
         <p className="text-sm text-gray-700">Frage überspringen</p>
-        <h1 className="mt-3 font-display text-2xl leading-snug text-tanne">
+        <h1 className="mt-3 font-display font-bold text-2xl leading-snug text-tanne">
           Das ist völlig in Ordnung. Magst du sagen, warum?
         </h1>
         <p className="mt-3 text-sm text-gray-700">
@@ -180,7 +180,7 @@ export function QuestionFlow({ userQuestionId, mode, question, initialNote, init
     return (
       <section className="flex flex-1 flex-col">
         <p className="text-sm text-gray-700">Deine Frage für heute</p>
-        <h1 className="mt-3 font-display text-2xl leading-snug text-tanne sm:text-3xl">
+        <h1 className="mt-3 font-display font-bold text-2xl leading-snug text-tanne sm:text-3xl">
           {question.text}
         </h1>
         <HelpPills
@@ -217,7 +217,7 @@ export function QuestionFlow({ userQuestionId, mode, question, initialNote, init
   return (
     <section className="flex flex-1 flex-col">
       <p className="text-sm text-gray-700">Dein Ergebnis (freiwillig)</p>
-      <h1 className="mt-3 font-display text-2xl leading-snug text-tanne">{resultQ.question}</h1>
+      <h1 className="mt-3 font-display font-bold text-2xl leading-snug text-tanne">{resultQ.question}</h1>
       <p className="mt-3 text-sm text-gray-700">Ein Satz genügt. Du kannst das auch später ergänzen.</p>
       <AutoTextarea
         aria-label="Dein Ergebnis"

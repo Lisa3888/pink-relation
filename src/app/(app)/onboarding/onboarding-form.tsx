@@ -56,7 +56,7 @@ export function OnboardingForm() {
 
       {step === 0 ? (
         <div className="mt-3 flex flex-col">
-          <h1 className="font-display text-2xl leading-snug text-tanne">Bevor es losgeht</h1>
+          <h1 className="font-display font-bold text-2xl leading-snug text-tanne">Bevor es losgeht</h1>
           <div className="mt-6 space-y-4 leading-relaxed text-gray-700">
             <p>
               Pink Relation hilft dir, dich in wenigen Minuten am Tag auf ein Gespräch
@@ -96,7 +96,7 @@ export function OnboardingForm() {
         </div>
       ) : step === 1 ? (
         <fieldset className="mt-3 flex flex-col gap-3">
-          <legend className="mb-6 font-display text-2xl leading-snug text-tanne">
+          <legend className="mb-6 font-display font-bold text-2xl leading-snug text-tanne">
             Um welche Beziehung möchtest du dich kümmern?
           </legend>
           {MODES.map((m) => (
@@ -124,7 +124,7 @@ export function OnboardingForm() {
         </fieldset>
       ) : (
         <fieldset className="mt-3 flex flex-col gap-3">
-          <legend className="mb-6 font-display text-2xl leading-snug text-tanne">
+          <legend className="mb-6 font-display font-bold text-2xl leading-snug text-tanne">
             Wie oft möchtest du eine neue Frage bekommen?
           </legend>
           {RHYTHMS.map((r) => (

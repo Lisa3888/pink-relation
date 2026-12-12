@@ -11,7 +11,7 @@ export function LoginForm() {
   if (state.status === "sent") {
     return (
       <div className="rounded-2xl bg-salbei-leise px-5 py-5" role="status">
-        <p className="font-display text-xl text-tanne">Schau in dein Postfach.</p>
+        <p className="font-display font-bold text-xl text-tanne">Schau in dein Postfach.</p>
         <p className="mt-3 text-sm leading-relaxed">
           Wir haben dir einen Anmeldelink an <strong>{state.email}</strong> geschickt. Du kannst
           ihn auf diesem oder einem anderen Gerät öffnen.

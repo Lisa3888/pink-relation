@@ -12,8 +12,8 @@ Postgres mit Row Level Security, EU-Region), Hosting auf Vercel.
 ## Regeln
 - Sprache der Oberfläche: Deutsch, Anrede "du". Code und Kommentare auf Englisch.
 - Mobile first. Eine Frage pro Bildschirm, viel Ruhe, kein Spielcharakter.
-- Design: siehe docs/design.md und Abschnitt "Gestaltung" unten. Anlehnung an PinkMind (Fraunces für Fragen und Titel,
-  Inter für Bedienung, gleiche Radien und Abstände), Farbkonzept Salbei und Creme
+- Design: siehe docs/design.md und Abschnitt "Gestaltung" unten. Anlehnung an PinkMind (Cambria für Fragen und Titel,
+  Calibri für Bedienung, gleiche Radien und Abstände), Farbkonzept Salbei und Creme
   (salbei, tanne, nebel, creme).
 - Tonalität: warm, klar, nicht belehrend, keine Schuldzuweisung. Feedbackfragen
   immer aus der eigenen Sicht formulieren.

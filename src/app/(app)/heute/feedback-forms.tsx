@@ -87,7 +87,7 @@ export function RoundCheckForm({
   return (
     <section>
       <p className="text-sm text-gray-700">Kurzer Blick zurück, höchstens eine Minute. Andere Nutzer*innen sehen es nicht.</p>
-      <h1 className="mt-3 mb-8 font-display text-2xl leading-snug text-tanne">{`Runde ${round} ist geschafft.`}</h1>
+      <h1 className="mt-3 mb-8 font-display font-bold text-2xl leading-snug text-tanne">{`Runde ${round} ist geschafft.`}</h1>
       <FieldTitle>Wie hast du diese Runde erlebt?</FieldTitle>
       <div className="flex flex-col gap-2" role="group">
         {ROUND_EXPERIENCES.map((e) => (

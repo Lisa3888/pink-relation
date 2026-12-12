@@ -17,7 +17,7 @@ export default async function SettingsPage() {
 
   return (
     <main className="page">
-      <h1 className="font-display text-3xl leading-snug text-tanne">Einstellungen</h1>
+      <h1 className="font-display font-bold text-3xl leading-snug text-tanne">Einstellungen</h1>
 
       <section className="mt-10">
         <h2 className="font-bold">Wie oft möchtest du eine neue Frage bekommen?</h2>

@@ -50,7 +50,7 @@ function OfferCard({ o }: { o: Offer }) {
     <li className="rounded-2xl border border-gray-100 bg-white px-5 py-4">
       <p className="font-bold">{o.name}</p>
       {o.phone && (
-        <a href={`tel:${o.tel}`} className="mt-1 block font-display text-xl text-tanne">
+        <a href={`tel:${o.tel}`} className="mt-1 block font-display font-bold text-xl text-tanne">
           {o.phone}
         </a>
       )}
@@ -70,7 +70,7 @@ export default function HelpPage() {
       <Link href="/" className="text-sm tracking-wide text-tanne uppercase">
         Pink Relation
       </Link>
-      <h1 className="mt-4 font-display text-3xl leading-snug text-tanne">Du musst das nicht allein tragen.</h1>
+      <h1 className="mt-4 font-display font-bold text-3xl leading-snug text-tanne">Du musst das nicht allein tragen.</h1>
       <p className="mt-4 leading-relaxed text-gray-700">
         Pink Relation ist ein Coaching-Angebot und keine Therapie. Wenn dich ein Thema sehr
         belastet, du dich bedroht fühlst oder nicht mehr weiterweißt, sprich bitte mit Menschen,

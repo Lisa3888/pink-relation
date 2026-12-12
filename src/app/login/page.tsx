@@ -12,7 +12,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
       <div className="mt-6 mb-10 flex justify-center">
         <Brand />
       </div>
-      <h1 className="font-display text-3xl leading-snug text-tanne">Schön, dass du da bist.</h1>
+      <h1 className="font-display font-bold text-3xl leading-snug text-tanne">Schön, dass du da bist.</h1>
       <p className="mt-4 mb-8 leading-relaxed text-gray-700">
         Melde dich mit deiner E-Mail-Adresse an. Beim ersten Mal legen wir dabei dein Konto an.
       </p>

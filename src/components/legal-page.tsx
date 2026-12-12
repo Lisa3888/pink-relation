@@ -6,7 +6,7 @@ export function LegalPage({ title, children }: { title: string; children: React.
       <Link href="/" className="text-sm tracking-wide text-tanne uppercase">
         Pink Relation
       </Link>
-      <h1 className="mt-4 font-display text-3xl leading-snug text-tanne">{title}</h1>
+      <h1 className="mt-4 font-display font-bold text-3xl leading-snug text-tanne">{title}</h1>
       <div className="legal mt-6 text-sm leading-relaxed">{children}</div>
     </main>
   );

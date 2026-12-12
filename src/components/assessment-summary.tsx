@@ -19,7 +19,7 @@ export function AssessmentSummary({ assessments }: { assessments: StoredAssessme
 
   return (
     <section className="mt-10">
-      <h2 className="font-display text-2xl leading-snug text-tanne">Deine Selbsteinschätzung</h2>
+      <h2 className="font-display font-bold text-2xl leading-snug text-tanne">Deine Selbsteinschätzung</h2>
       <p className="mt-2 text-sm leading-relaxed text-gray-700">
         Werte von 1 bis 5{later.length ? `, und wie sie sich gegenüber deinem ${KIND_LABEL[first.kind]} verändert haben` : ""}.{" "}
         {NOT_A_DIAGNOSIS}
@@ -52,7 +52,7 @@ export function RatingsByTheme({ themes, review }: { themes: { theme: string; va
   if (!themes.some((t) => t.values.some((v) => v !== null)) && review === null) return null;
   return (
     <section className="mt-10">
-      <h2 className="font-display text-2xl leading-snug text-tanne">Deine Einschätzungen pro Thema</h2>
+      <h2 className="font-display font-bold text-2xl leading-snug text-tanne">Deine Einschätzungen pro Thema</h2>
       <p className="mt-2 text-sm leading-relaxed text-gray-700">
         Nach jeder Frage hast du eingeschätzt, wie es dir mit dem Thema gerade geht, von 1 bis 5. Jede Stufe fragt etwas
         anderes, deshalb lassen sich nur die Werte derselben Stufe über die Themen hinweg vergleichen.

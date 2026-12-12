@@ -83,14 +83,14 @@ export default async function TodayPage() {
         <RestIllustration className="w-48" />
         {today.kind === "done" ? (
           <>
-            <h1 className="mt-6 font-display text-3xl leading-snug text-tanne">Du hast alle Fragen beantwortet.</h1>
+            <h1 className="mt-6 font-display font-bold text-3xl leading-snug text-tanne">Du hast alle Fragen beantwortet.</h1>
             <p className="mt-3 leading-relaxed text-gray-700">
               Danke, dass du dir die Zeit genommen hast. Deine Antworten findest du jederzeit in deinem Verlauf.
             </p>
           </>
         ) : (
           <>
-            <h1 className="mt-6 font-display text-3xl leading-snug text-tanne">Für heute bist du fertig.</h1>
+            <h1 className="mt-6 font-display font-bold text-3xl leading-snug text-tanne">Für heute bist du fertig.</h1>
             <p className="mt-3 leading-relaxed text-gray-700">Deine nächste Frage kommt {formatNextDue(today.nextDue)}.</p>
           </>
         )}

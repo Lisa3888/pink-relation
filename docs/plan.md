@@ -74,7 +74,7 @@ Meilenstein kurz sagen, was passiert; danach die Abnahmekriterien selbst prüfen
 
 Entscheidungen mit Begründung, neueste zuerst. Das Datum steht vorn. Details zum Feedback stehen in docs/feedback.md.
 
-- 2026-12-12: Schriften wie PinkMind: Cambria und Calibri (12.12.2026). Cambria für Titel und die Frage des Tages, Calibri für alles andere; Caladea und Carlito als maßgleicher Web-Ersatz, selbst ausgeliefert (keine Anfrage an Google). Nur Gewichte 400 und 700. Ersetzt Fraunces und Inter (Meilenstein F6).
+- 2026-12-12: Schriften wie PinkMind: Cambria und Calibri (12.12.2026). Cambria für Titel und die Frage des Tages, Calibri für alles andere; Caladea und Carlito als maßgleicher Web-Ersatz, selbst ausgeliefert (keine Anfrage an Google). Nur Gewichte 400 und 700; alle Cambria-Titel und die Frage des Tages sind fett (700), wie in docs/design.md. Ersetzt Fraunces und Inter (Meilenstein F6).
 - 2026-12-12: Drei erlaubte Logo-Fassungen: Standard auf Creme, App-Icon auf Salbei, Kreis (Creme-Kreis auf Nebel). Keine Fassung auf Weiß, Tanne oder Rosé und keine einfarbige Fassung. Grund: ruhige, wiedererkennbare Marke, Rosé bleibt Akzent. Details in docs/design.md Abschnitt 1a.
 - 2026-12-12: Rosé darf auf einem Bildschirm mehrfach vorkommen (Logo, Blatt in der Illustration, Antwortlinien). Grund: Der Akzent wirkt so stimmig; die frühere Regel "höchstens ein Rosé-Element" entfällt. Unverändert: nie als Text, nie als Hintergrund eines Buttons mit Text.
 - 2026-12-12: Neue Ruheillustration "Keimling" (Blätter auf Erdlinie, kleine Punkte) statt Sonne und Hügel. Grund: Die Sonne wurde nicht als Sonne erkannt und wirkte wie ein Fleck (Meilenstein F4).

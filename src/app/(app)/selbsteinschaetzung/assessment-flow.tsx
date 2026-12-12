@@ -75,7 +75,7 @@ export function AssessmentFlow({ kind, needsConsent }: { kind: AssessmentKind; n
     return (
       <section>
         <p className="text-sm text-gray-700">Selbsteinschätzung</p>
-        <h1 className="mt-2 font-display text-3xl leading-snug text-tanne">Magst du festhalten, wo du gerade stehst?</h1>
+        <h1 className="mt-2 font-display font-bold text-3xl leading-snug text-tanne">Magst du festhalten, wo du gerade stehst?</h1>
         <div className="mt-4 space-y-3 leading-relaxed text-gray-700">
           <p>
             Zu Beginn, nach 15 Fragen und am Ende beantwortest du 19 kurze Aussagen über dich, mit je einem Antippen.
@@ -107,7 +107,7 @@ export function AssessmentFlow({ kind, needsConsent }: { kind: AssessmentKind; n
     return (
       <section>
         <p className="text-sm text-gray-700">Selbsteinschätzung · {KIND_LABEL[kind]}</p>
-        <h1 className="mt-2 font-display text-3xl leading-snug text-tanne">
+        <h1 className="mt-2 font-display font-bold text-3xl leading-snug text-tanne">
           {kind === "start" ? "Bevor es losgeht" : kind === "midpoint" ? "Halbzeit" : "Zum Abschluss"}
         </h1>
         <p className="mt-4 leading-relaxed text-gray-700">
@@ -130,7 +130,7 @@ export function AssessmentFlow({ kind, needsConsent }: { kind: AssessmentKind; n
         Aussage {index + 1} von {ITEMS.length}
       </p>
       {item.intro && <p className="mt-4 leading-relaxed text-gray-700">{item.intro}</p>}
-      <h1 className="mt-4 font-display text-2xl leading-snug text-tanne">{item.text}</h1>
+      <h1 className="mt-4 font-display font-bold text-2xl leading-snug text-tanne">{item.text}</h1>
       <div role="radiogroup" aria-label={`${item.low} bis ${item.high}`} className="mt-8 flex gap-2">
         {[1, 2, 3, 4, 5].map((n) => (
           <button

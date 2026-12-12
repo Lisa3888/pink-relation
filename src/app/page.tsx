@@ -13,7 +13,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
         </p>
       )}
       <Brand size={72} />
-      <h1 className="mt-8 font-display text-3xl leading-snug text-tanne">
+      <h1 className="mt-8 font-display font-bold text-3xl leading-snug text-tanne">
         Fünf ruhige Minuten für ein gutes Gespräch.
       </h1>
       <p className="mt-6 text-base leading-relaxed text-gray-700">

@@ -240,7 +240,7 @@ export default async function GuidePage() {
             Pink Relation
           </Link>
         )}
-        <h1 className={`${signedIn ? "" : "mt-4 "}font-display text-3xl leading-snug text-tanne`}>
+        <h1 className={`${signedIn ? "" : "mt-4 "}font-display font-bold text-3xl leading-snug text-tanne`}>
           So funktioniert&apos;s
         </h1>
         <p className="mt-4 leading-relaxed text-gray-700">
