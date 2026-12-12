@@ -10,8 +10,8 @@ const NAV = [
   { href: "/anleitung", label: "Anleitung" },
 ];
 
-// Bottom navigation (docs/design.md): white bar, four labelled entries of equal width.
-// Active entry: tanne, semibold, underlined in salbei (not colour alone). The body reserves
+// Bottom navigation (docs/design.md): tanne bar, four labelled entries of equal width.
+// Inactive entries in creme; the active one sits on a light salbei-leise pill (shape, not colour alone). The body reserves
 // space for the bar via data-bottom-nav (see the root layout).
 export function MainNav() {
   const pathname = usePathname();
@@ -19,9 +19,9 @@ export function MainNav() {
     <nav
       aria-label="Hauptnavigation"
       data-bottom-nav
-      className="fixed inset-x-0 bottom-0 z-10 border-t border-gray-100 bg-white pb-[env(safe-area-inset-bottom)]"
+      className="fixed inset-x-0 bottom-0 z-10 bg-tanne pb-[env(safe-area-inset-bottom)]"
     >
-      <ul className="mx-auto flex w-full max-w-md">
+      <ul className="mx-auto flex w-full max-w-md gap-1 px-2">
         {NAV.map((n) => {
           const active = pathname === n.href || pathname.startsWith(`${n.href}/`);
           return (
@@ -29,13 +29,15 @@ export function MainNav() {
               <Link
                 href={n.href}
                 aria-current={active ? "page" : undefined}
-                className={`flex min-h-14 items-center justify-center px-1 text-xs underline-offset-8 ${
-                  active
-                    ? "font-semibold text-tanne underline decoration-salbei decoration-2"
-                    : "text-gray-500 hover:text-tanne"
-                }`}
+                className="group flex min-h-14 items-center justify-center text-xs focus-visible:outline-creme"
               >
-                {n.label}
+                <span
+                  className={`rounded-full px-3 py-2 ${
+                    active ? "bg-salbei-leise font-semibold text-tanne" : "text-creme group-hover:underline"
+                  }`}
+                >
+                  {n.label}
+                </span>
               </Link>
             </li>
           );

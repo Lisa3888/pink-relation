@@ -70,8 +70,8 @@ Fragen in Folge erscheint jedes Mal die ruhige Nachfrage, dort „Ich möchte we
 25. Verlauf: A sieht nichts von B und umgekehrt.
 26. Einstellungen: Rhythmus ändern, neu laden, bleibt erhalten.
 27. Untere Navigationsleiste mit vier gleich breiten Einträgen (Heute, Verlauf, Einstellungen, Anleitung), fest am
-    unteren Rand, verdeckt beim Scrollen bis ganz nach unten weder Inhalt noch Footer. Der aktuelle Eintrag ist fett
-    und unterstrichen, auch auf „Anleitung“ (dort mit Leiste, wenn angemeldet). Auf dem iPhone liegt die Leiste über
+    unteren Rand, in Tanne mit heller Schrift, verdeckt beim Scrollen bis ganz nach unten weder Inhalt noch Footer.
+    Der aktuelle Eintrag steht in einer hellen Pille, auch auf „Anleitung“ (dort mit Leiste, wenn angemeldet). Auf dem iPhone liegt die Leiste über
     dem Home-Balken. „Abmelden“ steht oben.
 28. Zum Schluss mit einem Konto „Konto und alle Daten löschen“ → „Ja, endgültig löschen“: Startseite mit Bestätigung;
     im Supabase Table Editor keine Zeilen mehr für dieses Konto.

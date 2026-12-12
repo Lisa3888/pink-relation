@@ -69,6 +69,7 @@ Meilenstein kurz sagen, was passiert; danach die Abnahmekriterien selbst prüfen
 
 Entscheidungen mit Begründung, neueste zuerst. Das Datum steht vorn. Details zum Feedback stehen in docs/feedback.md.
 
+- 2026-12-12: Untere Navigationsleiste in Tanne statt Weiß, inaktive Einträge in Creme, aktiver Eintrag als helle Pille in Salbei-leise. Grund: Weiß wirkte zu hell und wenig stimmig; Tanne setzt sich klar ab und hält hohen Kontrast (8:1). Ersetzt die Unterstreichung als Markierung des aktiven Eintrags.
 - 2026-12-12: Untere Navigationsleiste wie in docs/design.md, mit Heute, Verlauf, Einstellungen, Anleitung; die Hilfe bleibt im Footer, "Abmelden" oben. Grund: Auf dem Handy in Daumennähe, gleich breite Tippflächen, und Doku und App stimmen wieder überein (vorher Navigation oben im Kopf).
 - 2026-12-12: Die Navigation markiert den aktuellen Menüpunkt: Tanne, fett, Unterstreichung in Salbei (docs/design.md). Grund: Man soll sehen, wo man ist, und zwar nicht nur an der Farbe; Salbei als Schrift ist auf Creme zu schwach. Angemeldete sehen die Navigation auch auf /anleitung.
 - 2026-12-12: "Für heute bist du fertig" steht mit einer Illustration im Vordergrund; die letzte Antwort erscheint darunter zurückhaltend als Text mit "Bearbeiten" statt als leeres Eingabefeld. Grund: Das leere Feld wirkte, als sei die Frage noch offen.

@@ -104,8 +104,11 @@ Im Partnermodus folgen "Gespräch festhalten" und "Teilen" in derselben Karte.
 (die Hilfe steht stattdessen im Footer jeder Seite). Fest am unteren Rand, `text-xs`, Einträge mindestens 56 px hoch (`min-h-14`),
 Abstand für die Leiste unten auf der Seite (`pb-24`), Platz für den Home-Balken am iPhone (`safe-area-inset-bottom`).
 "Abmelden" steht oben im Kopf neben der Wortmarke. Angemeldete sehen die Leiste auch auf `/anleitung`.
-Aktiver Eintrag in `text-tanne`, fett und mit Unterstreichung in `salbei` (2 px, `aria-current="page"`); nicht `salbei`
-als Schriftfarbe, weil sie auf `creme` zu schwach ist (Entscheidung 12.12.2026). Inaktive in `text-gray-500`. Weiße Leiste mit `border-t border-gray-100`.
+Leiste in `bg-tanne` (ohne Rand). Inaktive Einträge in `text-creme` (Kontrast ca. 8,4:1). Aktiver Eintrag als helle Pille
+`bg-salbei-leise rounded-full px-3 py-2` mit `text-tanne font-semibold` (ca. 8,1:1) und `aria-current="page"`; erkennbar an Form
+und Helligkeit, nicht nur an der Farbe. Fokusring auf der Leiste in `creme`, weil `salbei` auf `tanne` zu schwach ist.
+Nicht Salbei mit weißer Schrift (nur 4,6:1, für `text-xs` nicht erlaubt) und nicht `salbei-leise` als Leiste (hebt sich von `creme`
+kaum ab). Entscheidungen 12.12.2026.
 Die Hilfe-Seite ist über den Footer von jeder Seite erreichbar.
 
 **Login:** Logo-Wortmarke "Pink Relation" in Fraunces, ein Feld für die E-Mail, ein Hauptbutton
