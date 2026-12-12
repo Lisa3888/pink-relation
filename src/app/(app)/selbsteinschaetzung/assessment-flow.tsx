@@ -87,7 +87,7 @@ export function AssessmentFlow({ kind, needsConsent }: { kind: AssessmentKind; n
           </p>
           <p>
             Deine Antworten können Rückschlüsse auf deine Gesundheit erlauben. Wir speichern sie nur mit deiner
-            Einwilligung, nur du siehst sie, und du kannst sie in den Einstellungen jederzeit widerrufen. Dann werden
+            Einwilligung, andere Nutzer*innen sehen sie nicht, und du kannst sie in den Einstellungen jederzeit widerrufen. Dann werden
             die Antworten gelöscht.
           </p>
           <p className="text-sm">{NOT_A_DIAGNOSIS}</p>

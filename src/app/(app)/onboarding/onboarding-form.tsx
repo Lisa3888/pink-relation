@@ -63,7 +63,7 @@ export function OnboardingForm() {
               vorzubereiten. Es ist ein Coaching und keine Therapie.
             </p>
             <p>
-              Deine Gedanken und Ergebnisse sind privat. Nur du siehst sie, und du kannst sie
+              Deine Gedanken und Ergebnisse sind privat. Andere Nutzer*innen sehen sie nicht, und du kannst sie
               jederzeit mit deinem Konto löschen.
             </p>
             <p>
