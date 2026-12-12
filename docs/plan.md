@@ -69,6 +69,9 @@ Meilenstein kurz sagen, was passiert; danach die Abnahmekriterien selbst prüfen
 
 Entscheidungen mit Begründung, neueste zuerst. Das Datum steht vorn. Details zum Feedback stehen in docs/feedback.md.
 
+- 2026-12-12: Die Navigation markiert den aktuellen Menüpunkt: Tanne, fett, Unterstreichung in Salbei (docs/design.md). Grund: Man soll sehen, wo man ist, und zwar nicht nur an der Farbe; Salbei als Schrift ist auf Creme zu schwach. Angemeldete sehen die Navigation auch auf /anleitung.
+- 2026-12-12: "Für heute bist du fertig" steht mit einer Illustration im Vordergrund; die letzte Antwort erscheint darunter zurückhaltend als Text mit "Bearbeiten" statt als leeres Eingabefeld. Grund: Das leere Feld wirkte, als sei die Frage noch offen.
+- 2026-12-12: Ergebnisfrage im Selbstmodus je Stufe mit Satzanfang als Platzhalter; dafür entfallen dort "Was ist mir klar geworden?" nach der Einschätzung und "Was nehme ich mir vor?" bei Stufe Handeln (docs/feedback.md). Grund: Wer wenig Übung in Selbstreflexion hat, ist mit "Was nimmst du für dich mit?" überfordert, und dieselbe Frage zweimal zu stellen verwirrt. Gespeicherte Einträge bleiben erhalten.
 - 2026-12-12: Arbeitsregeln in CLAUDE.md festgehalten (Dokumentation im selben Schritt, Freigabe vor dem Ablegen von Konzepten, Gestaltung nach docs/design.md). Grund: Doku und App sollen sich nicht auseinanderentwickeln.
 - 2026-12-12: Die Anleitung in der App (Meilenstein A) und die Datenschutzseite sagen dasselbe. Die Texte versprechen "privat", nicht "nur du", weil die Betreiberin und Supabase technisch Zugriff haben.
 - 2026-12: Farbkonzept "Salbei und Creme". Grund: ruhig, gut lesbar, klar abgesetzt von PinkMind.

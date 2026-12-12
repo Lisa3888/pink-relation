@@ -71,6 +71,16 @@ Unter `src/components/`. Eigenschaften statt `className`-Überschreibung für Gr
 - `Hinweis`: Varianten Fehler, Erfolg, Info mit Zeichen.
 - `EmptyState`: Block mit Hinweistext in `text-gray-500`, für ganze leere Bereiche.
 - `Karte`: weiße Karte nach Abschnitt 3.
+- Zurückhaltende Karte: für Inhalte, die bewusst im Hintergrund stehen (z. B. "Deine letzte Frage" unter
+  "Für heute bist du fertig"): `bg-white/60 border border-gray-100 rounded-2xl`, ohne Schatten, `px-5 py-4`.
+  Titel `text-xs text-gray-500`, Frage `text-base font-display text-tanne`, Text `text-sm`.
+- Icons: Linien-Icons im Stil von Lucide (Strich 2, runde Enden), 16 px (`size-4`), Farbe `currentColor`
+  (also `text-tanne` in leisen Pillen), immer vor dem Wort und `aria-hidden`; das Wort trägt die Bedeutung.
+  Bisher: Glühbirne für "Tipp", Sprechblase mit Fragezeichen für "Impulse". Keine Icons ohne Beschriftung.
+- Illustration: ruhige Fläche aus den Markenfarben (Kreis in `salbei-leise`, Hügel in `nebel`, Sonne in `creme`
+  mit `nebel`-Rand) mit den zwei Blättern aus dem Logo. Nur dekorativ (`aria-hidden`), Breite `w-48`,
+  zentriert über der Überschrift. Bisher nur auf "Für heute bist du fertig" und "Du hast alle Fragen beantwortet"
+  (`src/components/rest-illustration.tsx`).
 
 ## 5. Bildschirme
 
@@ -85,8 +95,14 @@ das gerade?"), im Partnermodus danach optional ein einzeiliges Feld "Was ist mir
 stufenabhängige Ergebnisfrage vor der Einschätzung (docs/feedback.md).
 Keine weiteren Pflichtfelder auf diesem Bildschirm.
 
+**Heute, wenn die Frage erledigt ist:** oben zentriert die Illustration, darunter "Für heute bist du fertig." als H1 und
+"Deine nächste Frage kommt …". Darunter mit Abstand (`mt-12`) die zurückhaltende Karte "Deine letzte Frage": Gedanken
+(höchstens vier Zeilen) und Ergebnis als Text, kein leeres Eingabefeld; "Bearbeiten" als `text`-Button öffnet beide Felder.
+Im Partnermodus folgen "Gespräch festhalten" und "Teilen" in derselben Karte.
+
 **Untere Navigation:** vier beschriftete Einträge ohne Mittelknopf: Heute, Verlauf, Hilfe, Einstellungen.
-Aktiver Eintrag in `salbei`, inaktive in `text-gray-500`. Weiße Leiste mit `border-t border-gray-100`.
+Aktiver Eintrag in `text-tanne`, fett und mit Unterstreichung in `salbei` (2 px, `aria-current="page"`); nicht `salbei`
+als Schriftfarbe, weil sie auf `creme` zu schwach ist (Entscheidung 12.12.2026). Inaktive in `text-gray-500`. Weiße Leiste mit `border-t border-gray-100`.
 Die Hilfe-Seite ist von jeder Seite erreichbar.
 
 **Login:** Logo-Wortmarke "Pink Relation" in Fraunces, ein Feld für die E-Mail, ein Hauptbutton
