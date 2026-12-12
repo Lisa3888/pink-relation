@@ -25,8 +25,9 @@ Fragen in Folge erscheint jedes Mal die ruhige Nachfrage, dort „Ich möchte we
    Tippen und Tastatur aufklappbar. Unten „Anmelden“ und „Zur Hilfe in schweren Momenten“.
 3. Fußzeile auf jeder Seite: Hilfe in schweren Momenten, Anleitung, Impressum, Datenschutz.
 
-3a. Logo (F3): Startseite, Login und Kopf der App zeigen das Zeichen mit rosé zweitem Blatt. Browser-Tab (Favicon),
-    Icon auf dem Home-Bildschirm (iPhone und Android, ggf. alte Verknüpfung löschen und neu anlegen) ebenfalls rosé.
+3a. Logo (F3, F5): Startseite, Login und Kopf der App zeigen das Zeichen mit rosé zweitem Blatt. Browser-Tab (Favicon)
+    und Icon auf dem Home-Bildschirm (iPhone und Android, ggf. alte Verknüpfung löschen und neu anlegen) zeigen die
+    Fassung Kreis: Creme-Kreis auf Nebel mit Salbei- und Rosé-Blatt, keine Salbei-Fläche mehr.
     Die Linie am Antwortblock ist rosé; kein Text und kein Button ist rosé.
 
 ### Anmeldung und Onboarding (A und B)
