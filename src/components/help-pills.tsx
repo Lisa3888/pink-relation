@@ -4,6 +4,41 @@ import { useState } from "react";
 
 // Tip pill and (self mode) impulses pill side by side. Both stay closed until tapped
 // and open in place below the row. onOpen fires once per kind (to record yes/no only).
+// Line icons (paths after Lucide, ISC license): lightbulb for the tip, question bubble for impulses.
+const ICONS = {
+  tip: (
+    <>
+      <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
+      <path d="M9 18h6" />
+      <path d="M10 22h4" />
+    </>
+  ),
+  impulses: (
+    <>
+      <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+      <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+      <path d="M12 17h.01" />
+    </>
+  ),
+};
+
+function Icon({ kind }: { kind: "tip" | "impulses" }) {
+  return (
+    <svg
+      aria-hidden
+      viewBox="0 0 24 24"
+      className="size-4 shrink-0"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {ICONS[kind]}
+    </svg>
+  );
+}
+
 export function HelpPills({
   tip,
   impulses = [],
@@ -35,6 +70,7 @@ export function HelpPills({
         open === kind ? "bg-salbei-leise ring-1 ring-salbei" : "bg-salbei-leise"
       }`}
     >
+      <Icon kind={kind} />
       {label}
       <span aria-hidden>{open === kind ? "▴" : "▾"}</span>
     </button>
