@@ -54,11 +54,11 @@ const DAY: Section = {
         ],
         [
           "Gedanken aufschreiben.",
-          "Stichworte genügen. Das Feld ist privat. Ein „Ergebnis“ kannst du optional festhalten, es bleibt ebenfalls privat.",
+          "Stichworte genügen. Das Feld ist privat. Danach kannst du optional ein „Ergebnis“ festhalten, es bleibt ebenfalls privat. Im Selbstmodus passt die Frage dazu zum Thema, zum Beispiel „Was ist mir aufgefallen?“, und ein Satzanfang hilft beim Einstieg.",
         ],
         [
           "Kurz einschätzen.",
-          "Danach kannst du auf eine Zahl von 1 bis 5 tippen. Was die Zahl bedeutet, steht direkt darüber und hängt davon ab, wo du gerade stehst, zum Beispiel „Wie deutlich spüre ich das gerade?“. Das dauert wenige Sekunden. Ein Satz dazu ist möglich, aber nicht nötig.",
+          "Danach kannst du auf eine Zahl von 1 bis 5 tippen. Was die Zahl bedeutet, steht direkt darüber und hängt davon ab, wo du gerade stehst, zum Beispiel „Wie deutlich spüre ich das gerade?“. Das dauert wenige Sekunden. Im Partnermodus kannst du noch einen Satz dazu schreiben, wenn du magst.",
         ],
         ["Fertig für heute.", "Die nächste Frage kommt zu deinem Rhythmus."],
       ]}

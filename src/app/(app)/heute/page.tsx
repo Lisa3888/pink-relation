@@ -6,6 +6,7 @@ import type { Mode } from "@/lib/constants";
 import { getPendingAssessment } from "@/lib/assessment-server";
 import { getPendingRoundCheck } from "@/lib/round-check";
 import { getSetup } from "@/lib/setup";
+import { resultPrompt } from "@/lib/rating";
 import { formatNextDue, getToday, type LastQuestion } from "@/lib/today";
 import { CheckIn } from "./check-in";
 import { NewHereCard } from "./new-here";
@@ -97,7 +98,16 @@ function LastQuestionCard({ last, mode }: { last: LastQuestion; mode: Mode }) {
       {mode === "partner" && (!discussed || discussed === "not_yet") && (
         <ConversationFeedback userQuestionId={last.userQuestionId} previous={discussed} />
       )}
-      <ResultEditor userQuestionId={last.userQuestionId} initial={last.result} />
+      {mode === "self" ? (
+        <ResultEditor
+          userQuestionId={last.userQuestionId}
+          initial={last.result}
+          label={`${resultPrompt(last.question.depth).question} (freiwillig)`}
+          placeholder={resultPrompt(last.question.depth).starter}
+        />
+      ) : (
+        <ResultEditor userQuestionId={last.userQuestionId} initial={last.result} />
+      )}
     </section>
   );
 }

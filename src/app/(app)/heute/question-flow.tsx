@@ -8,7 +8,7 @@ import { ShareQuestion } from "@/components/share-question";
 import type { Mode } from "@/lib/constants";
 import { OptionButton } from "@/components/options";
 import { SKIP_REASONS, type SkipReason } from "@/lib/feedback";
-import { ratingPrompt } from "@/lib/rating";
+import { ratingPrompt, resultPrompt } from "@/lib/rating";
 import { completeQuestion, markOpened, saveRating, saveReflection, skipQuestion } from "./actions";
 
 type Props = {
@@ -19,17 +19,11 @@ type Props = {
   initialResult: string;
 };
 
-const RESULT_PROMPT: Record<Mode, string> = {
-  self: "Was nimmst du für dich mit?",
-  partner: "Was ist dir klar geworden, und was möchtest du ansprechen?",
-};
-
 export function QuestionFlow({ userQuestionId, mode, question, initialNote, initialResult }: Props) {
   const router = useRouter();
   const [step, setStep] = useState<"question" | "result" | "skip" | "rating">("question");
   const [rating, setRating] = useState<number | null>(null);
   const [insight, setInsight] = useState("");
-  const [intention, setIntention] = useState("");
   const [reason, setReason] = useState<SkipReason | null>(null);
   const [ownReason, setOwnReason] = useState("");
   const [note, setNote] = useState(initialNote);
@@ -61,8 +55,8 @@ export function QuestionFlow({ userQuestionId, mode, question, initialNote, init
     setError(null);
     startTransition(async () => {
       // Optional: tapping "Weiter" without choosing is fine.
-      if (rating !== null || insight || intention) {
-        const r = await saveRating({ userQuestionId, rating, insight, intention });
+      if (rating !== null || insight) {
+        const r = await saveRating({ userQuestionId, rating, insight });
         if (!r.ok) return fail();
       }
       router.refresh();
@@ -96,7 +90,8 @@ export function QuestionFlow({ userQuestionId, mode, question, initialNote, init
           <span>wenig</span>
           <span>sehr</span>
         </div>
-        {rating !== null && (
+        {/* Self mode: the depth-specific result question already asked this; no second text field. */}
+        {mode === "partner" && rating !== null && (
           <>
             <label htmlFor="insight" className="mt-6 text-sm font-medium">
               Was ist mir klar geworden? <span className="font-normal text-gray-500">(freiwillig)</span>
@@ -108,21 +103,6 @@ export function QuestionFlow({ userQuestionId, mode, question, initialNote, init
               maxLength={300}
               placeholder="Ein Satz reicht."
               className="mt-2 min-h-11 rounded-full border border-gray-200 bg-white px-4 text-base outline-none focus:border-salbei"
-            />
-          </>
-        )}
-        {question.depth === "Handeln" && (
-          <>
-            <label htmlFor="intention" className="mt-6 text-sm font-medium">
-              Was nehme ich mir vor? <span className="font-normal text-gray-500">(freiwillig)</span>
-            </label>
-            <textarea
-              id="intention"
-              value={intention}
-              onChange={(e) => setIntention(e.target.value)}
-              rows={2}
-              maxLength={1000}
-              className="mt-2 rounded-2xl border border-gray-200 bg-white px-4 py-3 text-base outline-none focus:border-salbei"
             />
           </>
         )}
@@ -231,13 +211,15 @@ export function QuestionFlow({ userQuestionId, mode, question, initialNote, init
     );
   }
 
+  const resultQ = mode === "self" ? resultPrompt(question.depth) : resultPrompt(null);
   return (
     <section className="flex flex-1 flex-col">
       <p className="text-sm text-gray-700">Dein Ergebnis (freiwillig)</p>
-      <h1 className="mt-3 font-display text-2xl leading-snug text-tanne">{RESULT_PROMPT[mode]}</h1>
+      <h1 className="mt-3 font-display text-2xl leading-snug text-tanne">{resultQ.question}</h1>
       <p className="mt-3 text-sm text-gray-700">Ein Satz genügt. Du kannst das auch später ergänzen.</p>
       <textarea
         aria-label="Dein Ergebnis"
+        placeholder={resultQ.starter || undefined}
         value={result}
         onChange={(e) => setResult(e.target.value)}
         rows={4}

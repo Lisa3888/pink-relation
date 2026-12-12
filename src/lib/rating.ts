@@ -41,3 +41,30 @@ export function ratingsByTheme(rows: RatedQuestion[]): { theme: string; values: 
   }
   return [...table].map(([theme, values]) => ({ theme, values }));
 }
+
+// ---------------------------------------------------------------------------
+// Result prompt (self mode): one concrete question per depth plus a sentence starter
+// shown as placeholder (never saved). Replaces "Was nimmst du für dich mit?" and the
+// separate insight/intention fields after the rating (docs/feedback.md).
+// ---------------------------------------------------------------------------
+
+export type ResultPrompt = { question: string; starter: string };
+
+const RESULT_PROMPTS: Record<string, ResultPrompt> = {
+  Einstieg: { question: "Was wünsche ich mir für die nächsten Wochen?", starter: "Ich wünsche mir, dass …" },
+  Wahrnehmen: { question: "Was ist mir aufgefallen?", starter: "Mir ist aufgefallen, dass …" },
+  Verstehen: { question: "Was steckt für mich dahinter?", starter: "Ich glaube, dahinter steckt …" },
+  Entscheiden: { question: "Was möchte ich?", starter: "Ich möchte …" },
+  Handeln: { question: "Was ist mein nächster kleiner Schritt?", starter: "Als Nächstes werde ich …" },
+  "Rückblick": { question: "Was hat sich für mich verändert?", starter: "Ich merke, dass …" },
+};
+
+/** Partner mode (no depth) keeps its own wording. */
+export const PARTNER_RESULT_PROMPT: ResultPrompt = {
+  question: "Was ist dir klar geworden, und was möchtest du ansprechen?",
+  starter: "",
+};
+
+export function resultPrompt(depth: string | null): ResultPrompt {
+  return (depth && RESULT_PROMPTS[depth]) || PARTNER_RESULT_PROMPT;
+}

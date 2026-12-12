@@ -114,12 +114,11 @@ export async function saveFeedback(input: {
 // Lean feedback after each question (S2)
 // ---------------------------------------------------------------------------
 
-/** Rating 1-5 (optional, meaning depends on depth), one sentence (optional), intention at "Handeln" (optional). */
+/** Rating 1-5 (optional, meaning depends on depth) and, in partner mode, one sentence (optional). */
 export async function saveRating(input: {
   userQuestionId: string;
   rating: number | null;
   insight?: string;
-  intention?: string;
 }): Promise<Result> {
   const rating =
     typeof input.rating === "number" && Number.isInteger(input.rating) && input.rating >= 1 && input.rating <= 5
@@ -133,11 +132,8 @@ export async function saveRating(input: {
   if (uqError) return { ok: false };
 
   const insight = clean(input.insight).trim().slice(0, 300);
-  const intention = clean(input.intention).trim().slice(0, 1000);
-  if (insight || intention) {
-    const row: Record<string, unknown> = { user_question_id: input.userQuestionId, updated_at: new Date().toISOString() };
-    if (insight) row.insight = insight;
-    if (intention) row.intention = intention;
+  if (insight) {
+    const row = { user_question_id: input.userQuestionId, insight, updated_at: new Date().toISOString() };
     const { error } = await supabase.from("reflections").upsert(row, { onConflict: "user_question_id" });
     if (error) return { ok: false };
   }

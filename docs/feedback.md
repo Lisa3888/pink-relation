@@ -21,13 +21,29 @@ und aus der eigenen Sicht formuliert. Die Rückmeldung dient der Selbstreflexion
     Kurve zusammengelegt oder als Fortschritt gedeutet: Niedrige Werte in Stufe 1 sind normal, und in Stufe 2 dürfen sie sinken,
     weil ein Thema vielschichtiger wird. Verglichen wird nur dieselbe Stufe über die Themen hinweg.
 
-2.  **Was ist mir klar geworden?** Ein Satz, freiwillig. Das Feld erscheint erst nach dem Antippen der Skala und ist
-    standardmäßig zugeklappt.
+2.  **Nur Partnermodus: Was ist mir klar geworden?** Ein Satz, freiwillig. Das Feld erscheint erst nach dem Antippen der Skala.
+    Im Selbstmodus entfällt es, weil die Ergebnisfrage vorher schon dasselbe fragt (siehe unten).
 
 Ohne Frage an die Nutzer*in merkt sich die App nebenbei, ob der Tipp und ob die Impulse geöffnet wurden (ja oder nein, keine Inhalte).
 
-**Zusatz bei Stufe "Handeln" (Selbstmodus):** Statt weiterer Fragen gibt es ein optionales Feld "Was nehme ich mir vor?".
-Das ersetzt die frühere Frage "Hast du dir etwas vorgenommen?".
+## Ergebnisfrage im Selbstmodus (vor der Einschätzung)
+
+Statt der allgemeinen Frage "Was nimmst du für dich mit?" richtet sich die Ergebnisfrage nach der Stufe. Im leeren Feld steht
+ein Satzanfang als Beispiel (nur Platzhalter, wird nicht gespeichert). Das Feld bleibt freiwillig.
+
+| Stufe | Frage | Satzanfang |
+|---|---|---|
+| Einstieg | "Was wünsche ich mir für die nächsten Wochen?" | "Ich wünsche mir, dass …" |
+| Wahrnehmen | "Was ist mir aufgefallen?" | "Mir ist aufgefallen, dass …" |
+| Verstehen | "Was steckt für mich dahinter?" | "Ich glaube, dahinter steckt …" |
+| Entscheiden | "Was möchte ich?" | "Ich möchte …" |
+| Handeln | "Was ist mein nächster kleiner Schritt?" | "Als Nächstes werde ich …" |
+| Rückblick | "Was hat sich für mich verändert?" | "Ich merke, dass …" |
+
+Damit entfallen im Selbstmodus die Felder "Was ist mir klar geworden?" nach der Skala und "Was nehme ich mir vor?" bei Stufe
+Handeln (Entscheidung vom 12.12.2026: gleiche Frage nicht zweimal stellen). Bereits gespeicherte Einträge (Spalten insight und
+intention) bleiben erhalten und erscheinen weiter im Verlauf. Partnermodus unverändert:
+"Was ist dir klar geworden, und was möchtest du ansprechen?"
 
 ## Impulse (nur Selbstmodus)
 

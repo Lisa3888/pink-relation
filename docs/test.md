@@ -36,10 +36,10 @@ Fragen in Folge erscheint jedes Mal die ruhige Nachfrage, dort „Ich möchte we
 8. Heute: Karte „Neu hier?“ über der Frage. × blendet sie aus; nach Neuladen ist sie wieder da.
 9. Unter Tipp und Impulse steht „Tipp gibt einen Anstoß, Impulse stellen weitere Fragen. Beides ist freiwillig.“
    Nach dem ersten Antippen verschwindet die Zeile. Beide Pillen klappen an Ort und Stelle auf.
-10. Gedanken schreiben, „Weiter“, Ergebnis (freiwillig), „Abschließen“.
+10. Gedanken schreiben, „Weiter“. Ergebnis (freiwillig) mit Frage passend zur Stufe, Frage 1: „Was wünsche ich mir
+    für die nächsten Wochen?“, im leeren Feld grau „Ich wünsche mir, dass …“. „Abschließen“.
 11. Einschätzung: Zeile „Eine Zahl reicht. Es gibt keine richtige Antwort.“, darüber die Frage passend zur Stufe
-    (Frage 1: „Wie deutlich spüre ich das gerade?“). Nach Wahl einer Zahl erscheint „Was ist mir klar geworden?“.
-    „Weiter“ geht auch ohne Zahl.
+    (Frage 1: „Wie deutlich spüre ich das gerade?“). Kein weiteres Textfeld. „Weiter“ geht auch ohne Zahl.
 12. Neu laden: „Für heute bist du fertig.“ Die Karte „Neu hier?“ erscheint nicht mehr. Ergebnis lässt sich nachtragen.
 13. `/anleitung` angemeldet: „Beziehung zu mir selbst“ steht oben und ist offen, unten „Zu meiner Frage“.
 14. Am nächsten Tag (oder per Überspringen, siehe Tipp) die sieben Fragen der Runde 1 durchgehen. Danach erscheint
@@ -49,14 +49,16 @@ Fragen in Folge erscheint jedes Mal die ruhige Nachfrage, dort „Ich möchte we
     vor der nächsten Frage die ruhige Nachfrage „Wie geht es dir gerade?“. Die Frage kommt nach 7 Tagen wieder,
     insgesamt höchstens zweimal.
 16. Nach 15 beantworteten oder übersprungenen Fragen: erst Runden-Check 2, dann Selbsteinschätzung „Halbzeit“.
-17. Bei einer Frage der Stufe Handeln (Runde 4): zusätzlich „Was nehme ich mir vor?“.
+17. Bei einer Frage der Stufe Handeln (Runde 4): Ergebnisfrage „Was ist mein nächster kleiner Schritt?“, kein
+    zusätzliches Feld nach der Einschätzung.
 18. Verlauf: Fragen mit Notizen, Selbsteinschätzung mit Veränderung gegenüber dem Start (ohne Bewertung),
     Einschätzungen pro Thema.
 19. Einstellungen → Selbsteinschätzung → „Einwilligung widerrufen“: Die Selbsteinschätzungen verschwinden aus dem Verlauf.
 
 ### Konto B: Partnermodus
 20. Heute: Karte „Neu hier?“. Unter dem Tipp steht „Der Tipp gibt dir einen Anstoß. Er ist freiwillig.“ (keine Impulse).
-21. Einschätzung nach der Frage: „Wie bereit fühle ich mich, darüber zu sprechen?“
+21. Ergebnisfrage „Was ist dir klar geworden, und was möchtest du ansprechen?“ (ohne Satzanfang). Einschätzung nach
+    der Frage: „Wie bereit fühle ich mich, darüber zu sprechen?“, nach Wahl einer Zahl „Was ist mir klar geworden?“.
 22. „Frage mit deiner*m Partner*in teilen“, Link in einem privaten Fenster öffnen: nur die Frage, kein Tipp, keine Notizen.
 23. Nach dem Abschließen auf Heute: „Gespräch festhalten“ mit „Ja“ ausfüllen. Mit „Noch nicht“ fragt die App
     später erneut.

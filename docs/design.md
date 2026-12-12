@@ -81,7 +81,8 @@ Darunter das optionale Ergebnisfeld und "Überspringen" als `text`-Button.
 Der Tipp klappt an Ort und Stelle auf, kein neuer Bildschirm.
 Nach der Antwort erscheint die Rückmeldung bewusst kleiner als die Frage: eine Reihe aus fünf Feldern (1 bis 5, je mindestens 44 px breit)
 unter einer Überschrift, die zur Stufe der Frage passt (Formulierungen in docs/feedback.md, zum Beispiel "Wie deutlich spüre ich
-das gerade?"), danach optional ein einzeiliges Feld "Was ist mir klar geworden?".
+das gerade?"), im Partnermodus danach optional ein einzeiliges Feld "Was ist mir klar geworden?". Im Selbstmodus steht die
+stufenabhängige Ergebnisfrage vor der Einschätzung (docs/feedback.md).
 Keine weiteren Pflichtfelder auf diesem Bildschirm.
 
 **Untere Navigation:** vier beschriftete Einträge ohne Mittelknopf: Heute, Verlauf, Hilfe, Einstellungen.

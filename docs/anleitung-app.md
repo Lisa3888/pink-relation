@@ -37,7 +37,8 @@ Ort für deine Gedanken. Was du aufschreibst, ist privat. Andere Nutzer*innen se
 1. **Die Frage lesen.** Pro Tag gibt es eine Frage, mehr nicht. Nimm dir einen Moment, bevor du antwortest.
 2. **Hilfe holen, wenn du magst.** Tippe auf "Tipp" für einen Gedankenanstoß. Im Selbstmodus gibt es zusätzlich "Impulse": weitere
    Fragen, die tiefer in die eigentliche Frage hineinführen. Beides ist freiwillig und klappt nur auf, wenn du es antippst.
-3. **Gedanken aufschreiben.** Stichworte genügen. Das Feld ist privat. Ein "Ergebnis" kannst du optional festhalten, es bleibt
+3. **Gedanken aufschreiben.** Stichworte genügen. Das Feld ist privat. Danach kannst du optional ein "Ergebnis" festhalten
+   (im Selbstmodus mit einer Frage passend zum Thema und einem Satzanfang), es bleibt
    ebenfalls bei dir, außer du teilst es selbst.
 4. **Kurz einschätzen.** Danach tippst du auf eine Zahl von 1 bis 5. Was die Zahl bedeutet, steht direkt darüber und hängt davon ab,
    wo du gerade stehst, zum Beispiel "Wie deutlich spüre ich das gerade?". Das dauert wenige Sekunden. Ein Satz dazu ist möglich,

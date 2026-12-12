@@ -3,7 +3,17 @@
 import { useState, useTransition } from "react";
 import { saveReflection } from "./actions";
 
-export function ResultEditor({ userQuestionId, initial }: { userQuestionId: string; initial: string }) {
+export function ResultEditor({
+  userQuestionId,
+  initial,
+  label = "Dein Ergebnis (freiwillig)",
+  placeholder,
+}: {
+  userQuestionId: string;
+  initial: string;
+  label?: string;
+  placeholder?: string;
+}) {
   const [result, setResult] = useState(initial);
   const [status, setStatus] = useState<"idle" | "saved" | "error">("idle");
   const [pending, startTransition] = useTransition();
@@ -18,7 +28,7 @@ export function ResultEditor({ userQuestionId, initial }: { userQuestionId: stri
   return (
     <div className="mt-4 flex flex-col">
       <label htmlFor="result" className="text-sm font-medium">
-        Dein Ergebnis (freiwillig)
+        {label}
       </label>
       <textarea
         id="result"
@@ -29,6 +39,7 @@ export function ResultEditor({ userQuestionId, initial }: { userQuestionId: stri
         }}
         rows={3}
         maxLength={5000}
+        placeholder={placeholder}
         className="mt-2 rounded-2xl border border-gray-200 bg-white px-4 py-3 text-base leading-relaxed outline-none focus:border-salbei"
       />
       <div className="mt-3 flex items-center gap-4">
