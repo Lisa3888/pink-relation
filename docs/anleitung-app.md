@@ -3,6 +3,9 @@
 Ziel: Neue Nutzer*innen verstehen in unter zwei Minuten, was die App tut, was die einzelnen Elemente bedeuten
 und was mit ihren Daten passiert. Die Anleitung erklärt, sie wirbt nicht. Ton: warm, klar, nicht belehrend, "du".
 
+**Stand:** umgesetzt in Meilenstein A (12.12.2026). Die Texte unten entsprechen der App (`src/app/anleitung/page.tsx`);
+Abweichungen vom ersten Entwurf sind eingearbeitet, weil die App es so macht.
+
 **Wichtig vor der Umsetzung:** Jede Aussage in den Texten gegen das tatsächliche Verhalten der App prüfen und den Text
 anpassen, wenn die App etwas anders macht. Besonders: Rhythmus-Optionen, Wiederkehr übersprungener Fragen,
 Einstellungen (Löschen, Einwilligung zu den Selbsteinschätzungen), Teilen im Partnermodus, Runden-Check.
@@ -20,9 +23,11 @@ Einstellungen (Löschen, Einwilligung zu den Selbsteinschätzungen), Teilen im P
 ## 2. Seite `/anleitung`
 
 Aufbau: Einleitung, dann Abschnitte als aufklappbare Blöcke (`<details>` mit Baustein-Styling, Zustand nur im Browser,
-mindestens 44 px hohe Köpfe). Der erste Abschnitt ist offen, die übrigen zu. Wenn die Person angemeldet ist, steht der Abschnitt
-zu ihrem Modus (Selbst oder Partner) ganz oben und ist offen; andernfalls beide in der Reihenfolge unten. Ganz unten
-ein Link "Zur Hilfe in schweren Momenten" (`/hilfe`) und, je nach Anmeldung, "Zu meiner Frage" (`/heute`) oder "Anmelden".
+mindestens 44 px hohe Köpfe). Ohne Anmeldung (oder ohne gewählten Modus) stehen die Abschnitte in der Reihenfolge unten,
+nur "Dein Tag mit der App" ist offen. Mit Anmeldung steht der Abschnitt zum eigenen Modus (Selbst oder Partner) ganz oben und ist
+offen, danach "Dein Tag mit der App" (offen), dann der andere Modus (zu) und die übrigen Abschnitte (zu). Angemeldete sehen oben
+die normale Navigation der App. Ganz unten je nach Anmeldung der Hauptbutton "Zu meiner Frage" (`/heute`) oder "Anmelden", darunter
+der Link "Zur Hilfe in schweren Momenten" (`/hilfe`).
 
 ### Einleitung
 
@@ -34,27 +39,28 @@ Ort für deine Gedanken. Was du aufschreibst, ist privat. Andere Nutzer*innen se
 
 ### Abschnitt 1: Dein Tag mit der App (offen)
 
-1. **Die Frage lesen.** Pro Tag gibt es eine Frage, mehr nicht. Nimm dir einen Moment, bevor du antwortest.
+1. **Die Frage lesen.** Pro Tag gibt es höchstens eine Frage zum Beantworten, je nach deinem Rhythmus auch seltener. Nimm dir
+   einen Moment, bevor du antwortest.
 2. **Hilfe holen, wenn du magst.** Tippe auf "Tipp" für einen Gedankenanstoß. Im Selbstmodus gibt es zusätzlich "Impulse": weitere
    Fragen, die tiefer in die eigentliche Frage hineinführen. Beides ist freiwillig und klappt nur auf, wenn du es antippst.
-3. **Gedanken aufschreiben.** Stichworte genügen. Das Feld ist privat. Danach kannst du optional ein "Ergebnis" festhalten
-   (im Selbstmodus mit einer Frage passend zum Thema und einem Satzanfang), es bleibt
-   ebenfalls bei dir, außer du teilst es selbst.
-4. **Kurz einschätzen.** Danach tippst du auf eine Zahl von 1 bis 5. Was die Zahl bedeutet, steht direkt darüber und hängt davon ab,
-   wo du gerade stehst, zum Beispiel "Wie deutlich spüre ich das gerade?". Das dauert wenige Sekunden. Ein Satz dazu ist möglich,
-   aber nicht nötig.
+3. **Gedanken aufschreiben.** Stichworte genügen. Das Feld ist privat. Danach kannst du optional ein "Ergebnis" festhalten, es bleibt
+   ebenfalls privat. Im Selbstmodus passt die Frage dazu zum Thema, zum Beispiel "Was ist mir aufgefallen?", und ein Satzanfang
+   hilft beim Einstieg.
+4. **Kurz einschätzen.** Danach kannst du auf eine Zahl von 1 bis 5 tippen. Was die Zahl bedeutet, steht direkt darüber und hängt davon ab,
+   wo du gerade stehst, zum Beispiel "Wie deutlich spüre ich das gerade?". Das dauert wenige Sekunden. Im Partnermodus kannst du noch
+   einen Satz dazu schreiben, wenn du magst.
 5. **Fertig für heute.** Die nächste Frage kommt zu deinem Rhythmus.
 
 ### Abschnitt 2: Beziehung zu mir selbst
 
 - **Ein Weg über 30 Fragen.** Er beginnt mit einer Einstiegsfrage und endet mit einem Rückblick. Dazwischen kommen sieben Themen
   vor: Wahrnehmen, Bedürfnisse, Grenzen, Selbstmitgefühl, Wertschätzung, Energie und Werte.
-- **Jedes Thema kommt viermal wieder, jedes Mal etwas tiefer:** erst wahrnehmen (was ist da?), dann verstehen (was steckt dahinter?),
+- **Jedes Thema kommt viermal vor, jedes Mal etwas tiefer:** erst wahrnehmen (was ist da?), dann verstehen (was steckt dahinter?),
   dann entscheiden (was will ich?) und zuletzt handeln (was tue ich?). Die Reihenfolge der Themen innerhalb einer Runde ist zufällig.
-- **Runden-Check.** Nach jeder Runde fragt dich die App einmal kurz, wie sich die Runde angefühlt hat und welches Thema du als
-  Nächstes vertiefen möchtest. Das dauert weniger als eine Minute.
-- **Selbsteinschätzung.** Zu Beginn, in der Mitte und am Ende des Weges kannst du dich kurz selbst einschätzen. Du siehst danach, was
-  sich verändert hat. Das ist kein Test und keine Diagnose, und es gibt keine "richtigen" oder "falschen" Werte. Dafür fragt die App
+- **Runden-Check.** Nach jeder Runde fragt dich die App einmal kurz, wie du die Runde erlebt hast, wie hilfreich Tipps und Impulse
+  waren und welches Thema du als Nächstes vertiefen möchtest. Das dauert weniger als eine Minute.
+- **Selbsteinschätzung.** Zu Beginn, nach 15 und nach 30 Fragen kannst du dich kurz selbst einschätzen. Im Verlauf siehst du dann,
+  was sich gegenüber deinem Start verändert hat. Das ist kein Test und keine Diagnose, und es gibt keine "richtigen" oder "falschen" Werte. Dafür fragt die App
   vorher separat um dein Einverständnis.
 
 ### Abschnitt 3: Beziehung zu meiner*m Partner*in
@@ -63,8 +69,8 @@ Ort für deine Gedanken. Was du aufschreibst, ist privat. Andere Nutzer*innen se
   du sie mit deiner*m Partner*in besprichst.
 - **Frage teilen.** Du kannst die Frage als Link oder Text weitergeben. Geteilt wird nur die Frage. Deine*r Partner*in braucht kein
   Konto und sieht nichts von deinen Antworten.
-- **Nach dem Gespräch.** Wenn ihr gesprochen habt, kannst du in wenigen Antippern festhalten, wie es war, und optional, was du
-  mitnimmst. Auch das sieht nur du.
+- **Nach dem Gespräch.** Auf "Heute" fragt die App bei deiner letzten Frage nach, ob ihr darüber gesprochen habt. Dann kannst du in
+  wenigen Antippern festhalten, wie es war, und optional, was du mitnimmst. Auch das sehen andere Nutzer*innen nicht.
 - **Die Zahl nach jeder Frage** zeigt, wie bereit du dich fühlst, darüber zu sprechen. Sie ist eine Einschätzung für dich, kein Urteil
   über euch.
 
@@ -79,11 +85,10 @@ Ort für deine Gedanken. Was du aufschreibst, ist privat. Andere Nutzer*innen se
 
 ### Abschnitt 5: Deine Daten
 
-- Deine Antworten, Notizen und Einschätzungen sind für andere Nutzer*innen nicht sichtbar. Was genau mit deinen Daten geschieht und wer technisch Zugriff hat, steht in der Datenschutzerklärung.
+- Deine Antworten, Notizen und Einschätzungen sind für andere Nutzer*innen nicht sichtbar. Was genau mit deinen Daten geschieht und wer technisch Zugriff hat, steht in der Datenschutzerklärung (verlinkt).
 - Beim Teilen einer Frage wird nur die Frage geteilt.
 - Im Verlauf findest du deine bisherigen Fragen und Notizen.
 - In den Einstellungen kannst du dein Konto mit allen Daten jederzeit löschen.
-- Details stehen in der Datenschutzerklärung.
 
 ### Abschnitt 6: Gut zu wissen
 
@@ -96,11 +101,11 @@ Ort für deine Gedanken. Was du aufschreibst, ist privat. Andere Nutzer*innen se
 
 ## 3. "Neu hier"-Karte auf `/heute`
 
-Weiße Karte oberhalb der Frage, `rounded-2xl`, ruhig, mit einem Link und einem Schließen-Knopf, der sie bis zur nächsten Sitzung
-ausblendet (nur im Arbeitsspeicher, nicht gespeichert):
+Weiße Karte oberhalb der Frage, `rounded-2xl`, ruhig, mit einem Link und einem Schließen-Knopf (×), der sie bis zum Neuladen
+der Seite ausblendet (nur im Arbeitsspeicher, nicht gespeichert):
 
 > **Neu hier?**
-> Pro Tag eine Frage, ein Tipp für den Fall, dass du ihn brauchst, ein Platz für deine Gedanken. Deine Gedanken sind privat.
+> Pro Tag höchstens eine Frage, ein Tipp für den Fall, dass du ihn brauchst, ein Platz für deine Gedanken. Deine Gedanken sind privat.
 > Dein Tag mit Pink Relation dauert höchstens fünf Minuten. [So funktioniert's]
 
 Die Karte erscheint nur, solange die Person noch keine Frage beantwortet oder übersprungen hat.
@@ -111,12 +116,13 @@ Die Karte erscheint nur, solange die Person noch keine Frage beantwortet oder ü
   "Tipp gibt einen Anstoß, Impulse stellen weitere Fragen. Beides ist freiwillig."
   Im Partnermodus ohne Impulse: "Der Tipp gibt dir einen Anstoß. Er ist freiwillig."
 - **Über der Einschätzung 1 bis 5** (kleine Zeile): "Eine Zahl reicht. Es gibt keine richtige Antwort."
-- **Im Runden-Check** (oberste Zeile): "Kurzer Blick zurück, höchstens eine Minute. Nur du siehst es."
+- **Im Runden-Check** (oberste Zeile): "Kurzer Blick zurück, höchstens eine Minute. Andere Nutzer*innen sehen es nicht."
 
 ## 5. Umsetzung (Hinweise für Claude Code)
 
 - `/anleitung` liegt außerhalb der Gruppe `(app)`, wie `/hilfe`, und ist ohne Anmeldung erreichbar. Ob die Person angemeldet ist und welchen
-  Modus sie hat, wird nur ausgelesen, um die Reihenfolge der Abschnitte zu bestimmen. Es werden keine persönlichen Daten angezeigt.
+  Modus sie hat, wird nur ausgelesen, um die Reihenfolge der Abschnitte zu bestimmen und die Navigation zu zeigen. Es werden keine
+  persönlichen Daten angezeigt.
 - Navigation und Footer um "Anleitung" ergänzen. Kontrast, 44-px-Trefferflächen, Lesbarkeit ab 360 px und sichtbarer Fokus wie in
   docs/design.md.
 - `<details>` und `<summary>` sind erlaubt, wenn sie per Tastatur bedienbar sind und der Kopf mindestens 44 px hoch ist.
@@ -131,3 +137,5 @@ Gehört zu Meilenstein A, damit Anleitung und Datenschutzerklärung dasselbe sag
 2. **Supabase**: "Server in der EU (Irland)" eintragen. Firmensitz und Auftragsverarbeitungsvertrag bleiben als Aufgabe für die Betreiberin offen (Todo-Markierung stehen lassen).
 3. **Datenliste aktualisieren**: Statt "Wie klar dir ein Thema nach einer Frage war (1 bis 5)" schreiben: "Deine kurze Einschätzung nach jeder Frage (1 bis 5) und deine Antworten im Runden-Check". Tipp- und Impuls-Öffnungen bleiben genannt.
 4. **Zeitpunkte der Selbsteinschätzung** an das tatsächliche Verhalten der App angleichen (aktuell steht "nach 15 und nach 30 Fragen") und in Anleitung und Datenschutzseite gleich benennen.
+   Ergebnis der Prüfung: Die App fragt zu Beginn, nach 15 und nach 30 beantworteten oder übersprungenen Fragen. Datenschutzseite,
+   Einstellungen und Anleitung sagen jetzt alle "zu Beginn, nach 15 und nach 30 Fragen".
