@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { AnswerBlock, AnswerBlocks } from "@/components/answer-block";
 import { AutoTextarea } from "@/components/auto-textarea";
 import { saveReflection } from "./actions";
 
@@ -43,12 +44,12 @@ export function LastAnswer({
   }
 
   const field =
-    "mt-1 rounded-2xl border border-gray-200 bg-white px-4 py-3 text-base leading-relaxed outline-none focus:border-salbei";
+    "mt-1.5 rounded-2xl border border-gray-200 bg-white px-4 py-3 text-base leading-relaxed outline-none focus:border-salbei";
 
   if (editing) {
     return (
-      <div className="mt-4 flex flex-col">
-        <label htmlFor="last-note" className="text-xs font-medium text-gray-700">
+      <div className="mt-5 flex flex-col">
+        <label htmlFor="last-note" className="text-xs font-medium text-tanne">
           Deine Gedanken
         </label>
         <AutoTextarea
@@ -59,7 +60,7 @@ export function LastAnswer({
           maxLength={5000}
           className={field}
         />
-        <label htmlFor="last-result" className="mt-4 text-xs font-medium text-gray-700">
+        <label htmlFor="last-result" className="mt-4 text-xs font-medium text-tanne">
           {resultLabel}
         </label>
         <AutoTextarea
@@ -72,7 +73,7 @@ export function LastAnswer({
           className={field}
         />
         {status === "error" && (
-          <p className="mt-3 text-sm text-red-600" role="alert">
+          <p className="mt-3 text-base text-red-600" role="alert">
             ! Das hat nicht geklappt. Bitte versuch es noch einmal.
           </p>
         )}
@@ -80,7 +81,7 @@ export function LastAnswer({
           <button type="button" className="btn-secondary" onClick={save} disabled={pending}>
             {pending ? "Wird gespeichert …" : "Speichern"}
           </button>
-          <button type="button" className="btn-quiet" onClick={() => setEditing(false)} disabled={pending}>
+          <button type="button" className="btn-quiet text-base" onClick={() => setEditing(false)} disabled={pending}>
             Abbrechen
           </button>
         </div>
@@ -89,27 +90,23 @@ export function LastAnswer({
   }
 
   return (
-    <div className="mt-4 flex flex-col gap-3 text-sm">
-      <div>
-        <p className="text-xs font-medium text-gray-500">Deine Gedanken</p>
-        <p className="mt-1 line-clamp-4 whitespace-pre-wrap leading-relaxed text-gray-700">
-          {note || <span className="text-gray-500">Nichts notiert.</span>}
-        </p>
-      </div>
-      <div>
-        <p className="text-xs font-medium text-gray-500">{resultLabel}</p>
-        <p className="mt-1 whitespace-pre-wrap leading-relaxed text-gray-700">
-          {result || <span className="text-gray-500">Noch nichts festgehalten.</span>}
-        </p>
-      </div>
-      <div className="flex items-center gap-3">
-        <button type="button" className="btn-quiet -ml-4" onClick={edit}>
+    <>
+      <AnswerBlocks>
+        <AnswerBlock label="Deine Gedanken" clamp>
+          {note}
+        </AnswerBlock>
+        <AnswerBlock label={resultLabel} empty="Noch nichts festgehalten.">
+          {result}
+        </AnswerBlock>
+      </AnswerBlocks>
+      <div className="mt-2 flex items-center gap-3">
+        <button type="button" className="btn-quiet -ml-4 text-base" onClick={edit}>
           Bearbeiten
         </button>
         <span className="text-xs text-gray-500" role="status">
           {status === "saved" && "✓ Gespeichert."}
         </span>
       </div>
-    </div>
+    </>
   );
 }

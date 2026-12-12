@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { AnswerBlock, AnswerBlocks, ConversationAnswers } from "@/components/answer-block";
 import { AssessmentSummary, RatingsByTheme } from "@/components/assessment-summary";
 import { getAssessments } from "@/lib/assessment-server";
 import { requireUser } from "@/lib/auth";
-import { ratingsByTheme } from "@/lib/rating";
+import { ratingsByTheme, resultPrompt } from "@/lib/rating";
 
 export const metadata: Metadata = { title: "Verlauf · Pink Relation" };
 
@@ -14,6 +15,7 @@ type Row = {
   rating: number | null;
   questions: { text: string; category: string; mode: string; depth: string | null; position: number } | null;
   reflections: Reflection | Reflection[] | null;
+  feedback: { type: string; answers: Record<string, unknown> }[] | null;
 };
 
 type Reflection = { note: string | null; result: string | null; insight: string | null; intention: string | null };
@@ -36,7 +38,7 @@ export default async function HistoryPage() {
   const [{ data, error }, assessments] = await Promise.all([
     supabase
       .from("user_questions")
-      .select("id, status, shown_at, answered_at, rating, questions(text, category, mode, depth, position), reflections(note, result, insight, intention)")
+      .select("id, status, shown_at, answered_at, rating, questions(text, category, mode, depth, position), reflections(note, result, insight, intention), feedback(type, answers)")
       .eq("user_id", userId)
       .order("shown_at", { ascending: false }),
     getAssessments(supabase, userId),
@@ -72,39 +74,35 @@ export default async function HistoryPage() {
       <ul className="mt-5 flex flex-col gap-3">
         {rows.map((r) => {
           const refl = one(r.reflections);
+          const q = r.questions;
+          const conversation = (r.feedback ?? []).find((f) => f.type === "conversation")?.answers;
+          const resultLabel = q?.mode === "self" ? resultPrompt(q.depth).question : "Dein Ergebnis";
           return (
             <li key={r.id}>
-              <details className="group rounded-2xl border border-gray-100 bg-white px-5 py-4">
-                <summary className="cursor-pointer list-none">
-                  <span className="block text-xs text-gray-500">
-                    {formatDate(r.answered_at ?? r.shown_at)} · {STATUS_LABEL[r.status]}
+              {/* Same look as the "Deine letzte Frage" card (docs/design.md, answer block variant C). */}
+              <details className="group rounded-2xl border border-gray-100 bg-white px-5 py-5">
+                <summary className="flex min-h-11 cursor-pointer list-none items-start justify-between gap-3 [&::-webkit-details-marker]:hidden">
+                  <span>
+                    <span className="block text-xs text-gray-500">
+                      {formatDate(r.answered_at ?? r.shown_at)} · {STATUS_LABEL[r.status]}
+                    </span>
+                    <span className="mt-1.5 block font-display text-lg font-medium leading-snug text-tanne">
+                      {q?.text}
+                    </span>
                   </span>
-                  <span className="mt-1 block font-display text-lg leading-snug text-tanne">
-                    {r.questions?.text}
+                  <span aria-hidden className="mt-1 text-tanne transition-transform group-open:rotate-180">
+                    ▾
                   </span>
                 </summary>
-                <div className="mt-4 space-y-4 text-sm leading-relaxed">
-                  <div>
-                    <p className="font-medium">Deine Gedanken</p>
-                    <p className="mt-1 whitespace-pre-wrap text-gray-700">{refl?.note || "Keine Notiz."}</p>
-                  </div>
-                  <div>
-                    <p className="font-medium">Dein Ergebnis</p>
-                    <p className="mt-1 whitespace-pre-wrap text-gray-700">{refl?.result || "Kein Ergebnis."}</p>
-                  </div>
-                  {refl?.insight && (
-                    <div>
-                      <p className="font-medium">Was dir klar geworden ist</p>
-                      <p className="mt-1 whitespace-pre-wrap text-gray-700">{refl.insight}</p>
-                    </div>
-                  )}
-                  {refl?.intention && (
-                    <div>
-                      <p className="font-medium">Was du dir vorgenommen hast</p>
-                      <p className="mt-1 whitespace-pre-wrap text-gray-700">{refl.intention}</p>
-                    </div>
-                  )}
-                </div>
+                <AnswerBlocks>
+                  <AnswerBlock label="Deine Gedanken">{refl?.note}</AnswerBlock>
+                  <AnswerBlock label={resultLabel} empty="Noch nichts festgehalten.">
+                    {refl?.result}
+                  </AnswerBlock>
+                  {refl?.insight && <AnswerBlock label="Was ist mir klar geworden?">{refl.insight}</AnswerBlock>}
+                  {refl?.intention && <AnswerBlock label="Was nehme ich mir vor?">{refl.intention}</AnswerBlock>}
+                  {q?.mode === "partner" && <ConversationAnswers answers={conversation} />}
+                </AnswerBlocks>
               </details>
             </li>
           );

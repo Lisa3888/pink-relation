@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { AnswerBlocks, ConversationAnswers } from "@/components/answer-block";
 import { RestIllustration } from "@/components/rest-illustration";
 import { ShareQuestion } from "@/components/share-question";
 import { requireUser } from "@/lib/auth";
@@ -99,14 +100,15 @@ export default async function TodayPage() {
   );
 }
 
-// Kept quiet on purpose: smaller type, light surface, texts read-only until "Bearbeiten".
+// Quiet card (docs/design.md): white, no shadow; own answers as answer blocks (variant C).
 function LastQuestionCard({ last, mode }: { last: LastQuestion; mode: Mode }) {
-  const discussed = last.feedback.conversation?.discussed as string | undefined;
+  const conversation = last.feedback.conversation;
+  const discussed = conversation?.discussed as string | undefined;
   const prompt = mode === "self" ? resultPrompt(last.question.depth) : null;
   return (
-    <section className="mt-12 rounded-2xl border border-gray-100 bg-white/60 px-5 py-4">
+    <section className="mt-12 rounded-2xl border border-gray-100 bg-white px-5 py-5">
       <p className="text-xs text-gray-500">Deine letzte Frage</p>
-      <p className="mt-1 font-display text-base leading-snug text-tanne">{last.question.text}</p>
+      <p className="mt-1.5 font-display text-lg font-medium leading-snug text-tanne">{last.question.text}</p>
       <LastAnswer
         userQuestionId={last.userQuestionId}
         note={last.note}
@@ -114,6 +116,11 @@ function LastQuestionCard({ last, mode }: { last: LastQuestion; mode: Mode }) {
         resultLabel={prompt ? prompt.question : "Dein Ergebnis"}
         resultPlaceholder={prompt?.starter}
       />
+      {mode === "partner" && discussed && (
+        <AnswerBlocks>
+          <ConversationAnswers answers={conversation} />
+        </AnswerBlocks>
+      )}
       {mode === "partner" && (!discussed || discussed === "not_yet") && (
         <ConversationFeedback userQuestionId={last.userQuestionId} previous={discussed} />
       )}

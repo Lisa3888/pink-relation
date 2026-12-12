@@ -52,7 +52,7 @@ function Actions({
   return (
     <div className="mt-8 flex flex-col">
       {error && (
-        <p className="mb-4 text-sm text-tanne" role="alert">
+        <p className="mb-4 text-base text-tanne" role="alert">
           Das hat leider nicht geklappt. Bitte versuch es noch einmal.
         </p>
       )}
@@ -158,7 +158,7 @@ export function ConversationFeedback({
   // "Noch nicht" keeps the card; confirm calmly instead of showing the filled form again.
   if (saved && discussed === "not_yet") {
     return (
-      <p className={`${reminder ? "mb-8" : "mt-6"} text-sm text-gray-700`} role="status">
+      <p className={`${reminder ? "mb-8" : "mt-6"} text-base text-gray-700`} role="status">
         ✓ Gespeichert.
       </p>
     );
@@ -175,8 +175,8 @@ export function ConversationFeedback({
       aria-label={title}
       className={
         reminder
-          ? "mb-8 rounded-2xl border border-gray-100 bg-white/60 px-5 py-4"
-          : "mt-6 rounded-2xl border border-gray-100 bg-white px-5 py-5"
+          ? "mb-8 rounded-2xl border border-gray-100 bg-white px-5 py-5"
+          : "mt-6 rounded-xl border border-gray-100 bg-white px-4 py-4"
       }
     >
       <div className="flex items-start justify-between gap-3">
@@ -192,11 +192,13 @@ export function ConversationFeedback({
           </button>
         )}
       </div>
-      {reminder && <p className="mt-1 font-display text-base leading-snug text-tanne">{reminder.questionText}</p>}
+      {reminder && (
+        <p className="mt-1.5 font-display text-lg font-medium leading-snug text-tanne">{reminder.questionText}</p>
+      )}
 
       <div className="mt-4 flex flex-col gap-2" role="radiogroup" aria-label={title}>
         {DISCUSSED.map((o) => (
-          <OptionButton key={o.value} selected={discussed === o.value} onClick={() => setDiscussed(o.value)}>
+          <OptionButton size="base" key={o.value} selected={discussed === o.value} onClick={() => setDiscussed(o.value)}>
             {o.label}
           </OptionButton>
         ))}
@@ -220,7 +222,7 @@ export function ConversationFeedback({
             ))}
           </div>
           {reasons.includes("too_hard") && (
-            <p className="mt-3 rounded-2xl bg-salbei-leise px-4 py-3 text-sm leading-relaxed">
+            <p className="mt-3 rounded-xl bg-salbei-leise px-4 py-3 text-base leading-relaxed">
               Danke, dass du auf dich achtest. Wenn dich das Thema gerade sehr belastet, findest du auf der{" "}
               <Link href="/hilfe" className="text-tanne underline underline-offset-4">
                 Hilfeseite
@@ -237,7 +239,7 @@ export function ConversationFeedback({
             <FieldTitle>Wie hast du das Gespräch erlebt?</FieldTitle>
             <div className="flex flex-col gap-2" role="group">
               {EXPERIENCES.map((e) => (
-                <OptionButton key={e} role="checkbox" selected={experiences.includes(e)} onClick={() => setExperiences(toggle(experiences, e))}>
+                <OptionButton size="base" key={e} role="checkbox" selected={experiences.includes(e)} onClick={() => setExperiences(toggle(experiences, e))}>
                   {e}
                 </OptionButton>
               ))}
@@ -247,7 +249,7 @@ export function ConversationFeedback({
             <FieldTitle>Wie hast du deine*n Partner*in bei dieser Frage erlebt?</FieldTitle>
             <div className="flex flex-col gap-2" role="radiogroup">
               {PARTNER_EASE.map((o) => (
-                <OptionButton key={o.value} selected={partnerEase === o.value} onClick={() => setPartnerEase(o.value)}>
+                <OptionButton size="base" key={o.value} selected={partnerEase === o.value} onClick={() => setPartnerEase(o.value)}>
                   {o.label}
                 </OptionButton>
               ))}

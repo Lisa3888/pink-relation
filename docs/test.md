@@ -40,8 +40,9 @@ Fragen in Folge erscheint jedes Mal die ruhige Nachfrage, dort „Ich möchte we
     für die nächsten Wochen?“, im leeren Feld grau „Ich wünsche mir, dass …“. „Abschließen“.
 11. Einschätzung: Zeile „Eine Zahl reicht. Es gibt keine richtige Antwort.“, darüber die Frage passend zur Stufe
     (Frage 1: „Wie deutlich spüre ich das gerade?“). Kein weiteres Textfeld. „Weiter“ geht auch ohne Zahl.
-12. Neu laden: Bild und „Für heute bist du fertig.“ stehen oben. Darunter, bewusst zurückhaltend, „Deine letzte Frage“
-    mit deinen Gedanken und deinem Ergebnis als Text (kein leeres Eingabefeld). „Bearbeiten“ öffnet beide Felder,
+12. Neu laden: Bild und „Für heute bist du fertig.“ stehen oben. Darunter die weiße Karte „Deine letzte Frage“
+    mit deinen Gedanken und deinem Ergebnis als Antwortblöcke: kleine Beschriftung in Tanne, Antwort mit Linie am Rand
+    (kein leeres Eingabefeld). Nur die Frage in Fraunces, sonst zwei Schriftgrößen. „Bearbeiten“ öffnet beide Felder,
     „Speichern“ zeigt „✓ Gespeichert.“. Die Karte „Neu hier?“ erscheint nicht mehr.
 13. `/anleitung` angemeldet: „Beziehung zu mir selbst“ steht oben und ist offen, unten „Zu meiner Frage“.
 14. Am nächsten Tag (oder per Überspringen, siehe Tipp) die sieben Fragen der Runde 1 durchgehen. Danach erscheint
@@ -53,7 +54,8 @@ Fragen in Folge erscheint jedes Mal die ruhige Nachfrage, dort „Ich möchte we
 16. Nach 15 beantworteten oder übersprungenen Fragen: erst Runden-Check 2, dann Selbsteinschätzung „Halbzeit“.
 17. Bei einer Frage der Stufe Handeln (Runde 4): Ergebnisfrage „Was ist mein nächster kleiner Schritt?“, kein
     zusätzliches Feld nach der Einschätzung.
-18. Verlauf: Fragen mit Notizen, Selbsteinschätzung mit Veränderung gegenüber dem Start (ohne Bewertung),
+18. Verlauf: Fragen mit Notizen, aufgeklappt genauso wie die Karte „Deine letzte Frage“ (Antwortblöcke; im Partnermodus
+    auch die Antworten zum Gespräch), Selbsteinschätzung mit Veränderung gegenüber dem Start (ohne Bewertung),
     Einschätzungen pro Thema.
 19. Einstellungen → Selbsteinschätzung → „Einwilligung widerrufen“: Die Selbsteinschätzungen verschwinden aus dem Verlauf.
 

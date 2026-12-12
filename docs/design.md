@@ -83,7 +83,9 @@ Unter `src/components/`. Eigenschaften statt `className`-Überschreibung für Gr
   Information; kein Hintergrund, keine Kursivschrift. Leere Antworten: `text-gray-500` ("Nichts notiert."). Beim Bearbeiten behalten
   die Felder dieselbe Beschriftung `text-xs font-medium text-tanne` über dem Textfeld.
 - Schriftregel für Karten mit Antworten: Fraunces nur für die Frage. Alles andere Inter in nur zwei Größen
-  (`text-xs`, `text-base`) und zwei Gewichten (normal, medium). "Bearbeiten" ist ein `text`-Button (`text-tanne`, unterstrichen, 44 px hoch).
+  (`text-xs`, `text-base`) und zwei Gewichten (normal, medium). "Bearbeiten" ist ein `text`-Button (`text-tanne`, unterstrichen, 44 px hoch,
+  in diesen Karten `text-base`). Auch Formulare in solchen Karten ("Gespräch festhalten") halten die Regel ein: Auswahlbuttons mit
+  `size="base"`, Hinweise und Fehlermeldungen `text-base`, verschachtelte Formular-Karte `rounded-xl`.
 - Icons: Linien-Icons im Stil von Lucide (Strich 2, runde Enden), 16 px (`size-4`), Farbe `currentColor`
   (also `text-tanne` in leisen Pillen), immer vor dem Wort und `aria-hidden`; das Wort trägt die Bedeutung.
   Bisher: Glühbirne für "Tipp", Sprechblase mit Fragezeichen für "Impulse". Keine Icons ohne Beschriftung.

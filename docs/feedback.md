@@ -73,6 +73,9 @@ Das ersetzt die frühere Einzelfrage zur Frage, zum Tipp und zum Vertiefen nach 
     **Erinnerung bei der nächsten Frage:** Ist zur letzten Partnerfrage kein Gespräch festgehalten oder steht dort "Noch nicht", zeigt die Heute-Seite über der neuen Frage eine ruhige Zeile: "Zur letzten Frage: Habt ihr inzwischen gesprochen?" mit denselben drei Antworten. Sie lässt sich wegtippen, blockiert die neue Frage nie und erscheint höchstens zweimal pro Frage. Nach "Ja" oder "Nein" erscheint sie nicht mehr.
     Umsetzung: "Zweimal" heißt an höchstens zwei Tagen (Neuladen am selben Tag zählt nicht doppelt). Nach "Noch nicht" erscheint sie am selben Tag nicht noch einmal. Gilt nur für die zuletzt beantwortete Partnerfrage. Die Tage, die gewählte Antwort und ihr Datum stehen in `feedback.answers` (Typ conversation), keine neue Spalte und keine Migration. Während der ruhigen Nachfrage nach mehrfachem Überspringen erscheint keine Erinnerung.
 
+    **Anzeige:** Gespeicherte Antworten zum Gespräch stehen in der Karte "Deine letzte Frage" und im Verlauf als Antwortblöcke
+    (docs/design.md), nur die ausgefüllten. Bei "Noch nicht" steht darunter weiter die Frage "Habt ihr inzwischen darüber gesprochen?".
+
 2.  **Wie hast du das Gespräch erlebt?** Ich habe mich wertgeschätzt gefühlt. Wir konnten uns gut austauschen. Es sind Vorwürfe gefallen. Ich habe mich nicht verstanden gefühlt. Wir konnten mit der Frage beide wenig anfangen.
 
 3.  **Wie hast du deine*n Partner*in bei dieser Frage erlebt?** Aus meiner Empfindung fiel es meiner*m Partner*in leichter, ähnlich schwer oder schwerer als mir, oder: Das kann ich nicht einschätzen.

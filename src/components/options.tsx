@@ -7,11 +7,14 @@ export function OptionButton({
   onClick,
   children,
   role = "radio",
+  size = "sm",
 }: {
   selected: boolean;
   onClick: () => void;
   children: React.ReactNode;
   role?: "radio" | "checkbox";
+  /** "base" inside cards with answers, where only text-xs and text-base are used (docs/design.md). */
+  size?: "sm" | "base";
 }) {
   return (
     <button
@@ -19,7 +22,7 @@ export function OptionButton({
       role={role}
       aria-checked={selected}
       onClick={onClick}
-      className={`w-full rounded-2xl border px-4 py-3 text-left text-sm leading-snug transition-colors ${
+      className={`w-full rounded-2xl border px-4 py-3 text-left leading-snug transition-colors ${size === "base" ? "text-base" : "text-sm"} ${
         selected ? "border-salbei bg-salbei-leise" : "border-gray-100 bg-white hover:border-salbei"
       }`}
     >
