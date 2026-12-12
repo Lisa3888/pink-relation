@@ -27,7 +27,8 @@ Verwendung:
 
 **Rosé (`rosa`, freigegeben 12.12.2026):** zweites Blatt im Logo, Linie am Antwortblock (`border-rosa`), dünne Akzentlinien und Zeichen,
 in Präsentationen der Akzentstrich. Nur als Fläche, Linie oder Zeichen, **nie als Textfarbe und nie als Hintergrund eines Buttons mit Text**
-(zu wenig Kontrast). Höchstens ein Rosé-Element pro Bildschirm oder Folie. Das kräftige Pink von PinkMind (`#E8527D`) ist kein Teil der
+(zu wenig Kontrast). Mehrere Rosé-Elemente auf einem Bildschirm sind erlaubt (z. B. Logo, Blatt in der Illustration und Antwortlinien zusammen;
+Entscheidung 12.12.2026). Das kräftige Pink von PinkMind (`#E8527D`) ist kein Teil der
 Marke Pink Relation. Es gibt keinen Dunkelmodus (Entscheidung 12.12.2026).
 `nebel` bleibt für ruhige Flächen (Rückblick, Illustration), nicht mehr für das Logo und die Antwortlinie.
 
