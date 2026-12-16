@@ -22,17 +22,18 @@ Enthalten:
 - Impressum, Datenschutzerklärung, Datenlöschung auf Wunsch
 
 Bewusst nicht enthalten: KI-Berater, Bezahlfunktion, Premium, mehrere Beziehungen,
-Push-Benachrichtigungen, native App, weitere Modi.
+native App, weitere Modi. (Erinnerungen per Web-Push kommen mit Meilenstein N1, siehe docs/erinnerungen.md.)
 
 ## Datenmodell (alle mit Row Level Security, jede Nutzerin sieht nur ihre Zeilen)
 | Tabelle | Zweck | Felder |
 |---|---|---|
-| profiles | Einstellungen | user_id, rhythm, created_at |
+| profiles | Einstellungen | user_id, rhythm, created_at, reminder_enabled, reminder_time, reminder_timezone, last_reminder_at, missed_reminders (N1) |
 | relationships | gewählter Modus | id, user_id, mode (self/partner) |
 | questions | feste Fragen, Tipps, Impulse | id, mode, category (bei Selbst: Thema), text, tip, position, round (0 bis 5), depth (Wahrnehmen/Verstehen/Entscheiden/Handeln/Einstieg/Rückblick), impulses (text[], bis zu 3) |
 | user_questions | gezeigte Fragen | id, user_id, question_id, status (offen/beantwortet/übersprungen), skip_reason, shown_at, rating (1 bis 5, optional; Bedeutung je nach depth der Frage), tip_opened, impulses_opened |
 | reflections | Selbstklärung und Ergebnis | id, user_question_id, note, result, result_shared, insight (ein Satz, optional), intention (Vornahme bei Stufe Handeln, optional) |
 | feedback | alle Feedbackarten | id, user_question_id, type (frage/gespraech/selbst/runde), answers (JSON), created_at |
+| push_subscriptions | Geräte für Erinnerungen (N1) | id, user_id, endpoint (unique), p256dh, auth, device_label, created_at, last_success_at |
 | assessments | Selbsteinschätzungen | id, user_id, kind (start/halbzeit/ende), answers (JSON, 7 Aussagen und 12 SCS-Aussagen), created_at, unique (user_id, kind) |
 
 `questions` ist für alle lesbar, aber nur per Migration änderbar. Alle anderen
@@ -67,6 +68,7 @@ Fragenauswahl Partnermodus: Kategorien zufällig gemischt, Rückblick am Ende. D
 | F4 | Illustration "Keimling" nach docs/design.md (Abschnitt Illustration): `src/components/rest-illustration.tsx` ersetzen; Sonne und Hügel entfernen; Erdlinie und vier kleine Punkte in `nebel`; Blätter wie im Logo | Auf "Für heute bist du fertig" und "Du hast alle Fragen beantwortet" erscheint nur der Kreis mit Blättern, Erdlinie und Punkten; kein weißer Kreis, keine Hügel |
 | F5 | Neues App-Icon (Fassung Kreis) in die App übernehmen: design/logo/app-icon*.png, apple-touch-icon.png, favicon-32.png und favicon.ico nach public/ und in die Manifest-Icons (public/icons) kopieren; Seite im Browser-Tab, Home-Bildschirm und Manifest prüfen | Favicon, Apple-Touch-Icon und App-Icon zeigen den Kreis mit Salbei- und Rosé-Blatt auf Nebel; keine alten Icons mehr im Quelltext |
 | F6 | Schriften wie PinkMind nach docs/design.md: Fraunces und Inter entfernen; `font-display` = Cambria, Caladea, Georgia, serif; `font-sans` = Calibri, Carlito, system-ui, sans-serif; Caladea und Carlito (400, 700) per next/font/google selbst ausliefern; nur Gewichte 400 und 700 (`font-medium`/`font-semibold` werden `font-bold`); Größen unverändert, nichts unter 12 px | Build und Lint laufen; keine Anfrage an Google im Browser; Heute, Verlauf, Gespräch festhalten, Einstellungen und Anleitung bei 360 px ohne abgeschnittene Texte |
+| N1 | Erinnerungen per Web-Push nach docs/erinnerungen.md: PWA mit Service Worker, Opt-in in den Einstellungen und im Onboarding (mit iPhone-Hinweis), frei wählbare Uhrzeit, neue Migration (`push_subscriptions`, Felder in `profiles`), Versand über Supabase Cron und Edge Function, Datenschutz und Anleitung ergänzen | Erinnerung kommt auf Android und installierter iPhone-App einmal zur gewählten Uhrzeit, enthält keinen Frageninhalt, schaltet sich nach drei ignorierten aus |
 
 Faustregel: Dauert ein Meilenstein länger als einen Tag, in zwei Teile teilen. Vor jedem
 Meilenstein kurz sagen, was passiert; danach die Abnahmekriterien selbst prüfen.
@@ -75,6 +77,7 @@ Meilenstein kurz sagen, was passiert; danach die Abnahmekriterien selbst prüfen
 
 Entscheidungen mit Begründung, neueste zuerst. Das Datum steht vorn. Details zum Feedback stehen in docs/feedback.md.
 
+- 2026-12-16: Erinnerungen per Web-Push von Anfang an (nicht E-Mail), Opt-in standardmäßig aus, Uhrzeit frei wählbar, Vorschlag im Onboarding mit iPhone-Schritt "Zum Home-Bildschirm hinzufügen". Höchstens eine Nachricht pro Fälligkeit, nie mit Frageninhalt, selbst abgeschaltet nach drei ignorierten. Grund: Aktive Nutzer*innen sollen sich ohne Druck erinnern können; Push ist kostenlos. Planer: Supabase Cron, weil der kostenlose Vercel-Tarif nur tägliche Cron-Jobs erlaubt (Meilenstein N1, docs/erinnerungen.md).
 - 2026-12-12: Schriften wie PinkMind: Cambria und Calibri (12.12.2026). Cambria für Titel und die Frage des Tages, Calibri für alles andere; Caladea und Carlito als maßgleicher Web-Ersatz, selbst ausgeliefert (keine Anfrage an Google). Nur Gewichte 400 und 700; alle Cambria-Titel und die Frage des Tages sind fett (700), wie in docs/design.md. Ersetzt Fraunces und Inter (Meilenstein F6).
 - 2026-12-12: Das App-Icon ist die Fassung Kreis (Cremekreis auf Nebel, Salbei- und Rosé-Blatt). Damit gibt es nur zwei Logo-Fassungen: Standard und Kreis (Meilenstein F5).
 - 2026-12-12: Drei erlaubte Logo-Fassungen: Standard auf Creme, App-Icon auf Salbei, Kreis (Creme-Kreis auf Nebel). Keine Fassung auf Weiß, Tanne oder Rosé und keine einfarbige Fassung. Grund: ruhige, wiedererkennbare Marke, Rosé bleibt Akzent. Details in docs/design.md Abschnitt 1a.

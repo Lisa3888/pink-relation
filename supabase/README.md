@@ -17,8 +17,28 @@ Datei in Reihenfolge einfügen und ausführen.
 - `20261210000008_lean_feedback.sql` – Klarheit, Tipp/Impulse geöffnet, Einsicht, Vornahme; Feedbackart `round`
 - `20261210000009_assessments.sql` – Selbsteinschätzungen (Start, Halbzeit, Ende) und eigene Einwilligung
 - `20261210000010_rating.sql` – Spalte `clarity` heißt jetzt `rating` (Einschätzung je nach Stufe)
+- `20261216000011_reminders.sql` – Erinnerungen (N1): Tabelle `push_subscriptions`, Erinnerungsfelder in `profiles`, Funktionen für den Versand
+
+## Erinnerungen (Meilenstein N1)
+Versand: `pg_cron` ruft alle 15 Minuten die Edge Function `functions/send-reminders` auf. Die Funktion nutzt
+**keinen** service_role-Schlüssel, sondern den öffentlichen anon-Schlüssel. Sie darf nur
+`claim_due_reminders` und `record_reminder_results` aufrufen; beide prüfen ein gemeinsames Geheimnis, das verschlüsselt
+im Supabase Vault liegt (`reminder_cron_secret`) und als Function-Secret `REMINDER_CRON_SECRET`. Welche Nutzer*innen
+fällig sind, entscheidet die Datenbank (`question_waiting_today` bildet `decideToday` aus `src/lib/selection.ts` nach;
+bei Änderungen an der Rhythmus-Logik beide anpassen). Die Function bekommt nur Endpunkte und Schlüssel, keine Inhalte.
+
+Einrichtung (einmal):
+1. Migration `20261216000011_reminders.sql` im SQL Editor ausführen.
+2. Function-Secrets setzen und Function ohne JWT-Prüfung veröffentlichen (sie prüft selbst das Geheimnis):
+   `supabase secrets set VAPID_PUBLIC_KEY=… VAPID_PRIVATE_KEY=… VAPID_SUBJECT=mailto:… REMINDER_CRON_SECRET=…`
+   und `supabase functions deploy send-reminders --no-verify-jwt`.
+3. `cron/reminders.sql` mit eingesetztem Geheimnis und Projekt-Ref im SQL Editor ausführen (nicht committen).
+4. In Vercel `NEXT_PUBLIC_VAPID_PUBLIC_KEY` setzen (derselbe öffentliche Schlüssel) und neu veröffentlichen.
+
+Prüfen: `select * from cron.job_run_details order by start_time desc limit 5;`
 
 ## Test
 `npm run test:db` spielt alle Migrationen in eine Postgres-Instanz im Speicher (PGlite)
 ein und prüft, dass zwei Testkonten gegenseitig keine Daten sehen und `questions`
-lesbar, aber nicht änderbar ist.
+lesbar, aber nicht änderbar ist. Für Erinnerungen prüft er außerdem `push_subscriptions` über Kontengrenzen
+und die Fälligkeit (Zeitfenster, wartende Frage, einmal pro Fälligkeit, Abschalten nach drei ignorierten).

@@ -8,6 +8,7 @@ import type { Mode } from "@/lib/constants";
 import { getPendingAssessment } from "@/lib/assessment-server";
 import { getConversationReminder } from "@/lib/conversation-reminder";
 import { getPendingRoundCheck } from "@/lib/round-check";
+import { resetMissedReminders } from "@/lib/reminder-server";
 import { getSetup } from "@/lib/setup";
 import { resultPrompt } from "@/lib/rating";
 import { formatNextDue, getToday, type LastQuestion } from "@/lib/today";
@@ -23,6 +24,8 @@ export default async function TodayPage() {
   const { supabase, userId } = await requireUser();
   const setup = await getSetup(supabase, userId);
   if (!setup) redirect("/onboarding");
+  // Opening "Heute" counts as reacting to a reminder (milestone N1).
+  await resetMissedReminders(supabase, userId);
 
   // Round check (self mode) comes before the next question; checked first so that
   // no new question is recorded as shown while the check is open.

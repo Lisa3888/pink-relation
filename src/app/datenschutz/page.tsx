@@ -27,6 +27,10 @@ export default function PrivacyPage() {
         </li>
         <li>Deine kurze Einschätzung nach jeder Frage (1 bis 5) und deine Antworten im Runden-Check, deine kurzen Erkenntnisse und Vorhaben, und ob du Tipp oder Impulse geöffnet hast.</li>
         <li>Den Zeitpunkt deiner Einwilligung.</li>
+        <li>
+          Wenn du die Erinnerung einschaltest: die gewählte Uhrzeit, die Zeitzone deines Geräts, wann du zuletzt
+          erinnert wurdest, und die Push-Anmeldung deines Geräts (siehe „Erinnerungen“).
+        </li>
       </ul>
       <p>
         Deine Notizen können sehr persönliche Inhalte enthalten, etwa zu Gesundheit oder
@@ -47,6 +51,27 @@ export default function PrivacyPage() {
         Selbsteinschätzungen gelöscht. Beim Löschen deines Kontos werden sie ebenfalls entfernt.
       </p>
 
+      <h2>Erinnerungen</h2>
+      <p>
+        Die Erinnerung ist freiwillig und standardmäßig aus. Schaltest du sie ein, speichern wir für dein Gerät die
+        Push-Anmeldung, die dein Browser dafür erzeugt: eine Adresse beim Push-Dienst deines Browsers und zwei
+        Schlüssel. Zweck ist allein, dir zur gewählten Uhrzeit die Nachricht „Deine Frage für heute wartet. Fünf
+        Minuten genügen.“ zu schicken. Sie enthält nie Inhalte aus der App, keine Frage und keine Antwort.
+        Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die du mit dem Einschalten gibst.
+      </p>
+      <p>
+        Die Nachricht wird verschlüsselt über den Push-Dienst des Herstellers deines Browsers zugestellt, etwa
+        Google (Chrome, Android), Apple (Safari, iPhone), Mozilla (Firefox) oder Microsoft (Edge). Dieser Dienst sieht
+        die Adresse deines Geräts und den Zeitpunkt, aber nicht den Inhalt. Dabei können Daten auch in die USA
+        übermittelt werden.
+      </p>
+      <p>
+        Wir speichern die Push-Anmeldung, bis du die Erinnerung ausschaltest, dein Konto löschst oder der Push-Dienst
+        meldet, dass es die Anmeldung nicht mehr gibt. Reagierst du auf drei Erinnerungen hintereinander nicht,
+        schaltet sie sich aus und die Anmeldung wird gelöscht. Du kannst die Einwilligung jederzeit in den
+        Einstellungen widerrufen, indem du die Erinnerung ausschaltest.
+      </p>
+
       <h2>Wer deine Daten sieht</h2>
       <p>
         Deine Antworten sind für andere Nutzerinnen und Nutzer nicht sichtbar. Wir lesen sie im normalen
@@ -62,7 +87,11 @@ export default function PrivacyPage() {
       <ul>
         <li>
           Supabase (Datenbank und Anmeldung), Server in der EU (Irland).{" "}
-          <Todo>Firmensitz prüfen und Auftragsverarbeitungsvertrag abschließen</Todo>
+          <Todo>Firmensitz prüfen und Auftragsverarbeitungsvertrag abschließen</Todo> Dort läuft auch der
+          Versand der Erinnerungen.
+        </li>
+        <li>
+          Nur wenn du die Erinnerung einschaltest: der Push-Dienst deines Browsers (siehe „Erinnerungen“).
         </li>
         <li>
           Vercel Inc. (Hosting der Website). Dabei können technische Zugriffsdaten wie

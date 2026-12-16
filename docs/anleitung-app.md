@@ -3,7 +3,7 @@
 Ziel: Neue Nutzer*innen verstehen in unter zwei Minuten, was die App tut, was die einzelnen Elemente bedeuten
 und was mit ihren Daten passiert. Die Anleitung erklärt, sie wirbt nicht. Ton: warm, klar, nicht belehrend, "du".
 
-**Stand:** umgesetzt in Meilenstein A (12.12.2026). Die Texte unten entsprechen der App (`src/app/anleitung/page.tsx`);
+**Stand:** umgesetzt in Meilenstein A (12.12.2026), Absatz "Erinnerung" ergänzt in Meilenstein N1 (16.12.2026). Die Texte unten entsprechen der App (`src/app/anleitung/page.tsx`);
 Abweichungen vom ersten Entwurf sind eingearbeitet, weil die App es so macht.
 
 **Wichtig vor der Umsetzung:** Jede Aussage in den Texten gegen das tatsächliche Verhalten der App prüfen und den Text
@@ -90,7 +90,8 @@ Ort für deine Gedanken. Was du aufschreibst, ist privat. Andere Nutzer*innen se
 - Deine Antworten, Notizen und Einschätzungen sind für andere Nutzer*innen nicht sichtbar. Was genau mit deinen Daten geschieht und wer technisch Zugriff hat, steht in der Datenschutzerklärung (verlinkt).
 - Beim Teilen einer Frage wird nur die Frage geteilt.
 - Im Verlauf findest du deine bisherigen Fragen und Notizen.
-- In den Einstellungen kannst du dein Konto mit allen Daten jederzeit löschen.
+- In den Einstellungen kannst du dein Konto mit allen Daten jederzeit löschen. Dabei werden auch deine Geräte für die
+  Erinnerung gelöscht.
 
 ### Abschnitt 6: Gut zu wissen
 
@@ -100,6 +101,12 @@ Ort für deine Gedanken. Was du aufschreibst, ist privat. Andere Nutzer*innen se
   Dann liegt sie wie eine App auf dem Startbildschirm.
 - **Der Anmelde-Link kommt nicht an?** Schau im Spam-Ordner nach und warte ein bis zwei Minuten. Du brauchst kein Passwort,
   nur den Link aus der E-Mail.
+- **Erinnerung** (Meilenstein N1, docs/erinnerungen.md). Wenn du magst, erinnert dich die App an deine Frage. Schalte dafür
+  in den Einstellungen "Erinnerung auf diesem Gerät" ein und wähle eine Uhrzeit; dein Browser fragt dann, ob er Mitteilungen
+  zeigen darf. Die Erinnerung kommt nur, wenn eine Frage auf dich wartet, höchstens einmal pro Frage. In der Nachricht steht
+  nur "Deine Frage für heute wartet. Fünf Minuten genügen.", nie eine Frage oder deine Antworten. Auf dem iPhone klappt das nur,
+  wenn du Pink Relation über Safari zum Home-Bildschirm hinzugefügt hast und die App von dort öffnest. Reagierst du dreimal
+  hintereinander nicht, schaltet sich die Erinnerung aus. Du kannst sie jederzeit wieder ein- oder ausschalten.
 
 ## 3. "Neu hier"-Karte auf `/heute`
 

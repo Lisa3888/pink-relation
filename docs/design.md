@@ -100,7 +100,13 @@ Unter `src/components/`. Eigenschaften statt `className`-Überschreibung für Gr
   sichtbarer Fokusring in `salbei` für **alle** Felder. Mehrzeilige Felder wachsen beim Tippen mit: mindestens 4 Zeilen
   (Ergebnis und Rückblick 3), höchstens etwa der halbe Bildschirm, danach scrollt das Feld innen. Ein Zeichenzähler
   ("noch 300 Zeichen", `text-xs text-gray-500`) erscheint erst ab 90 % des Limits.
-- `Hinweis`: Varianten Fehler, Erfolg, Info mit Zeichen.
+- `Hinweis`: Varianten Fehler, Erfolg, Info mit Zeichen. Umgesetzt in `src/components/hinweis.tsx` (N1, 16.12.2026):
+  `rounded-xl px-4 py-3 text-sm`, Zeichen fett vor dem Text; Info `bg-creme text-gray-700` mit `i`, Fehler `bg-red-50 text-red-700`
+  mit `!` (`red-700` statt `red-600`, weil `red-600` auf `red-50` für `text-sm` zu wenig Kontrast hat).
+- Schalter (N1, docs/erinnerungen.md): Pille über die ganze Breite, `rounded-full border px-5 py-3 text-base`, mindestens 44 px,
+  `role="switch"`. Links die Beschriftung, rechts der Zustand als Wort: an `border-salbei bg-salbei-leise text-tanne` mit „✓ An“,
+  aus `border-gray-200 bg-white` mit „Aus“. Bisher nur „Erinnerung auf diesem Gerät“ in den Einstellungen.
+- Uhrzeitfeld (N1): `Select`, einzeilig `rounded-full`, Viertelstunden von 00:00 bis 23:45 („18:00 Uhr“), Beschriftung „Uhrzeit“.
 - `EmptyState`: Block mit Hinweistext in `text-gray-500`, für ganze leere Bereiche.
 - `Karte`: weiße Karte nach Abschnitt 3.
 - Zurückhaltende Karte: für Inhalte, die bewusst im Hintergrund stehen (z. B. "Deine letzte Frage" unter

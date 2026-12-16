@@ -163,7 +163,10 @@ const DATA: Section = {
         ],
         [null, "Beim Teilen einer Frage wird nur die Frage geteilt."],
         [null, "Im Verlauf findest du deine bisherigen Fragen und Notizen."],
-        [null, "In den Einstellungen kannst du dein Konto mit allen Daten jederzeit löschen."],
+        [
+          null,
+          "In den Einstellungen kannst du dein Konto mit allen Daten jederzeit löschen. Dabei werden auch deine Geräte für die Erinnerung gelöscht.",
+        ],
       ]}
     />
   ),
@@ -193,6 +196,10 @@ const GOOD_TO_KNOW: Section = {
         [
           "Der Anmelde-Link kommt nicht an?",
           "Schau im Spam-Ordner nach und warte ein bis zwei Minuten. Du brauchst kein Passwort, nur den Link aus der E-Mail.",
+        ],
+        [
+          "Erinnerung.",
+          "Wenn du magst, erinnert dich die App an deine Frage. Schalte dafür in den Einstellungen „Erinnerung auf diesem Gerät“ ein und wähle eine Uhrzeit; dein Browser fragt dann, ob er Mitteilungen zeigen darf. Die Erinnerung kommt nur, wenn eine Frage auf dich wartet, höchstens einmal pro Frage. In der Nachricht steht nur „Deine Frage für heute wartet. Fünf Minuten genügen.“, nie eine Frage oder deine Antworten. Auf dem iPhone klappt das nur, wenn du Pink Relation über Safari zum Home-Bildschirm hinzugefügt hast und die App von dort öffnest. Reagierst du dreimal hintereinander nicht, schaltet sich die Erinnerung aus. Du kannst sie jederzeit wieder ein- oder ausschalten.",
         ],
       ]}
     />

@@ -1,4 +1,4 @@
-# Test (Meilenstein 10, Stand nach Meilenstein A)
+# Test (Meilenstein 10, Stand nach Meilenstein N1)
 
 ## Automatisch geprüft
 | Prüfung | Wie | Ergebnis |
@@ -8,6 +8,9 @@
 | Konto löschen entfernt alle eigenen Zeilen (inkl. Themen-Reihenfolge und Selbsteinschätzungen), fremde bleiben | `npm run test:db` | bestanden (12.12.2026) |
 | Fragenauswahl, Spirale, Rhythmus, Wiederkehr, sanfte Nachfrage, Feedback-Prüfung, Einschätzung je Stufe, Selbsteinschätzung | `npm test` (27 Tests) | bestanden (12.12.2026) |
 | Mobilansicht ohne Layoutfehler | Headless-Browser, 320 px und 390 px, alle Bildschirme (Meilenstein 10); `/anleitung`, `/login`, `/datenschutz` zusätzlich bei 360 px (Meilenstein A) | kein Überlauf |
+| Erinnerungen (N1): Konto A sieht, ändert und löscht keine Subscription von B; ohne Login kein Zugriff; Versand nur mit Geheimnis; fällig nur im 15-Minuten-Fenster, mit wartender Frage, höchstens einmal pro Fälligkeit; nach drei ignorierten aus und Geräte gelöscht; Kontolöschung entfernt `push_subscriptions` | `npm run test:db` | bestanden (16.12.2026) |
+| `web-push` läuft unter Deno (Laufzeit der Edge Function): Verschlüsselung, VAPID, Status 410 wird erkannt | Probelauf mit Deno 2.9 | bestanden (16.12.2026) |
+| Einstellungen-Karte „Erinnerung“ und Onboarding-Schritt 4 bei 360 px | Headless-Browser | kein Überlauf (16.12.2026) |
 | Kein service_role-Schlüssel, keine Secrets im Repo | Code-Durchsicht | bestanden |
 | Hilfeseite und Anleitung von jeder Seite erreichbar | Fußzeile im Root-Layout, auch auf 404 | bestanden |
 
@@ -32,7 +35,8 @@ Fragen in Folge erscheint jedes Mal die ruhige Nachfrage, dort „Ich möchte we
 
 ### Anmeldung und Onboarding (A und B)
 4. „Anmelden oder Konto anlegen“, E-Mail eingeben, Link öffnen. Einmal den Link auf dem anderen Gerät öffnen.
-5. Onboarding: Einwilligung, „Weiter“, Modus (A = mir selbst, B = Partner*in), Rhythmus täglich, „Los geht’s“.
+5. Onboarding: Einwilligung, „Weiter“, Modus (A = mir selbst, B = Partner*in), Rhythmus täglich, „Weiter“,
+   „Möchtest du eine Erinnerung?“ → „Jetzt nicht“ (Erinnerungen werden unten unter N1 getestet).
 6. Abmelden, wieder anmelden: Das Onboarding erscheint nicht erneut.
 
 ### Konto A: Selbstmodus
@@ -91,6 +95,31 @@ Fragen in Folge erscheint jedes Mal die ruhige Nachfrage, dort „Ich möchte we
 28. Zum Schluss mit einem Konto „Konto und alle Daten löschen“ → „Ja, endgültig löschen“: Startseite mit Bestätigung;
     im Supabase Table Editor keine Zeilen mehr für dieses Konto.
 
+### Erinnerungen (Meilenstein N1)
+Voraussetzung: Migration `20261216000011_reminders.sql` angewendet, Edge Function `send-reminders` veröffentlicht,
+Cron eingerichtet (supabase/README.md), `NEXT_PUBLIC_VAPID_PUBLIC_KEY` in Vercel. Die Erinnerung kommt nur, wenn
+für heute eine Frage wartet (nicht beantwortet). Uhrzeit für den Test auf die nächste Viertelstunde stellen.
+
+29. **Android, Chrome:** Neues Konto, Onboarding bis Schritt 4, „Ja, erinnere mich“, Uhrzeit wählen, „Weiter“. Erst jetzt
+    fragt Chrome nach Mitteilungen → „Zulassen“. Danach „Heute“ nicht öffnen, App schließen. Zur gewählten Zeit (bis zu
+    15 Minuten später) kommt genau eine Nachricht „Pink Relation – Deine Frage für heute wartet. Fünf Minuten genügen.“,
+    ohne Frageninhalt. Antippen öffnet `/heute`. Eine Viertelstunde später kommt keine zweite.
+30. **Android, gesperrt:** In Chrome Mitteilungen für die Seite blockieren, Einstellungen öffnen, Schalter antippen:
+    roter Hinweis „Mitteilungen sind in deinem Browser gesperrt …“.
+31. **iPhone, Safari ohne Installation:** Einstellungen zeigen statt des Schalters den Hinweis mit drei Schritten. Im
+    Onboarding führt „Ja, erinnere mich“ → Uhrzeit → „Weiter“ zum Schritt „App zum Home-Bildschirm hinzufügen“,
+    „Weiter“ beendet das Onboarding ohne Abfrage.
+32. **iPhone, installiert** (iOS 16.4 oder neuer): Über Safari „Zum Home-Bildschirm“, App vom Home-Bildschirm öffnen
+    (ggf. dort neu anmelden), Einstellungen → Schalter → „Erlauben“. Die Nachricht kommt zur gewählten Zeit, Antippen
+    öffnet `/heute`.
+33. **Ausschalten:** Schalter auf „Aus“; im Supabase Table Editor ist die Zeile in `push_subscriptions` weg, es kommt
+    keine Nachricht mehr.
+34. **Drei ignorierte:** Im SQL Editor für das Testkonto `missed_reminders = 3` und `last_reminder_at = now() - interval '25 hours'`
+    setzen, nächste Viertelstunde abwarten: `reminder_enabled` ist false, Einstellungen zeigen „Die Erinnerung ist aus.
+    Du kannst sie jederzeit wieder einschalten.“
+35. **Zwei Konten:** Konto A sieht in den Einstellungen nur das eigene Gerät; mit Konto B auf demselben Browser
+    eingeschaltet, gehört das Gerät danach B (A bekommt dort keine Nachricht mehr).
+
 ## Fehlerliste und offene Punkte
 | Nr. | Punkt | Status |
 |---|---|---|
@@ -107,3 +136,5 @@ Fragen in Folge erscheint jedes Mal die ruhige Nachfrage, dort „Ich möchte we
 | 11 | Texte sagten „Nur du siehst …“, obwohl Betreiberin und Supabase technisch Zugriff haben. Jetzt überall „Andere Nutzer*innen sehen … nicht“. | behoben |
 | 12 | Gespräch festhalten (Partnermodus) geht nur für die letzte Frage, solange keine neue fällig ist. Ältere Gespräche lassen sich nicht nachtragen. | bekannt, im MVP so gelassen |
 | 13 | Die Antwort „Welches Thema möchtest du als Nächstes vertiefen?“ im Runden-Check wird gespeichert, ändert aber die Reihenfolge nicht. | bekannt, im MVP so gelassen |
+| 14 | Erinnerungen (N1) auf echten Geräten prüfen (Android, iPhone installiert), Punkte 29 bis 35. | offen (Lisa) |
+| 15 | iPhone: Die installierte App hat eigene Cookies. Ist man dort nicht angemeldet, öffnet der Anmeldelink Safari statt der App. Beim Test prüfen, ob die Anmeldung aus Safari übernommen wird. | offen, beim Test prüfen |

@@ -14,6 +14,9 @@ await db.exec(`
   grant usage on schema auth, public to anon, authenticated;
   grant execute on function auth.uid() to anon, authenticated;
   -- No default privileges: like current Supabase projects, tables need explicit grants.
+  -- Stand-in for Supabase Vault (reminder secret, milestone N1).
+  create schema vault;
+  create table vault.decrypted_secrets (name text primary key, decrypted_secret text);
 `);
 for (const f of fs.readdirSync(dir).sort()) {
   await db.exec(fs.readFileSync(`${dir}/${f}`, "utf8"));
@@ -162,6 +165,90 @@ await as("authenticated", B, async () => {
 await as("anon", null, async () => {
   ok(!!(await err("select * from theme_orders")), "anon cannot read theme_orders");
 });
+// N1: push subscriptions, own rows only
+const SECRET = "s".repeat(40);
+await db.exec(`insert into vault.decrypted_secrets values ('reminder_cron_secret', '${SECRET}')`);
+const sub = (owner, n) => `insert into push_subscriptions (user_id, endpoint, p256dh, auth) values ('${owner}', 'https://push.example/${n}', 'p', 'a')`;
+await as("authenticated", A, async () => {
+  await q(sub(A, "a1"));
+  ok(!!(await err(sub(B, "b-by-a"))), "A cannot store a subscription for B");
+  ok(!!(await err(`insert into push_subscriptions (user_id, endpoint, p256dh, auth) values ('${A}', 'http://insecure', 'p', 'a')`)), "endpoint must be https");
+});
+await as("authenticated", B, async () => {
+  await q(sub(B, "b1"));
+  ok((await q("select endpoint from push_subscriptions")).every((r) => r.endpoint.endsWith("/b1")), "B sees only own subscriptions");
+  await q(`delete from push_subscriptions where endpoint = 'https://push.example/a1'`);
+  await q(`update push_subscriptions set p256dh = 'x' where endpoint = 'https://push.example/a1'`);
+  ok(!!(await err("select public.claim_due_reminders('" + SECRET + "')")), "authenticated cannot claim reminders");
+  ok(!!(await err("select public.question_waiting_today(gen_random_uuid(), 'self', 'daily')")), "authenticated cannot call question_waiting_today");
+});
+await as("authenticated", A, async () => {
+  const rows = await q("select endpoint, p256dh from push_subscriptions");
+  ok(rows.length === 1 && rows[0].p256dh === "p", "A's subscription neither deleted nor changed by B");
+  // Same browser, next account: the device moves to the account that switched reminders on last.
+  await q("select public.save_my_push_subscription('https://push.example/b1', 'p2', 'a2')");
+  ok((await q("select count(*)::int c from push_subscriptions"))[0].c === 2, "A takes over a device endpoint via save_my_push_subscription");
+});
+await as("authenticated", B, async () => {
+  ok((await q("select count(*)::int c from push_subscriptions"))[0].c === 0, "the device no longer belongs to B");
+  await q("select public.save_my_push_subscription('https://push.example/b1', 'p3', 'a3')");
+});
+await as("anon", null, async () => {
+  ok(!!(await err("select * from push_subscriptions")), "anon cannot read push_subscriptions");
+  ok(!!(await err("select * from public.claim_due_reminders('wrong-secret-wrong-secret-wrong-secret')")), "claim needs the secret");
+  ok(!!(await err("select public.save_my_push_subscription('https://x', 'p', 'a')")), "anon cannot save a subscription");
+});
+// N1: who is due. C: partner mode, daily, nothing shown yet, time = current quarter hour in UTC.
+{
+  const C = "33333333-3333-3333-3333-333333333333";
+  await db.exec(`insert into auth.users values ('${C}')`);
+  await as("authenticated", C, async () => {
+    await q(`insert into relationships (user_id, mode) values ('${C}', 'partner')`);
+    await q(`insert into profiles (user_id, rhythm, consented_at, reminder_enabled, reminder_timezone, reminder_time)
+      values ('${C}', 'daily', now(), true, 'UTC',
+        (date_trunc('hour', now() at time zone 'UTC') + floor(extract(minute from now() at time zone 'UTC') / 15) * interval '15 minutes')::time)`);
+    await q(sub(C, "c1"));
+    await q(sub(C, "c2"));
+  });
+  const claim = () => as("anon", null, () => q(`select * from public.claim_due_reminders('${SECRET}')`));
+  let got = await claim();
+  ok(got.length === 2 && got.every((r) => r.endpoint.includes("/c")), "due user gets one reminder per device, nobody else");
+  ok((await claim()).length === 0, "no second reminder on the same day");
+  const prof = async () => (await q(`select reminder_enabled, missed_reminders, last_reminder_at from profiles where user_id = '${C}'`))[0];
+  ok((await prof()).missed_reminders === 1, "sent reminder counts as pending until /heute is opened");
+  await as("anon", null, () =>
+    q(`select public.record_reminder_results('${SECRET}', array['${got[0].subscription_id}']::uuid[], array['${got[1].subscription_id}']::uuid[])`),
+  );
+  const left = await q(`select id, last_success_at from push_subscriptions where user_id = '${C}'`);
+  ok(left.length === 1 && left[0].last_success_at !== null, "gone endpoint deleted, delivered one marked");
+  // Not due outside the time window
+  await q(`update profiles set last_reminder_at = null, reminder_time = (date_trunc('hour', now() at time zone 'UTC') + floor(extract(minute from now() at time zone 'UTC') / 15) * interval '15 minutes' + interval '1 hour')::time where user_id = '${C}'`);
+  ok((await claim()).length === 0, "not due outside the 15-minute window");
+  await q(`update profiles set reminder_time = (date_trunc('hour', now() at time zone 'UTC') + floor(extract(minute from now() at time zone 'UTC') / 15) * interval '15 minutes')::time where user_id = '${C}'`);
+  // Not due when today's question is already answered
+  const uqC = (await q(`insert into user_questions (user_id, question_id, status, answered_at) values ('${C}', 31, 'answered', now()) returning id`))[0].id;
+  ok((await claim()).length === 0, "not due when today's question is answered");
+  await q(`update user_questions set answered_at = now() - interval '2 days', shown_at = now() - interval '2 days' where id = '${uqC}'`);
+  ok((await claim()).length === 1, "due again the next rhythm day");
+  // Weekly rhythm: an ignored reminder is not repeated the next day
+  await q(`update profiles set rhythm = 'weekly', last_reminder_at = now() - interval '1 day' where user_id = '${C}'`);
+  await q(`update user_questions set answered_at = now() - interval '10 days', shown_at = now() - interval '10 days' where id = '${uqC}'`);
+  ok((await claim()).length === 0, "weekly: at most one reminder per due question");
+  await q(`update profiles set rhythm = 'daily' where user_id = '${C}'`);
+  // Switched off: no reminder
+  await q(`update profiles set reminder_enabled = false, last_reminder_at = null where user_id = '${C}'`);
+  ok((await claim()).length === 0, "not due when switched off");
+  // Opening /heute resets the counter (done by the app as the user)
+  await as("authenticated", C, () => q(`update profiles set missed_reminders = 0 where user_id = '${C}'`));
+  ok((await prof()).missed_reminders === 0, "user can reset own missed counter");
+  // Three ignored reminders: switched off 24 hours after the third, devices forgotten
+  await q(`update profiles set reminder_enabled = true, missed_reminders = 3, last_reminder_at = now() - interval '25 hours' where user_id = '${C}'`);
+  ok((await claim()).length === 0, "no fourth reminder");
+  const p = await prof();
+  ok(!p.reminder_enabled && p.missed_reminders === 3, "three ignored reminders switch reminders off");
+  ok((await q(`select count(*)::int c from push_subscriptions where user_id = '${C}'`))[0].c === 0, "devices removed when switched off automatically");
+  ok(!!(await err(`update profiles set reminder_time = '18:10' where user_id = '${C}'`)), "reminder time only in 15-minute steps");
+}
 // Account deletion via delete_my_account(): removes all own rows, nothing of others
 await as("anon", null, async () => {
   ok(!!(await err("select public.delete_my_account()")), "anon cannot call delete_my_account");
@@ -177,7 +264,7 @@ await as("authenticated", A, async () => {
   await q("select public.delete_my_account()");
 });
 ok((await q(`select count(*)::int c from auth.users where id = '${A}'`))[0].c === 0, "A's account deleted");
-for (const t of ["profiles", "relationships", "user_questions", "theme_orders", "assessments"]) {
+for (const t of ["profiles", "relationships", "user_questions", "theme_orders", "assessments", "push_subscriptions"]) {
   const left = (await q(`select count(*)::int c from ${t} where user_id = '${A}'`))[0].c;
   ok(left === 0, `A's rows removed from ${t}`);
 }
@@ -186,5 +273,6 @@ for (const t of ["reflections", "feedback"]) {
   ok(aChildIds[t].length > 0 && left === 0, `A's rows removed from ${t}`);
 }
 ok((await q(`select count(*)::int c from relationships where user_id = '${B}'`))[0].c === 1, "B's data untouched");
+ok((await q(`select count(*)::int c from push_subscriptions where user_id = '${B}'`))[0].c === 1, "B's subscription untouched");
 console.log(fails ? `${fails} FAILED` : "ALL PASSED");
 process.exit(fails ? 1 : 0);
