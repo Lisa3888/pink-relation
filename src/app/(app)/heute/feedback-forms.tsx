@@ -15,7 +15,11 @@ import {
 } from "@/lib/feedback";
 import { saveFeedback } from "./actions";
 
-function useSubmit(userQuestionId: string, type: FeedbackType) {
+/**
+ * refresh: reload the page after saving. Off for the reminder card above a new question, because
+ * that question may be on its rating step, which a reload would remove.
+ */
+function useSubmit(userQuestionId: string, type: FeedbackType, refresh = true) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState(false);
@@ -26,7 +30,7 @@ function useSubmit(userQuestionId: string, type: FeedbackType) {
       const r = await saveFeedback({ userQuestionId, type, answers });
       if (r.ok) {
         setSaved(true);
-        router.refresh();
+        if (refresh) router.refresh();
       } else setError(true);
     });
   return { pending, error, saved, submit };
@@ -147,7 +151,7 @@ export function ConversationFeedback({
   /** Shown above a new question: asks about the last one, can be closed (docs/feedback.md). */
   reminder?: { questionText: string };
 }) {
-  const { pending, error, saved, submit } = useSubmit(userQuestionId, "conversation");
+  const { pending, error, saved, submit } = useSubmit(userQuestionId, "conversation", !reminder);
   const [closed, setClosed] = useState(false);
   const [discussed, setDiscussed] = useState<string | null>(null);
   const [reasons, setReasons] = useState<string[]>([]);
@@ -156,7 +160,8 @@ export function ConversationFeedback({
   const [takeaway, setTakeaway] = useState("");
   if (closed) return null;
   // "Noch nicht" keeps the card; confirm calmly instead of showing the filled form again.
-  if (saved && discussed === "not_yet") {
+  // The reminder card is not reloaded (see useSubmit), so it confirms every answer the same way.
+  if (saved && (discussed === "not_yet" || reminder)) {
     return (
       <p className={`${reminder ? "mb-8" : "mt-6"} text-base text-gray-700`} role="status">
         ✓ Gespeichert.

@@ -11,6 +11,7 @@
 | Erinnerungen (N1): Konto A sieht, ändert und löscht keine Subscription von B; ohne Login kein Zugriff; Versand nur mit Geheimnis; fällig nur im 15-Minuten-Fenster, mit wartender Frage, höchstens einmal pro Fälligkeit; nach drei ignorierten aus und Geräte gelöscht; Kontolöschung entfernt `push_subscriptions` | `npm run test:db` | bestanden (16.12.2026) |
 | `web-push` läuft unter Deno (Laufzeit der Edge Function): Verschlüsselung, VAPID, Status 410 wird erkannt | Probelauf mit Deno 2.9 | bestanden (16.12.2026) |
 | Einstellungen-Karte „Erinnerung“ und Onboarding-Schritt 4 bei 360 px | Headless-Browser | kein Überlauf (16.12.2026) |
+| Skala bleibt stehen, bis man „Weiter“ tippt: zwischen „Abschließen“ und „Weiter“ lädt nichts die Seite neu, „Weiter“ aktualisiert `/heute` und `/verlauf` (mit und ohne Zahl) | Fehler in Next 16.5.1 im Headless-Browser nachgestellt (mit `revalidatePath` nach 0,5 s weg, ohne bleibt sie); Wächter-Test `tests/rating-flow.test.ts` | bestanden (17.12.2026) |
 | Kein service_role-Schlüssel, keine Secrets im Repo | Code-Durchsicht | bestanden |
 | Hilfeseite und Anleitung von jeder Seite erreichbar | Fußzeile im Root-Layout, auch auf 404 | bestanden |
 
@@ -49,6 +50,12 @@ Fragen in Folge erscheint jedes Mal die ruhige Nachfrage, dort „Ich möchte we
     für die nächsten Wochen?“, im leeren Feld grau „Ich wünsche mir, dass …“. „Abschließen“.
 11. Einschätzung: Zeile „Eine Zahl reicht. Es gibt keine richtige Antwort.“, darüber die Frage passend zur Stufe
     (Frage 1: „Wie deutlich spüre ich das gerade?“). Kein weiteres Textfeld. „Weiter“ geht auch ohne Zahl.
+11a. **Skala bleibt stehen, bis man „Weiter“ tippt:** nach „Abschließen“ mindestens 10 Sekunden warten, die Skala
+    verschwindet nicht von selbst; eine Zahl wählen, dann „Weiter“ → „Für heute bist du fertig.“, im Verlauf ist die
+    Frage beantwortet. Gegenprobe: auf der Skala die App schließen und neu öffnen → „Für heute bist du fertig.“ mit der
+    Antwort in „Deine letzte Frage“, die Skala kommt nicht zurück. In beiden Modi und bei der ersten und zweiten Frage
+    prüfen; im Partnermodus auch, wenn über der Frage die Erinnerung zum letzten Gespräch steht (dort „Speichern“ während
+    der Skala: Die Karte zeigt „✓ Gespeichert.“, die Skala bleibt).
 12. Neu laden: Illustration „Keimling“ (Blätter auf Erdlinie, je zwei Punkte, keine Sonne, keine Hügel) und „Für heute bist du fertig.“ stehen oben. Darunter die weiße Karte „Deine letzte Frage“
     mit deinen Gedanken und deinem Ergebnis als Antwortblöcke: kleine Beschriftung in Tanne, Antwort mit Linie am Rand
     (kein leeres Eingabefeld). Nur die Frage in Cambria, sonst Calibri in zwei Schriftgrößen. „Bearbeiten“ öffnet beide Felder,
@@ -138,3 +145,4 @@ für heute eine Frage wartet (nicht beantwortet). Uhrzeit für den Test auf die 
 | 13 | Die Antwort „Welches Thema möchtest du als Nächstes vertiefen?“ im Runden-Check wird gespeichert, ändert aber die Reihenfolge nicht. | bekannt, im MVP so gelassen |
 | 14 | Erinnerungen (N1) auf echten Geräten prüfen (Android, iPhone installiert), Punkte 29 bis 35. | offen (Lisa) |
 | 15 | iPhone: Die installierte App hat eigene Cookies. Ist man dort nicht angemeldet, öffnet der Anmeldelink Safari statt der App. Beim Test prüfen, ob die Anmeldung aus Safari übernommen wird. | offen, beim Test prüfen |
+| 16 | Skala nach der Antwort verschwand nach wenigen Sekunden: `completeQuestion` rief `revalidatePath("/heute")` auf, die Seite zeigte sofort „fertig“. Jetzt lädt erst „Weiter“ neu. Gleiches Risiko bei der Gesprächs-Erinnerung über der Frage, auch behoben. | behoben (17.12.2026) |

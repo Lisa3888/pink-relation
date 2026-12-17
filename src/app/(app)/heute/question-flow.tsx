@@ -10,7 +10,7 @@ import type { Mode } from "@/lib/constants";
 import { OptionButton } from "@/components/options";
 import { SKIP_REASONS, type SkipReason } from "@/lib/feedback";
 import { ratingPrompt, resultPrompt } from "@/lib/rating";
-import { completeQuestion, markOpened, saveRating, saveReflection, skipQuestion } from "./actions";
+import { completeQuestion, finishRating, markOpened, saveReflection, skipQuestion } from "./actions";
 
 type Props = {
   userQuestionId: string;
@@ -55,12 +55,9 @@ export function QuestionFlow({ userQuestionId, mode, question, initialNote, init
   function saveFeedbackAndContinue() {
     setError(null);
     startTransition(async () => {
-      // Optional: tapping "Weiter" without choosing is fine.
-      if (rating !== null || insight) {
-        const r = await saveRating({ userQuestionId, rating, insight });
-        if (!r.ok) return fail();
-      }
-      router.refresh();
+      // Optional: tapping "Weiter" without choosing is fine. finishRating refreshes /heute and /verlauf.
+      const r = await finishRating({ userQuestionId, rating, insight });
+      if (!r.ok) fail();
     });
   }
 

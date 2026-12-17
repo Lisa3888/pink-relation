@@ -28,7 +28,13 @@ export async function saveReflection(input: {
   return { ok: !error };
 }
 
-/** Saves the texts and marks today's question as answered. */
+/**
+ * Saves the texts and marks today's question as answered.
+ * No revalidatePath here: in this Next version any revalidation re-renders the current page at once,
+ * /heute would switch to "Für heute bist du fertig" and drop the rating step. The page is refreshed
+ * by finishRating() when the user taps "Weiter". If the app is closed on the rating step, the answer
+ * is already stored and /heute shows "fertig" on the next visit (dynamic page, no client cache).
+ */
 export async function completeQuestion(input: {
   userQuestionId: string;
   note: string;
@@ -42,7 +48,6 @@ export async function completeQuestion(input: {
     .update({ status: "answered", answered_at: new Date().toISOString() })
     .eq("id", input.userQuestionId)
     .eq("status", "open");
-  revalidatePath("/heute");
   return { ok: !error };
 }
 
@@ -86,6 +91,10 @@ export async function skipQuestion(input: {
 
 const FEEDBACK_TYPES: FeedbackType[] = ["conversation", "round"];
 
+/**
+ * No revalidatePath: it would re-render the current page, and the reminder card about the last
+ * conversation sits above a question that may be on its rating step. Callers refresh when it is safe.
+ */
 export async function saveFeedback(input: {
   userQuestionId: string;
   type: FeedbackType;
@@ -119,7 +128,6 @@ export async function saveFeedback(input: {
     },
     { onConflict: "user_question_id,type" },
   );
-  revalidatePath("/heute");
   return { ok: !error };
 }
 
@@ -127,8 +135,11 @@ export async function saveFeedback(input: {
 // Lean feedback after each question (S2)
 // ---------------------------------------------------------------------------
 
-/** Rating 1-5 (optional, meaning depends on depth) and, in partner mode, one sentence (optional). */
-export async function saveRating(input: {
+/**
+ * Ends the rating step ("Weiter", with or without a number): saves rating 1-5 (optional, meaning
+ * depends on depth) and, in partner mode, one sentence (optional), then refreshes /heute and /verlauf.
+ */
+export async function finishRating(input: {
   userQuestionId: string;
   rating: number | null;
   insight?: string;
@@ -138,11 +149,13 @@ export async function saveRating(input: {
       ? input.rating
       : null;
   const { supabase } = await requireUser();
-  const { error: uqError } = await supabase
-    .from("user_questions")
-    .update({ rating })
-    .eq("id", input.userQuestionId);
-  if (uqError) return { ok: false };
+  if (rating !== null) {
+    const { error: uqError } = await supabase
+      .from("user_questions")
+      .update({ rating })
+      .eq("id", input.userQuestionId);
+    if (uqError) return { ok: false };
+  }
 
   const insight = clean(input.insight).trim().slice(0, 300);
   if (insight) {
@@ -150,7 +163,9 @@ export async function saveRating(input: {
     const { error } = await supabase.from("reflections").upsert(row, { onConflict: "user_question_id" });
     if (error) return { ok: false };
   }
+  // Only now: shows "Für heute bist du fertig" and keeps the history current.
   revalidatePath("/heute");
+  revalidatePath("/verlauf");
   return { ok: true };
 }
 
