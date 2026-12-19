@@ -1,4 +1,4 @@
-# Test (Meilenstein 10, Stand nach Meilenstein V1a)
+# Test (Meilenstein 10, Stand nach Meilenstein V1b)
 
 ## Automatisch geprüft
 | Prüfung | Wie | Ergebnis |
@@ -12,8 +12,10 @@
 | `web-push` läuft unter Deno (Laufzeit der Edge Function): Verschlüsselung, VAPID, Status 410 wird erkannt | Probelauf mit Deno 2.9 | bestanden (16.12.2026) |
 | Einstellungen-Karte „Erinnerung“ und Onboarding-Schritt 4 bei 360 px | Headless-Browser | kein Überlauf (16.12.2026) |
 | Skala bleibt stehen, bis man „Weiter“ tippt: zwischen „Abschließen“ und „Weiter“ lädt nichts die Seite neu, „Weiter“ aktualisiert `/heute` und `/verlauf` (mit und ohne Zahl) | Fehler in Next 16.5.1 im Headless-Browser nachgestellt (mit `revalidatePath` nach 0,5 s weg, ohne bleibt sie); Wächter-Test `tests/rating-flow.test.ts` | bestanden (17.12.2026) |
-| Vertiefen (V1a), Datenbank: 35 + 50 Fragen stimmen Wort für Wort mit `supabase/seed/vertiefung.md` überein, bis V1b nicht lesbar; `deepening_rounds` nur eigene Zeilen, Frage nicht an fremde Staffel hängbar, Kontolöschung entfernt sie; Erinnerung nach den 30 Tagen nur bei laufender Staffel | `npm run test:db` | bestanden (19.12.2026) |
+| Vertiefen (V1a), Datenbank: 35 + 50 Fragen stimmen Wort für Wort mit `supabase/seed/vertiefung.md` überein; `deepening_rounds` nur eigene Zeilen, Frage nicht an fremde Staffel hängbar, Kontolöschung entfernt sie; Erinnerung nach den 30 Tagen nur bei laufender Staffel | `npm run test:db` | bestanden (19.12.2026) |
 | Vertiefen (V1a), Logik: Bedarf an den Schwellen (beide Modi), Vorschlag, Staffel je Weg, aufgebrauchte Pools, "alle Pools durch", Vorsatz (auch gekürzt) und Ersatzfrage, Texte je Position, Rhythmus unverändert | `npm test` (`tests/deepening.test.ts`, `tests/rating.test.ts`) | bestanden (19.12.2026) |
+| Vertiefen (V1b), ganzer Ablauf mit dem Server-Code der App und aktivem Row Level Security: 30 Tage, Abschlussseite, jede Staffel, Überspringen und Wiederkehr, Rückblick, Selbsteinschätzung, alles aufgebraucht; beide Modi | `npm run test:db` (`deepening-flow.test.mjs`) | bestanden (19.12.2026) |
+| Vertiefen (V1b), neue Bildschirme bei 360 px: kein Überlauf, Tippflächen mindestens 44 px, keine Konsolenfehler | Headless-Browser mit Beispieldaten | bestanden (19.12.2026) |
 | Kein service_role-Schlüssel, keine Secrets im Repo | Code-Durchsicht | bestanden |
 | Hilfeseite und Anleitung von jeder Seite erreichbar | Fußzeile im Root-Layout, auch auf 404 | bestanden |
 
@@ -142,6 +144,19 @@ für heute eine Frage wartet (nicht beantwortet). Uhrzeit für den Test auf die 
     `select mode, phase, count(*) from questions group by 1, 2 order by 1, 2;` → je Modus 30 basis, dazu 35 (self) und 50 (partner) vertiefung.
 37. In der App ändert sich nichts: „Heute“ zeigt dieselbe Frage wie vorher, „Verlauf“ ist unverändert, in beiden Modi. Nach dem
     Veröffentlichen noch einmal prüfen. Wer alle 30 Fragen beantwortet hat, sieht weiter „Du hast alle Fragen beantwortet.“
+
+### Vertiefen, Teil 2 (Meilenstein V1b)
+Erst Migration `20261219000013_deepening_flow.sql` ausführen, dann veröffentlichen. Zum schnellen Testen mit einem Testkonto alle Fragen
+überspringen (verbraucht keinen Takt).
+
+38. Nach der 30. Frage: „Du bist durch alle 30 Fragen gegangen.“, darunter die drei Karten, keine ist vorausgewählt. „Später entscheiden“ und neu laden:
+    Die Auswahl ist wieder da.
+39. „Wo es noch hakt“ → „Weiter“: zwei bis drei Themen mit Grund. „Themen ändern“ übernimmt sie in die Auswahl.
+40. „Selbst wählen“ mit nur einem Thema: Hinweis „Für eine Staffel fehlen noch Fragen …“, „Staffel starten“ geht erst mit einem zweiten.
+41. Staffel starten: Wurde heute schon geantwortet, kommt die erste Frage am nächsten Tag, sonst sofort. Im Selbstmodus zeigt Frage 1 eines Themas den eigenen Vorsatz.
+42. Nach 7 Fragen: „Deine Staffel ist geschafft.“ Text eingeben, „Weiter“ → wieder die drei Karten; der Text steht im Verlauf unter „Deine Staffeln“.
+43. Nach Staffel 2 (Selbstmodus, mit Einwilligung): Angebot zur Selbsteinschätzung. „Jetzt nicht“ → es kommt nicht wieder.
+44. Partnermodus: dieselben Schritte ohne Rückblick auf Vorsätze; unter der Auswahl lässt sich das letzte Gespräch festhalten.
 
 ## Fehlerliste und offene Punkte
 | Nr. | Punkt | Status |

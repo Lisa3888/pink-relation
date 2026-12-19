@@ -26,6 +26,10 @@ export default function PrivacyPage() {
           Grund, wenn ihr (noch) nicht gesprochen habt, und an welchen Tagen die App dich daran erinnert hat.
         </li>
         <li>Deine kurze Einschätzung nach jeder Frage (1 bis 5) und deine Antworten im Runden-Check, deine kurzen Erkenntnisse und Vorhaben, und ob du Tipp oder Impulse geöffnet hast.</li>
+        <li>
+          Wenn du nach den 30 Fragen weitermachst: welchen Weg und welche Themen du gewählt hast, Beginn und Ende
+          jeder Staffel und deinen freiwilligen Rückblick.
+        </li>
         <li>Den Zeitpunkt deiner Einwilligung.</li>
         <li>
           Wenn du die Erinnerung einschaltest: die gewählte Uhrzeit, die Zeitzone deines Geräts, wann du zuletzt
@@ -42,8 +46,8 @@ export default function PrivacyPage() {
 
       <h2>Selbsteinschätzung</h2>
       <p>
-        Im Modus „Mit mir selbst“ kannst du zu Beginn, nach 15 und nach 30 Fragen kurze Aussagen über dich
-        beantworten (sieben eigene Aussagen und die Kurzform der Self-Compassion Scale). Wir speichern deine
+        Im Modus „Mit mir selbst“ kannst du zu Beginn, nach 15 und nach 30 Fragen und danach freiwillig nach
+        jeder zweiten Staffel kurze Aussagen über dich beantworten (sieben eigene Aussagen und die Kurzform der Self-Compassion Scale). Wir speichern deine
         Antworten und den Zeitpunkt nur mit deiner gesonderten, ausdrücklichen Einwilligung (Art. 9 Abs. 2 lit. a
         DSGVO), weil sie Rückschlüsse auf deine Gesundheit erlauben können. Andere Nutzer*innen sehen sie nicht. Du
         siehst sie im Verlauf als Veränderung gegenüber deiner ersten Messung. Es gibt keine Bewertung, keine Normwerte und keine Diagnose.

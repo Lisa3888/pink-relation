@@ -10,13 +10,17 @@ import { getConversationReminder } from "@/lib/conversation-reminder";
 import { getPendingRoundCheck } from "@/lib/round-check";
 import { resetMissedReminders } from "@/lib/reminder-server";
 import { getSetup } from "@/lib/setup";
-import { resultPrompt } from "@/lib/rating";
+import { getRoundAssessment } from "@/lib/deepening-server";
+import { questionPrompts } from "@/lib/rating";
 import { formatNextDue, getToday, type LastQuestion } from "@/lib/today";
 import { CheckIn } from "./check-in";
 import { NewHereCard } from "./new-here";
 import { ConversationFeedback, RoundCheckForm } from "./feedback-forms";
 import { QuestionFlow } from "./question-flow";
 import { LastAnswer } from "./last-answer";
+import { ChoosePath } from "./choose-path";
+import { LookBack } from "./look-back";
+import { RoundAssessmentOffer, RoundEnd } from "./round-end";
 
 export const metadata: Metadata = { title: "Heute · Pink Relation" };
 
@@ -79,24 +83,40 @@ export default async function TodayPage() {
     );
   }
 
+  if (today.kind === "round_end") {
+    return (
+      <main className="page">
+        <RoundEnd roundId={today.roundId} />
+      </main>
+    );
+  }
+
   const last = today.last;
+  if (today.kind === "choose") {
+    const { choice } = today;
+    const offer = !choice.first && setup.mode === "self" ? await getRoundAssessment(supabase, userId) : null;
+    if (offer) {
+      return (
+        <main className="page">
+          <RoundAssessmentOffer roundId={offer.roundId} />
+        </main>
+      );
+    }
+    return (
+      <main className="page">
+        {choice.first && <LookBack intentions={choice.intentions} assessments={choice.assessments} />}
+        <ChoosePath first={choice.first} left={choice.left} suggestion={choice.suggestion} />
+        {last && <LastQuestionCard last={last} mode={setup.mode} />}
+      </main>
+    );
+  }
+
   return (
     <main className="page">
       <section className="flex flex-col items-center text-center">
         <RestIllustration className="w-48" />
-        {today.kind === "done" ? (
-          <>
-            <h1 className="mt-6 font-display font-bold text-3xl leading-snug text-tanne">Du hast alle Fragen beantwortet.</h1>
-            <p className="mt-3 leading-relaxed text-gray-700">
-              Danke, dass du dir die Zeit genommen hast. Deine Antworten findest du jederzeit in deinem Verlauf.
-            </p>
-          </>
-        ) : (
-          <>
-            <h1 className="mt-6 font-display font-bold text-3xl leading-snug text-tanne">Für heute bist du fertig.</h1>
-            <p className="mt-3 leading-relaxed text-gray-700">Deine nächste Frage kommt {formatNextDue(today.nextDue)}.</p>
-          </>
-        )}
+        <h1 className="mt-6 font-display font-bold text-3xl leading-snug text-tanne">Für heute bist du fertig.</h1>
+        <p className="mt-3 leading-relaxed text-gray-700">Deine nächste Frage kommt {formatNextDue(today.nextDue)}.</p>
       </section>
       {last && <LastQuestionCard last={last} mode={setup.mode} />}
     </main>
@@ -107,7 +127,7 @@ export default async function TodayPage() {
 function LastQuestionCard({ last, mode }: { last: LastQuestion; mode: Mode }) {
   const conversation = last.feedback.conversation;
   const discussed = conversation?.discussed as string | undefined;
-  const prompt = mode === "self" ? resultPrompt(last.question.depth) : null;
+  const prompt = mode === "self" ? questionPrompts(mode, last.question).result : null;
   return (
     <section className="mt-12 rounded-2xl border border-gray-100 bg-white px-5 py-5">
       <p className="text-xs text-gray-500">Deine letzte Frage</p>

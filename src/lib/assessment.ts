@@ -1,13 +1,21 @@
 // Self-assessments (milestone S3). Pure functions and fixed texts, shared by client and server.
 // Texts: seven own statements from docs/feedback.md, SCS short form (German) from docs/scs-sf-de.md.
 
-export type AssessmentKind = "start" | "midpoint" | "end";
+/** round_2, round_4, …: optional, after every second deepening round (V1b). */
+export type AssessmentKind = "start" | "midpoint" | "end" | `round_${number}`;
 
-export const KIND_LABEL: Record<AssessmentKind, string> = {
-  start: "Start",
-  midpoint: "Halbzeit",
-  end: "Ende",
-};
+const KIND_LABEL: Record<string, string> = { start: "Start", midpoint: "Halbzeit", end: "Ende" };
+
+export const kindLabel = (kind: AssessmentKind): string =>
+  KIND_LABEL[kind] ?? kind.replace("round_", "Staffel ");
+
+/** Same rule as the check in the database. */
+export const isAssessmentKind = (v: unknown): v is AssessmentKind =>
+  typeof v === "string" && (v in KIND_LABEL || /^round_\d*[02468]$/.test(v));
+
+/** Position in time: start, midpoint, end, then the rounds by number. */
+export const kindOrder = (kind: AssessmentKind): number =>
+  ({ start: -3, midpoint: -2, end: -1 })[kind as string] ?? Number(kind.replace("round_", ""));
 
 /** Seven own statements, one per theme. Scale 1 "stimmt gar nicht" to 5 "stimmt völlig". */
 export const STATEMENTS = [

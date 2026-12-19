@@ -3,7 +3,8 @@ import { AnswerBlock, AnswerBlocks, ConversationAnswers } from "@/components/ans
 import { AssessmentSummary, RatingsByTheme } from "@/components/assessment-summary";
 import { getAssessments } from "@/lib/assessment-server";
 import { requireUser } from "@/lib/auth";
-import { ratingsByTheme, resultPrompt } from "@/lib/rating";
+import { deepeningText, intentionOf } from "@/lib/deepening";
+import { questionPrompts, ratingsByTheme } from "@/lib/rating";
 
 export const metadata: Metadata = { title: "Verlauf · Pink Relation" };
 
@@ -13,7 +14,7 @@ type Row = {
   shown_at: string;
   answered_at: string | null;
   rating: number | null;
-  questions: { text: string; category: string; mode: string; depth: string | null; position: number } | null;
+  questions: { text: string; category: string; mode: "self" | "partner"; depth: string | null; position: number; pool_position: number | null } | null;
   reflections: Reflection | Reflection[] | null;
   feedback: { type: string; answers: Record<string, unknown> }[] | null;
 };
@@ -35,13 +36,20 @@ const formatDate = (iso: string) =>
 
 export default async function HistoryPage() {
   const { supabase, userId } = await requireUser();
-  const [{ data, error }, assessments] = await Promise.all([
+  const [{ data, error }, assessments, { data: rounds }] = await Promise.all([
     supabase
       .from("user_questions")
-      .select("id, status, shown_at, answered_at, rating, questions(text, category, mode, depth, position), reflections(note, result, insight, intention), feedback(type, answers)")
+      .select("id, status, shown_at, answered_at, rating, questions(text, category, mode, depth, position, pool_position), reflections(note, result, insight, intention), feedback(type, answers)")
       .eq("user_id", userId)
       .order("shown_at", { ascending: false }),
     getAssessments(supabase, userId),
+    supabase
+      .from("deepening_rounds")
+      .select("id, number, completed_at, reflection")
+      .eq("user_id", userId)
+      .not("completed_at", "is", null)
+      .not("reflection", "is", null)
+      .order("completed_at", { ascending: false }),
   ]);
 
   const rows = (data ?? []) as unknown as Row[];
@@ -52,6 +60,14 @@ export default async function HistoryPage() {
     self.map((r) => ({ theme: r.questions!.category, depth: r.questions!.depth, rating: r.rating })),
   );
   const review = self.find((r) => r.questions!.depth === "Rückblick")?.rating ?? null;
+
+  // Own plans per theme, for the first question of each deepening pool (docs/vertiefen.md).
+  const planned = self.map((r) => ({
+    theme: r.questions!.category,
+    depth: r.questions!.depth,
+    intention: one(r.reflections)?.intention ?? null,
+    result: one(r.reflections)?.result ?? null,
+  }));
 
   return (
     <main className="page">
@@ -70,13 +86,31 @@ export default async function HistoryPage() {
       <AssessmentSummary assessments={assessments} />
       <RatingsByTheme themes={ratings} review={review} />
 
+      {!!rounds?.length && (
+        <section className="mt-10">
+          <h2 className="font-display font-bold text-2xl leading-snug text-tanne">Deine Staffeln</h2>
+          <ul className="mt-5 flex flex-col gap-3">
+            {rounds.map((r) => (
+              <li key={r.id} className="rounded-2xl border border-gray-100 bg-white px-5 py-5">
+                <p className="text-xs text-gray-500">
+                  Staffel {r.number} · {formatDate(r.completed_at)}
+                </p>
+                <AnswerBlocks>
+                  <AnswerBlock label="Was hat sich verändert?">{r.reflection}</AnswerBlock>
+                </AnswerBlocks>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       {rows.length > 0 && <h2 className="mt-10 font-display font-bold text-2xl leading-snug text-tanne">Deine Fragen</h2>}
       <ul className="mt-5 flex flex-col gap-3">
         {rows.map((r) => {
           const refl = one(r.reflections);
           const q = r.questions;
           const conversation = (r.feedback ?? []).find((f) => f.type === "conversation")?.answers;
-          const resultLabel = q?.mode === "self" ? resultPrompt(q.depth).question : "Dein Ergebnis";
+          const resultLabel = q?.mode === "self" ? questionPrompts("self", q).result.question : "Dein Ergebnis";
           return (
             <li key={r.id}>
               {/* Same look as the "Deine letzte Frage" card (docs/design.md, answer block variant C). */}
@@ -87,7 +121,7 @@ export default async function HistoryPage() {
                       {formatDate(r.answered_at ?? r.shown_at)} · {STATUS_LABEL[r.status]}
                     </span>
                     <span className="mt-1.5 block font-display text-lg font-bold leading-snug text-tanne">
-                      {q?.text}
+                      {q && deepeningText(q.text, intentionOf(q.category, planned))}
                     </span>
                   </span>
                   <span aria-hidden className="mt-1 text-tanne transition-transform group-open:rotate-180">

@@ -18,7 +18,8 @@ Datei in Reihenfolge einfügen und ausführen.
 - `20261210000009_assessments.sql` – Selbsteinschätzungen (Start, Halbzeit, Ende) und eigene Einwilligung
 - `20261210000010_rating.sql` – Spalte `clarity` heißt jetzt `rating` (Einschätzung je nach Stufe)
 - `20261216000011_reminders.sql` – Erinnerungen (N1): Tabelle `push_subscriptions`, Erinnerungsfelder in `profiles`, Funktionen für den Versand
-- `20261219000012_deepening.sql` – Vertiefen (V1a): 85 Vertiefungsfragen (aus `seed/vertiefung.md`), Tabelle `deepening_rounds`, Verweis in `user_questions`; Vertiefungsfragen bis V1b nicht lesbar
+- `20261219000012_deepening.sql` – Vertiefen (V1a): 85 Vertiefungsfragen (aus `seed/vertiefung.md`), Tabelle `deepening_rounds`, Verweis in `user_questions`; Vertiefungsfragen bis zur nächsten Migration nicht lesbar
+- `20261219000013_deepening_flow.sql` – Vertiefen (V1b): Vertiefungsfragen lesbar, Rückblick je Staffel, Selbsteinschätzung nach jeder zweiten Staffel
 
 ## Erinnerungen (Meilenstein N1)
 Versand: `pg_cron` ruft alle 15 Minuten die Edge Function `functions/send-reminders` auf. Die Funktion nutzt
@@ -43,3 +44,4 @@ Prüfen: `select * from cron.job_run_details order by start_time desc limit 5;`
 ein und prüft, dass zwei Testkonten gegenseitig keine Daten sehen und `questions`
 lesbar, aber nicht änderbar ist. Für Erinnerungen prüft er außerdem `push_subscriptions` über Kontengrenzen
 und die Fälligkeit (Zeitfenster, wartende Frage, einmal pro Fälligkeit, Abschalten nach drei ignorierten).
+Danach geht `deepening-flow.test.mjs` mit dem Server-Code der App 30 Tage und alle Staffeln in beiden Modi durch.

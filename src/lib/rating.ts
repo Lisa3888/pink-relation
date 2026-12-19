@@ -97,3 +97,13 @@ const SELF_DEEPENING_PROMPTS: Record<number, DeepeningPrompts> = {
 export function selfDeepeningPrompts(poolPosition: number): DeepeningPrompts | null {
   return SELF_DEEPENING_PROMPTS[poolPosition] ?? null;
 }
+
+/** Result question and rating text for any question, base or deepening. */
+export function questionPrompts(
+  mode: "self" | "partner",
+  question: { depth: string | null; pool_position?: number | null },
+): DeepeningPrompts {
+  const deepening = mode === "self" && question.pool_position ? selfDeepeningPrompts(question.pool_position) : null;
+  if (deepening) return deepening;
+  return { result: resultPrompt(mode === "self" ? question.depth : null), rating: ratingPrompt(question.depth) };
+}

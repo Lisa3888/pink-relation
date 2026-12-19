@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
-import { KIND_LABEL, NOT_A_DIAGNOSIS, SCS_ITEMS, SCS_SOURCE, STATEMENTS, type AssessmentKind } from "@/lib/assessment";
+import { kindLabel, NOT_A_DIAGNOSIS, SCS_ITEMS, SCS_SOURCE, STATEMENTS, type AssessmentKind } from "@/lib/assessment";
 import { saveAssessment, setAssessmentConsent } from "./actions";
 
 type Item = { text: string; low: string; high: string; intro?: string };
@@ -106,9 +106,9 @@ export function AssessmentFlow({ kind, needsConsent }: { kind: AssessmentKind; n
   if (index === -1) {
     return (
       <section>
-        <p className="text-sm text-gray-700">Selbsteinschätzung · {KIND_LABEL[kind]}</p>
+        <p className="text-sm text-gray-700">Selbsteinschätzung · {kindLabel(kind)}</p>
         <h1 className="mt-2 font-display font-bold text-3xl leading-snug text-tanne">
-          {kind === "start" ? "Bevor es losgeht" : kind === "midpoint" ? "Halbzeit" : "Zum Abschluss"}
+          {kind === "start" ? "Bevor es losgeht" : kind === "midpoint" ? "Halbzeit" : kind === "end" ? "Zum Abschluss" : `Nach ${kindLabel(kind)}`}
         </h1>
         <p className="mt-4 leading-relaxed text-gray-700">
           19 kurze Aussagen, eine nach der anderen. Es gibt kein richtig oder falsch. Antworte so, wie es für dich

@@ -1,13 +1,12 @@
-import { formatChange, KIND_LABEL, NOT_A_DIAGNOSIS, SCS_SOURCE, scsTotal, STATEMENTS } from "@/lib/assessment";
+import { formatChange, kindLabel, kindOrder, NOT_A_DIAGNOSIS, SCS_SOURCE, scsTotal, STATEMENTS } from "@/lib/assessment";
 import type { StoredAssessment } from "@/lib/assessment-server";
 import { STAGES } from "@/lib/rating";
 
-const ORDER = { start: 0, midpoint: 1, end: 2 } as const;
 const num = (v: number) => (Math.round(v * 10) / 10).toLocaleString("de-DE");
 
 /** Own measurements side by side, change against the first one. No norms, no evaluation. */
 export function AssessmentSummary({ assessments }: { assessments: StoredAssessment[] }) {
-  const list = [...assessments].sort((a, b) => ORDER[a.kind] - ORDER[b.kind]);
+  const list = [...assessments].sort((a, b) => kindOrder(a.kind) - kindOrder(b.kind));
   if (!list.length) return null;
   const first = list[0];
   const later = list.slice(1);
@@ -21,7 +20,7 @@ export function AssessmentSummary({ assessments }: { assessments: StoredAssessme
     <section className="mt-10">
       <h2 className="font-display font-bold text-2xl leading-snug text-tanne">Deine Selbsteinschätzung</h2>
       <p className="mt-2 text-sm leading-relaxed text-gray-700">
-        Werte von 1 bis 5{later.length ? `, und wie sie sich gegenüber deinem ${KIND_LABEL[first.kind]} verändert haben` : ""}.{" "}
+        Werte von 1 bis 5{later.length ? `, und wie sie sich gegenüber deinem ${kindLabel(first.kind)} verändert haben` : ""}.{" "}
         {NOT_A_DIAGNOSIS}
       </p>
       <ul className="mt-5 flex flex-col gap-3">
@@ -31,7 +30,7 @@ export function AssessmentSummary({ assessments }: { assessments: StoredAssessme
             <dl className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-gray-700">
               {list.map((a, i) => (
                 <div key={a.kind} className="flex gap-1">
-                  <dt>{KIND_LABEL[a.kind]}:</dt>
+                  <dt>{kindLabel(a.kind)}:</dt>
                   <dd className="font-bold text-tanne">
                     {num(r.values[i])}
                     {i > 0 && <span className="font-normal text-gray-500"> ({formatChange(r.values[0], r.values[i])})</span>}

@@ -2,9 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { requireUser } from "@/lib/auth";
-import { cleanAssessment, type AssessmentKind } from "@/lib/assessment";
-
-const KINDS: AssessmentKind[] = ["start", "midpoint", "end"];
+import { cleanAssessment, isAssessmentKind, type AssessmentKind } from "@/lib/assessment";
 
 /** Separate, explicit consent for storing self-assessments (may be health data). */
 export async function setAssessmentConsent(consent: boolean): Promise<{ ok: boolean }> {
@@ -24,7 +22,7 @@ export async function setAssessmentConsent(consent: boolean): Promise<{ ok: bool
 }
 
 export async function saveAssessment(input: { kind: AssessmentKind; answers: unknown }): Promise<{ ok: boolean }> {
-  if (!KINDS.includes(input.kind)) return { ok: false };
+  if (!isAssessmentKind(input.kind)) return { ok: false };
   const answers = cleanAssessment(input.answers);
   if (!answers) return { ok: false };
   const { supabase, userId } = await requireUser();

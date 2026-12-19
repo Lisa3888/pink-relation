@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/auth";
 import { getPendingAssessment } from "@/lib/assessment-server";
+import { getRoundAssessment } from "@/lib/deepening-server";
 import { getSetup } from "@/lib/setup";
 import { AssessmentFlow } from "./assessment-flow";
 
@@ -13,10 +14,13 @@ export default async function AssessmentPage() {
   if (!setup) redirect("/onboarding");
   if (setup.mode !== "self") redirect("/heute");
   const pending = await getPendingAssessment(supabase, userId);
-  if (!pending) redirect("/heute");
+  // Optional one after every second round: only reached by tapping "Ja, gern" on /heute.
+  const afterRound = pending ? null : await getRoundAssessment(supabase, userId);
+  const kind = pending?.kind ?? afterRound?.kind;
+  if (!kind) redirect("/heute");
   return (
     <main className="page">
-      <AssessmentFlow kind={pending.kind} needsConsent={pending.needsConsent} />
+      <AssessmentFlow kind={kind} needsConsent={pending?.needsConsent ?? false} />
     </main>
   );
 }

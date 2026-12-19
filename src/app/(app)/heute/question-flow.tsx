@@ -9,13 +9,13 @@ import { ShareQuestion } from "@/components/share-question";
 import type { Mode } from "@/lib/constants";
 import { OptionButton } from "@/components/options";
 import { SKIP_REASONS, type SkipReason } from "@/lib/feedback";
-import { ratingPrompt, resultPrompt } from "@/lib/rating";
+import { questionPrompts } from "@/lib/rating";
 import { completeQuestion, finishRating, markOpened, saveReflection, skipQuestion } from "./actions";
 
 type Props = {
   userQuestionId: string;
   mode: Mode;
-  question: { id: number; text: string; tip: string; depth: string | null; impulses: string[] };
+  question: { id: number; text: string; tip: string; depth: string | null; pool_position: number | null; impulses: string[] };
   initialNote: string;
   initialResult: string;
 };
@@ -32,6 +32,7 @@ export function QuestionFlow({ userQuestionId, mode, question, initialNote, init
   const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
 
+  const prompts = questionPrompts(mode, question);
   const fail = () => setError("Das hat leider nicht geklappt. Bitte versuch es noch einmal.");
 
   function next() {
@@ -62,7 +63,7 @@ export function QuestionFlow({ userQuestionId, mode, question, initialNote, init
   }
 
   if (step === "rating") {
-    const prompt = ratingPrompt(question.depth);
+    const prompt = prompts.rating;
     return (
       <section className="flex flex-1 flex-col">
         <p className="text-sm font-bold text-tanne">Danke für deine Zeit.</p>
@@ -210,7 +211,7 @@ export function QuestionFlow({ userQuestionId, mode, question, initialNote, init
     );
   }
 
-  const resultQ = mode === "self" ? resultPrompt(question.depth) : resultPrompt(null);
+  const resultQ = prompts.result;
   return (
     <section className="flex flex-1 flex-col">
       <p className="text-sm text-gray-700">Dein Ergebnis (freiwillig)</p>

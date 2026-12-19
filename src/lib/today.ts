@@ -1,26 +1,17 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Mode, Rhythm } from "./constants";
+import { isRoundComplete } from "./deepening";
 import {
-  decideToday,
-  needsCheckIn,
-  orderQuestions,
-  randomThemeOrders,
-  spiralOrder,
-  type HistoryItem,
-  type ThemeOrders,
-} from "./selection";
-
-export type Question = {
-  id: number;
-  category: string;
-  text: string;
-  tip: string;
-  position: number;
-  round: number | null;
-  depth: string | null;
-  impulses: string[];
-};
+  isBaseDone,
+  loadChoice,
+  loadModeData,
+  withIntention,
+  type Choice,
+  type HistoryRow,
+  type Question,
+} from "./deepening-server";
+import { decideToday, needsCheckIn, orderQuestions, randomThemeOrders, spiralOrder, type ThemeOrders } from "./selection";
 
 export type TodayView =
   | {
@@ -33,7 +24,10 @@ export type TodayView =
       checkIn: boolean;
     }
   | { kind: "wait"; nextDue: Date; last: LastQuestion | null }
-  | { kind: "done"; last: LastQuestion | null };
+  /** All questions of the running round are through: look back, then choose again. */
+  | { kind: "round_end"; roundId: string }
+  /** The 30 questions are through and no round is running. */
+  | { kind: "choose"; choice: Choice; last: LastQuestion | null };
 
 export type LastQuestion = {
   userQuestionId: string;
@@ -44,9 +38,6 @@ export type LastQuestion = {
   feedback: Partial<Record<"question" | "conversation" | "self" | "round", Record<string, unknown>>>;
 };
 
-const HISTORY_COLUMNS =
-  "id, question_id, status, shown_at, answered_at, skipped_at, skip_reason, skip_count, return_after";
-
 /** Works out today's question for the user and records it as shown. */
 export async function getToday(
   supabase: SupabaseClient,
@@ -54,44 +45,38 @@ export async function getToday(
   mode: Mode,
   rhythm: Rhythm,
 ): Promise<TodayView> {
-  const [{ data: questions, error: qErr }, { data: history, error: hErr }] = await Promise.all([
-    supabase
-      .from("questions")
-      .select("id, category, text, tip, position, round, depth, impulses")
-      .eq("mode", mode)
-      .eq("phase", "basis"),
-    supabase.from("user_questions").select(HISTORY_COLUMNS).eq("user_id", userId),
-  ]);
-  if (qErr || hErr || !questions) throw new Error("Could not load questions or history");
+  const data = await loadModeData(supabase, userId, mode);
+  const rows = data.history;
+  const byId = new Map(data.questions.map((q) => [q.id, q]));
+  const running = data.rounds.find((r) => !r.completed_at);
+  const baseDone = isBaseDone(data);
 
-  const byId = new Map((questions as Question[]).map((q) => [q.id, q]));
-  // Only history for this mode's questions counts.
-  const rows = (history ?? []).filter((h) => byId.has(h.question_id)) as (HistoryItem & { id: string })[];
-  const decision = decideToday({
-    ordered:
-      mode === "self"
-        ? spiralOrder(questions as Question[], await getThemeOrders(supabase, userId, questions as Question[]))
-        : orderQuestions(questions as Question[], userId),
-    history: rows,
-    rhythm,
-    now: new Date(),
-  });
+  // Which questions are next: the 30 base questions, then those of the running round. Without a
+  // round nothing new comes; skipped questions still return by themselves.
+  let ordered: Question[] = [];
+  if (!baseDone) {
+    const base = data.questions.filter((q) => q.phase === "basis");
+    ordered =
+      mode === "self" ? spiralOrder(base, await getThemeOrders(supabase, userId, base)) : orderQuestions(base, userId);
+  } else if (running) {
+    if (isRoundComplete(running.question_ids, rows)) return { kind: "round_end", roundId: running.id };
+    ordered = running.question_ids.flatMap((id) => byId.get(id) ?? []);
+  }
+  const decision = decideToday({ ordered, history: rows, rhythm, now: new Date() });
 
   if (decision.kind === "done" || decision.kind === "wait") {
-    const lastId =
-      decision.kind === "wait"
-        ? decision.lastQuestionId
-        : [...rows]
-            .filter((r) => r.status === "answered")
-            .sort((a, b) => (b.answered_at ?? "").localeCompare(a.answered_at ?? ""))[0]?.question_id;
-    const lastRow = rows.find((r) => r.question_id === lastId);
-    const last = lastRow ? await loadLast(supabase, lastRow.id, byId.get(lastRow.question_id)!) : null;
-    return decision.kind === "wait"
-      ? { kind: "wait", nextDue: decision.nextDue, last }
-      : { kind: "done", last };
+    const lastRow = rows
+      .filter((r) => r.status === "answered")
+      .sort((a, b) => (b.answered_at ?? b.shown_at).localeCompare(a.answered_at ?? a.shown_at))[0];
+    const last = lastRow
+      ? await loadLast(supabase, lastRow.id, await withIntention(supabase, data, byId.get(lastRow.question_id)!))
+      : null;
+    if (decision.kind === "wait" && ordered.length) return { kind: "wait", nextDue: decision.nextDue, last };
+    return { kind: "choose", choice: await loadChoice(supabase, userId, mode, data), last };
   }
 
-  const userQuestionId = await markShown(supabase, userId, decision.kind, decision.questionId, rows);
+  const roundId = running?.question_ids.includes(decision.questionId) ? running.id : null;
+  const userQuestionId = await markShown(supabase, userId, decision.kind, decision.questionId, rows, roundId);
   const { data: refl } = await supabase
     .from("reflections")
     .select("note, result")
@@ -101,7 +86,7 @@ export async function getToday(
   return {
     kind: "question",
     userQuestionId,
-    question: byId.get(decision.questionId)!,
+    question: await withIntention(supabase, data, byId.get(decision.questionId)!),
     note: refl?.note ?? "",
     result: refl?.result ?? "",
     checkIn: needsCheckIn(rows),
@@ -154,7 +139,8 @@ async function markShown(
   userId: string,
   kind: "current" | "new" | "return",
   questionId: number,
-  rows: (HistoryItem & { id: string })[],
+  rows: HistoryRow[],
+  roundId: string | null,
 ): Promise<string> {
   const existing = rows.find((r) => r.question_id === questionId);
   if (kind === "current" && existing) return existing.id;
@@ -170,7 +156,7 @@ async function markShown(
 
   const { data, error } = await supabase
     .from("user_questions")
-    .insert({ user_id: userId, question_id: questionId })
+    .insert({ user_id: userId, question_id: questionId, ...(roundId && { deepening_round_id: roundId }) })
     .select("id")
     .single();
   if (data) return data.id;

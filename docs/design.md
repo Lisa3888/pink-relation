@@ -79,7 +79,7 @@ und die Frage des Tages, nie Fließtext) und **Calibri** (`font-sans`, Fließtex
 | Fließtext | `text-sm text-gray-700 leading-relaxed` |
 | Meta/Hilfetext | `text-xs text-gray-500` |
 
-Die Kategorie einer Frage (z. B. "Wertschätzung") ist nach Konzept für Nutzerinnen **nicht sichtbar**.
+Die Kategorie einer Frage (z. B. "Wertschätzung") ist nach Konzept für Nutzerinnen **nicht sichtbar**. Ausnahme: Rückblick, Vorschlag und Themenwahl beim Vertiefen (Entscheidung 19.12.2026).
 Die Eyebrow-Zeile zeigt stattdessen "Frage 3 von 30".
 
 ## 3. Abstände, Radien, Schatten
@@ -153,6 +153,10 @@ Keine weiteren Pflichtfelder auf diesem Bildschirm.
 Im Partnermodus folgen in derselben Karte die Frage "Habt ihr schon darüber gesprochen?" mit drei sofort sichtbaren Antworten
 (Ja, Noch nicht, Nein; Auswahlbuttons wie in den Formularen) und "Teilen". Die Erinnerung bei der nächsten Frage ist eine
 zurückhaltende Karte über der Frage, mit denselben drei Antworten und einem Schließen-Knopf (mindestens 44 px).
+
+**Heute, nach den 30 Fragen (V1b):** Wege und Themen sind Auswahlbuttons wie in den Formularen (`size="base"`, gewählt mit Rahmen, Fläche und
+Haken), darunter ein Hauptbutton. Vorgeschlagene Themen und der Rückblick stehen in zurückhaltenden Karten, eigene Vorsätze als Antwortblöcke.
+Aufgebrauchte Themen haben keinen weißen Hintergrund und sagen es als Text. Keine neuen Farben oder Bausteine.
 
 **Untere Navigation:** vier beschriftete Einträge ohne Mittelknopf, gleich breit: Heute, Verlauf, Einstellungen, Anleitung
 (die Hilfe steht stattdessen im Footer jeder Seite). Fest am unteren Rand, `text-[13px]`, Einträge mindestens 56 px hoch (`min-h-14`),

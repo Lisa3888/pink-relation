@@ -75,7 +75,7 @@ ok((await q("select category from questions where mode='partner' and position=30
 // Anon: questions readable, user tables not
 await as("anon", null, async () => {
   ok(!!(await err("select public.owns_user_question(gen_random_uuid())")), "anon cannot call RLS helper");
-  ok((await q("select count(*)::int c from questions"))[0].c === 60, "anon reads base questions only (deepening hidden until V1b)");
+  ok((await q("select count(*)::int c from questions"))[0].c === 145, "anon can read questions");
   ok(!!(await err("select * from profiles")), "anon cannot read profiles");
   ok(!!(await err("insert into questions (mode,category,text,tip,position) values ('self','x','x','x',99)")), "anon cannot write questions");
 });
@@ -162,6 +162,8 @@ await as("authenticated", A, async () => {
   await q(`insert into assessments (user_id, kind, answers) values ('${A}', 'start', '{"statements":{},"scs":[]}')`);
   ok(!!(await err(`insert into assessments (user_id, kind, answers) values ('${A}', 'start', '{}')`)), "only one assessment per kind");
   ok(!!(await err(`insert into assessments (user_id, kind, answers) values ('${A}', 'weekly', '{}')`)), "unknown assessment kind rejected");
+  ok(!!(await err(`insert into assessments (user_id, kind, answers) values ('${A}', 'round_3', '{}')`)), "assessment only after every second round");
+  await q(`insert into assessments (user_id, kind, answers) values ('${A}', 'round_2', '{}')`);
   ok(!!(await err(`insert into assessments (user_id, kind, answers) values ('${B}', 'start', '{}')`)), "A cannot store an assessment for B");
   await q(`update profiles set assessment_consent = true, assessment_consent_at = now() where user_id = '${A}'`);
 });
@@ -188,7 +190,7 @@ const round = (owner, n, extra = "") => `insert into deepening_rounds (user_id, 
   values ('${owner}', 'self', ${n}, 'wahl', array['Grenzen'], array[${DEEP.slice(0, 7)}]${extra}) returning id`;
 let roundA;
 await as("authenticated", A, async () => {
-  ok((await q("select count(*)::int c from questions where phase = 'vertiefung'"))[0].c === 0, "deepening questions hidden until V1b");
+  ok((await q("select count(*)::int c from questions where phase = 'vertiefung'"))[0].c === 85, "deepening questions readable since V1b");
   roundA = (await q(round(A, 1)))[0].id;
   ok(!!(await err(round(B, 1))), "A cannot store a round for B");
   ok(!!(await err(round(A, 2))), "only one running round at a time");

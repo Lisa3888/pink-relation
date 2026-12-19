@@ -15,7 +15,7 @@ Testern und wird erst gebaut, wenn die rechtliche Klärung in docs/ki-auswertung
   1. **Wo es noch hakt:** Die App schlägt 2 bis 3 Themen (Partnermodus: Kategorien) vor und nennt den Grund.
   2. **Alle Themen gleichmäßig:** Jedes Thema kommt je Staffel einmal dran.
   3. **Selbst wählen:** Die Nutzerin hakt Themen an, auch nach dem Vorschlag der App.
-- Außerdem "Später entscheiden" und "Pause". Der Verlauf bleibt immer lesbar.
+- Außerdem "Später entscheiden" ("Pause" ist entfallen, weil es dasselbe bewirkt; Entscheidung 2026-12-19). Der Verlauf bleibt immer lesbar.
 
 ### Staffel
 - Eine Staffel hat 7 Fragen, in beiden Modi, im gewählten Rhythmus.
@@ -79,14 +79,13 @@ Schluss wie im Selbstmodus.
 | Übersprungen | mindestens 2 übersprungene Fragen in der Kategorie | Bei **[Kategorie]** hat es sich gerade nicht richtig angefühlt, manche Fragen zu beantworten. | Das kann ein guter Schutz sein. Du entscheidest, ob und wann du dich wieder näherst. |
 
 **Verknüpfung mit "Wo es hakt".** Vertiefungsbedarf: Verstanden noch unsicher, Klar noch nicht im Tun, Noch unscharf, Übersprungen, Bereitschaft noch gering.
-Nicht: Gewachsen, Gefestigt, Gespräch gut erlebt, Bereitschaft gewachsen. Begründung im Vorschlag: "Wir schlagen **[Thema]** vor, weil es sich für dich noch
-unklar anfühlt." plus die Beobachtung des Musters. Die Nutzerin kann den Vorschlag ändern.
+Nicht: Gewachsen, Gefestigt, Gespräch gut erlebt, Bereitschaft gewachsen. Begründung im Vorschlag: "Wir schlagen **[Thema]** vor."
+plus die Beobachtung des Musters (Entscheidung 2026-12-19). Die Nutzerin kann den Vorschlag ändern.
 
 ### Datenmodell und Logik (V1a, gebaut am 19.12.2026)
-Migration `20261219000012_deepening.sql`, Logik in `src/lib/deepening.ts` (Schwellen nur dort, Konstante `THRESHOLDS`). Noch keine Oberfläche.
+Migration `20261219000012_deepening.sql`, Logik in `src/lib/deepening.ts` (Schwellen nur dort, Konstante `THRESHOLDS`). Oberfläche siehe V1b unten.
 
 - **`questions`:** `phase` (basis/vertiefung) und `pool_position` (1 bis 5 im Pool); Thema bzw. Kategorie steht in `category`, `depth` und `round` bleiben leer.
-  Bis V1b sind Vertiefungsfragen über die API nicht lesbar (docs/plan.md, Entschieden).
 - **`deepening_rounds`:** eine Zeile je Staffel: Modus, Nummer, Weg (hakt/alle/wahl), Themen, geplante Fragen, Start, Abschluss. Nur eigene Zeilen;
   höchstens eine laufende Staffel je Modus. `user_questions.deepening_round_id` verweist auf die Staffel.
 - **Vertiefungsbedarf:** Gründe sind die fünf Muster aus "Verknüpfung mit Wo es hakt", dazu nach "Regeln für wo es hakt" der Wunsch aus einem Runden-Check,
@@ -103,8 +102,25 @@ Migration `20261219000012_deepening.sql`, Logik in `src/lib/deepening.ts` (Schwe
   Ein langer Vorsatz wird nach höchstens 150 Zeichen am Wortende mit "…" gekürzt; der volle Text steht im Verlauf.
 - **Ergebnisfrage und Einschätzung** nach einer Vertiefungsfrage: fünf Textpaare nach Position (docs/feedback.md, `src/lib/rating.ts`).
 
+### Oberfläche (V1b, gebaut am 19.12.2026, Texte freigegeben)
+Migration `20261219000013_deepening_flow.sql`. Alles erscheint auf `/heute` (`src/app/(app)/heute/`: `look-back`, `choose-path`, `round-end`).
+
+1. **Abschlussseite**, sobald alle 30 Fragen mindestens einmal beantwortet oder übersprungen sind: "Du bist durch alle 30 Fragen gegangen."
+   Im Selbstmodus folgen die Selbsteinschätzungen und "Das hattest du dir vorgenommen" (je Thema). Im Partnermodus gibt es beides nicht, dort steht
+   der Verweis auf den Verlauf.
+2. **"Wie möchtest du weitergehen?"** mit drei gleichwertigen Karten ohne Voreinstellung und "Später entscheiden". Das speichert nichts: Die Auswahl
+   ist beim nächsten Öffnen wieder da. Darunter bleibt die Karte "Deine letzte Frage" (im Partnermodus mit der Frage zum Gespräch).
+3. **Vorschlag bei "hakt":** je Thema "Wir schlagen **[Thema]** vor." und eine Beobachtung. Treffen mehrere Gründe zu, erscheint nur einer. Texte zusätzlich zu den Mustern oben:
+   - Wunsch im Runden-Check: "Du wolltest **[Thema]** gern vertiefen."
+   - Wenig Zuversicht bei Handeln: "Bei **[Thema]** fühlt sich der nächste Schritt noch unsicher an."
+   - Kein Muster: "Bei **[Thema]** ist gerade nichts Besonderes aufgefallen. Es kann trotzdem guttun, genauer hinzuschauen."
+4. **Staffel starten:** Der Server stellt die Fragen zusammen. Die erste kommt im Rhythmus, also frühestens am Tag nach der letzten Antwort.
+5. **Ende:** "Deine Staffel ist geschafft." mit "Was hat sich verändert?" (freiwillig, steht danach im Verlauf unter "Deine Staffeln"), dann wieder die Wahl.
+6. **Selbsteinschätzung** nach jeder zweiten Staffel, nur im Selbstmodus und nur mit vorhandener Einwilligung: "Ja, gern" oder "Jetzt nicht" (wird gemerkt).
+7. **Alles durch:** "Du hast alle Vertiefungsfragen gesehen. Neue gibt es im Moment nicht. …"
+
 ### Erinnerungen
-Laufen unverändert weiter (docs/erinnerungen.md).
+Nur solange eine Frage wartet, also während einer Staffel oder wenn eine übersprungene Frage wiederkommt (docs/erinnerungen.md).
 
 ### Abnahme V1
 - Nach Frage 30 erscheint die Abschlussseite mit den drei Wegen, in beiden Modi.

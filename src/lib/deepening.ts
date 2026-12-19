@@ -164,6 +164,12 @@ export function suggestThemes<T extends PoolQuestion>(needs: ThemeNeed[], pools:
 
 export type RoundPath = "hakt" | "alle" | "wahl";
 
+/** Do the chosen themes fill a round? Fewer than 7 questions only if no other theme has any left. */
+export function fillsRound(left: { theme: string; count: number }[], chosen: string[]): boolean {
+  const available = left.filter((l) => chosen.includes(l.theme)).reduce((sum, l) => sum + l.count, 0);
+  return available >= ROUND_SIZE || (available > 0 && left.every((l) => l.count === 0 || chosen.includes(l.theme)));
+}
+
 export type RoundPlan<T extends PoolQuestion> =
   /** The round can start. Fewer than 7 questions only if these are the very last ones. */
   | { kind: "ready"; themes: string[]; questions: T[] }
@@ -193,7 +199,8 @@ export function planRound<T extends PoolQuestion>(
   const usable = selected.filter((t) => pools.get(t)!.length > 0);
   const available = usable.reduce((sum, t) => sum + pools.get(t)!.length, 0);
   const others = withQuestions.filter((t) => !usable.includes(t));
-  if (available < ROUND_SIZE && others.length) {
+  const left = [...pools].map(([theme, pool]) => ({ theme, count: pool.length }));
+  if (!fillsRound(left, usable)) {
     return {
       kind: "needs_themes",
       available,
@@ -212,12 +219,14 @@ export function planRound<T extends PoolQuestion>(
   return { kind: "ready", themes: usable.filter((t) => questions.some((q) => q.category === t)), questions };
 }
 
+type Shown = { question_id: number; status: StatusValue; skip_count?: number };
+
+/** Answered or skipped at least once. A skipped question that came back (open again) still counts. */
+export const isShownOnce = (h: Shown): boolean => h.status !== "open" || (h.skip_count ?? 0) > 0;
+
 /** A round is complete once each planned question was answered or skipped. */
-export function isRoundComplete(
-  questionIds: number[],
-  history: { question_id: number; status: StatusValue }[],
-): boolean {
-  const done = new Set(history.filter((h) => h.status !== "open").map((h) => h.question_id));
+export function isRoundComplete(questionIds: number[], history: Shown[]): boolean {
+  const done = new Set(history.filter(isShownOnce).map((h) => h.question_id));
   return questionIds.every((id) => done.has(id));
 }
 
