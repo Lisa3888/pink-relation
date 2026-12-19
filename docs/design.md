@@ -155,9 +155,16 @@ Im Partnermodus folgen in derselben Karte die Frage "Habt ihr schon darüber ges
 zurückhaltende Karte über der Frage, mit denselben drei Antworten und einem Schließen-Knopf (mindestens 44 px).
 
 **Untere Navigation:** vier beschriftete Einträge ohne Mittelknopf, gleich breit: Heute, Verlauf, Einstellungen, Anleitung
-(die Hilfe steht stattdessen im Footer jeder Seite). Fest am unteren Rand, `text-xs`, Einträge mindestens 56 px hoch (`min-h-14`),
+(die Hilfe steht stattdessen im Footer jeder Seite). Fest am unteren Rand, `text-[13px]`, Einträge mindestens 56 px hoch (`min-h-14`),
 Abstand für die Leiste unten auf der Seite (`pb-24`), Platz für den Home-Balken am iPhone (`safe-area-inset-bottom`).
 "Abmelden" steht oben im Kopf neben der Wortmarke. Angemeldete sehen die Leiste auch auf `/anleitung`.
+Antippen: Beim Drücken schrumpft die Pille kurz (`scale-95`) und inaktive Einträge bekommen einen hellen Hintergrund (`white/15`).
+Beim Loslassen wird der Eintrag sofort aktiv (optimistisch, ohne auf das Laden der Seite zu warten); nicht schon beim Berühren,
+damit nach einem Wischen oder abgebrochenen Tippen keine Pille am falschen Eintrag hängen bleibt. Unterstrich nur bei
+Geräten mit Maus (`hover:hover`), damit er auf dem Handy nicht hängen bleibt. `touch-manipulation`, kein graues Antipp-Overlay
+und keine Link-Vorschau bei langem Drücken auf iOS (`-webkit-touch-callout: none`). Seiten werden vorab geladen (`prefetch`).
+Ladezustand der angemeldeten Seiten (`src/app/(app)/loading.tsx`): Kopf und Leiste bleiben stehen, der Inhaltsbereich bleibt
+ruhig leer, bis die Seite da ist; kein Spinner, kein Skelett, für Screenreader "Seite lädt …" (Entscheidung 19.12.2026).
 Leiste in `bg-tanne` (ohne Rand). Inaktive Einträge in `text-creme` (Kontrast ca. 8,4:1). Aktiver Eintrag als helle Pille
 `bg-salbei-leise rounded-full px-3 py-2` mit `text-tanne font-bold` (ca. 8,1:1) und `aria-current="page"`; erkennbar an Form
 und Helligkeit, nicht nur an der Farbe. Fokusring auf der Leiste in `creme`, weil `salbei` auf `tanne` zu schwach ist.

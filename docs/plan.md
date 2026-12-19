@@ -94,6 +94,7 @@ Entscheidungen mit Begründung, neueste zuerst. Das Datum steht vorn. Details zu
 - 2026-12-12: Arbeitsregeln in CLAUDE.md festgehalten (Dokumentation im selben Schritt, Freigabe vor dem Ablegen von Konzepten, Gestaltung nach docs/design.md). Grund: Doku und App sollen sich nicht auseinanderentwickeln.
 - 2026-12-12: Die Anleitung in der App (Meilenstein A) und die Datenschutzseite sagen dasselbe. Die Texte versprechen "privat", nicht "nur du", weil die Betreiberin und Supabase technisch Zugriff haben.
 - 2026-12: Farbkonzept "Salbei und Creme". Grund: ruhig, gut lesbar, klar abgesetzt von PinkMind.
+- 2026-12-19: Vercel-Funktionen laufen in Dublin (`dub1`, vercel.json), neben der Supabase-Datenbank (eu-west-1, Irland). Grund: Vorher liefen sie in der Vercel-Standardregion in den USA; jede Seite brauchte mehrere Wege über den Atlantik, der Wechsel in der unteren Leiste dauerte spürbar. Dazu ein ruhiger Ladezustand (docs/design.md), damit Kopf und Leiste beim Wechsel sofort stehen.
 
 ## Offen vor der öffentlichen Nutzung
 - Namen "Pink Relation" im Markenregister prüfen (DPMA, EUIPO), bevor die App öffentlich genutzt wird.

@@ -99,6 +99,9 @@ Fragen in Folge erscheint jedes Mal die ruhige Nachfrage, dort „Ich möchte we
     unteren Rand, in Tanne mit heller Schrift, verdeckt beim Scrollen bis ganz nach unten weder Inhalt noch Footer.
     Der aktuelle Eintrag steht in einer hellen Pille, auch auf „Anleitung“ (dort mit Leiste, wenn angemeldet). Auf dem iPhone liegt die Leiste über
     dem Home-Balken. „Abmelden“ steht oben.
+27a. **Leiste antippen (Handy, installierte App):** Beim Drücken wird die Pille kurz kleiner, beim Loslassen springt sie sofort auf
+    den neuen Eintrag, Kopf und Leiste bleiben stehen, der Inhalt folgt ohne lange Pause. Wischen über die Leiste oder Finger
+    wegziehen lässt die Pille, wo sie war. Langes Drücken öffnet auf dem iPhone keine Link-Vorschau.
 28. Zum Schluss mit einem Konto „Konto und alle Daten löschen“ → „Ja, endgültig löschen“: Startseite mit Bestätigung;
     im Supabase Table Editor keine Zeilen mehr für dieses Konto.
 
