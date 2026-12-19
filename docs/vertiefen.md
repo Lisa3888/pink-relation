@@ -82,6 +82,25 @@ Schluss wie im Selbstmodus.
 Nicht: Gewachsen, Gefestigt, Gespräch gut erlebt, Bereitschaft gewachsen. Begründung im Vorschlag: "Wir schlagen **[Thema]** vor, weil es sich für dich noch
 unklar anfühlt." plus die Beobachtung des Musters. Die Nutzerin kann den Vorschlag ändern.
 
+### Datenmodell und Logik (V1a, gebaut am 19.12.2026)
+Migration `20261219000012_deepening.sql`, Logik in `src/lib/deepening.ts` (Schwellen nur dort, Konstante `THRESHOLDS`). Noch keine Oberfläche.
+
+- **`questions`:** `phase` (basis/vertiefung) und `pool_position` (1 bis 5 im Pool); Thema bzw. Kategorie steht in `category`, `depth` und `round` bleiben leer.
+  Bis V1b sind Vertiefungsfragen über die API nicht lesbar (docs/plan.md, Entschieden).
+- **`deepening_rounds`:** eine Zeile je Staffel: Modus, Nummer, Weg (hakt/alle/wahl), Themen, geplante Fragen, Start, Abschluss. Nur eigene Zeilen;
+  höchstens eine laufende Staffel je Modus. `user_questions.deepening_round_id` verweist auf die Staffel.
+- **Vertiefungsbedarf:** Gründe sind die fünf Muster aus "Verknüpfung mit Wo es hakt", dazu nach "Regeln für wo es hakt" der Wunsch aus einem Runden-Check,
+  niedrige Zuversicht bei Handeln (2 oder weniger) und im Partnermodus "Noch nicht" oder "Nein" zum Gespräch. "Gespräch schwierig" zählt nicht als Bedarf.
+  Reihenfolge: mehr Gründe zuerst, dann die niedrigste Einschätzung. Im Partnermodus zählt die neueste Einschätzung der Kategorie.
+- **Vorschlag bei "hakt":** 2 bis 3 Themen. Treffen die Regeln auf weniger als zwei zu, folgt das Thema mit der niedrigsten Einschätzung (ohne Grund).
+- **Staffel:** Die Themen wechseln sich ab, je Thema in der Reihenfolge 1 bis 5. Bei "alle" kommt im Selbstmodus jedes der 7 Themen einmal dran,
+  im Partnermodus 7 der 10 Kategorien, die übrigen in der nächsten Staffel.
+- **Zu wenige Fragen:** Ein Thema allein hat nur 5 Fragen und füllt keine Staffel; dann schlägt die Logik weitere Themen vor, ebenso bei aufgebrauchten Pools.
+  Nur die allerletzte Staffel darf kürzer sein (Partnermodus: 50 Fragen, also am Ende 1). Danach lautet das Ergebnis "alle Pools durch".
+- **Übersprungene Fragen** kommen wie bisher von selbst höchstens zweimal wieder und werden nicht erneut eingeplant.
+- **Vorsatz in Frage 1:** aus `reflections.intention` der Handeln-Frage desselben Themas, sonst die allgemeine Frage (Text in `src/lib/deepening.ts`).
+  **Offen:** Seit dem 12.12.2026 füllt die App `intention` nicht mehr (docs/feedback.md); der nächste Schritt steht in `result`. Vor V1b entscheiden.
+
 ### Erinnerungen
 Laufen unverändert weiter (docs/erinnerungen.md).
 

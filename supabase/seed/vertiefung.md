@@ -1,7 +1,7 @@
 # Vertiefungsfragen (V1), Selbstmodus
 
-Stand: 2026-12-19. Von Lisa freigegeben (Fragen, Tipps und Impulse). Noch nicht in der Datenbank: Der Einbau erfolgt mit Meilenstein V1
-über eine neue Migration (nie eine bestehende ändern). Konzept: docs/vertiefen.md.
+Stand: 2026-12-19. Von Lisa freigegeben (Fragen, Tipps und Impulse). Eingebaut mit Meilenstein V1a
+(Migration `20261219000012_deepening.sql`); Änderungen nur über eine neue Migration. Konzept: docs/vertiefen.md.
 
 Aufbau je Thema: 5 Fragen in fester Reihenfolge: 1 Vorsatz wieder aufgreifen, 2 Hindernis oder Muster, 3 im Alltag beobachten,
 4 Zusammenspiel mit anderen, 5 verankern. Frage 1 setzt den gespeicherten Vorsatz der Handeln-Stufe ein (`[dein Vorsatz]`). Fehlt er, lautet sie:
@@ -47,7 +47,7 @@ Aufbau je Thema: 5 Fragen in fester Reihenfolge: 1 Vorsatz wieder aufgreifen, 2 
 
 # Vertiefungsfragen (V1), Partnermodus
 
-Stand: 2026-12-19. Von Lisa freigegeben (Fragen und Tipps, keine Impulse). Noch nicht in der Datenbank (Meilenstein V1).
+Stand: 2026-12-19. Von Lisa freigegeben (Fragen und Tipps, keine Impulse). Eingebaut mit Meilenstein V1a (dieselbe Migration).
 Aufbau je Kategorie: 5 Fragen in fester Reihenfolge: 1 Rückblick, 2 Hindernis oder Muster, 3 im Alltag beobachten, 4 ausprobieren (als Ich-Satz), 5 verankern.
 Die Fragen setzen nicht voraus, dass der Partner oder die Partnerin die App nutzt oder dass ihr schon gesprochen habt. Die Kategorie ist für die Nutzer nicht sichtbar.
 

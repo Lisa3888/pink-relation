@@ -58,7 +58,8 @@ export async function getToday(
     supabase
       .from("questions")
       .select("id, category, text, tip, position, round, depth, impulses")
-      .eq("mode", mode),
+      .eq("mode", mode)
+      .eq("phase", "basis"),
     supabase.from("user_questions").select(HISTORY_COLUMNS).eq("user_id", userId),
   ]);
   if (qErr || hErr || !questions) throw new Error("Could not load questions or history");

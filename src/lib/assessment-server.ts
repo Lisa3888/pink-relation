@@ -23,7 +23,7 @@ export async function getPendingAssessment(supabase: SupabaseClient, userId: str
   const [consent, assessments, { data: selfQuestions }, { data: history }] = await Promise.all([
     getAssessmentConsent(supabase, userId),
     getAssessments(supabase, userId),
-    supabase.from("questions").select("id").eq("mode", "self"),
+    supabase.from("questions").select("id").eq("mode", "self").eq("phase", "basis"),
     supabase.from("user_questions").select("question_id, status").eq("user_id", userId),
   ]);
   const selfIds = new Set((selfQuestions ?? []).map((q) => q.id));

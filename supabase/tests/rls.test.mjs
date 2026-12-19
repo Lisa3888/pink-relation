@@ -33,32 +33,49 @@ async function as(role, uid, fn) {
 const q = (s) => db.query(s).then((r) => r.rows);
 const err = async (s) => { try { await db.query(s); return null; } catch (e) { return e.message; } };
 
-ok((await q("select count(*)::int c from questions"))[0].c === 60, "60 questions seeded");
-ok((await q("select count(*)::int c from questions where mode='self'"))[0].c === 30, "30 self");
+ok((await q("select count(*)::int c from questions where phase = 'basis'"))[0].c === 60, "60 base questions seeded");
+ok((await q("select count(*)::int c from questions where phase = 'basis' and mode='self'"))[0].c === 30, "30 self");
 ok((await q("select category from questions where mode='partner' and position=30"))[0].category === "Rückblick", "partner #30 is Rückblick");
 
-// Partner questions use inclusive wording (Partner*in, no er/ihn/sein)
+// Partner questions use inclusive wording (Partner*in, no er/ihn/sein).
+// "dass du ihn kaum verfehlen kannst" (VP35) is about the step, not the partner.
 {
   const bad = await q(`select position, text, tip from questions where mode = 'partner' and (
-    text || ' ' || tip ~ '\\m(er|ihn|ihm|seine|seiner|seinen|seinem)\\M'
+    replace(text || ' ' || tip, 'dass du ihn kaum verfehlen kannst', '') ~ '\\m(er|ihn|ihm|seine|seiner|seinen|seinem)\\M'
     or text || ' ' || tip ~ 'Partner(?!\\*in)')`);
   ok(bad.length === 0, "partner questions use inclusive wording" + (bad.length ? ": " + bad.map((b) => b.position).join(",") : ""));
 }
 // Spiral (S1): self questions have rounds, depths and impulses; partner questions unchanged
 {
-  const self = await q("select position, round, depth, category, array_length(impulses, 1) n from questions where mode = 'self' order by position");
+  const self = await q("select position, round, depth, category, array_length(impulses, 1) n from questions where phase = 'basis' and mode = 'self' order by position");
   ok(self.length === 30 && self.every((r) => r.round !== null && r.depth !== null), "all self questions have round and depth");
   ok(self[0].round === 0 && self[0].depth === "Einstieg" && self[29].round === 5 && self[29].category === "Rückblick", "Q1 is round 0, Q30 is the review in round 5");
   ok(self.every((r) => r.n === 3), "each self question has three impulses");
-  const partner = await q("select count(*)::int c from questions where mode = 'partner' and round is null and depth is null and impulses = '{}'");
+  const partner = await q("select count(*)::int c from questions where phase = 'basis' and mode = 'partner' and round is null and depth is null and impulses = '{}'");
   ok(partner[0].c === 30, "partner questions have no round, depth or impulses");
   ok((await q("select text from questions where mode = 'partner' and position = 2"))[0].text === "Wie fühle ich mich gerade im gemeinsamen Alltag?", "partner texts unchanged");
-  ok((await q("select max(id)::int m from questions"))[0].m === 60, "no new question ids");
+  ok((await q("select max(id)::int m from questions where phase = 'basis'"))[0].m === 60, "no new question ids");
+}
+// V1a: deepening questions match the approved collection word for word
+{
+  const seed = fs.readFileSync(new URL("../seed/vertiefung.md", import.meta.url), "utf8")
+    .split("\n").filter((l) => /^\| VP?\d+ \|/.test(l))
+    .map((l) => l.split("|").slice(1, -1).map((c) => c.trim()));
+  const expected = seed.map(([nr, category, pos, text, tip, ...impulses]) =>
+    ({ mode: nr.startsWith("VP") ? "partner" : "self", category, pool_position: Number(pos), text, tip, impulses }));
+  const rows = await q("select mode, category, pool_position, text, tip, impulses from questions where phase = 'vertiefung' order by mode, position");
+  ok(rows.filter((r) => r.mode === "self").length === 35 && rows.filter((r) => r.mode === "partner").length === 50, "35 self and 50 partner deepening questions");
+  ok(JSON.stringify(rows) === JSON.stringify(expected), "deepening texts, tips and impulses equal supabase/seed/vertiefung.md");
+  ok(rows.filter((r) => r.text.includes("[dein Vorsatz]")).length === 7 &&
+    rows.every((r) => r.text.includes("[dein Vorsatz]") === (r.mode === "self" && r.pool_position === 1)), "placeholder exactly in question 1 of each self pool");
+  const unknown = await q(`select distinct d.category from questions d where d.phase = 'vertiefung'
+    and not exists (select 1 from questions b where b.phase = 'basis' and b.mode = d.mode and b.category = d.category)`);
+  ok(unknown.length === 0, "deepening themes are themes of the base questions");
 }
 // Anon: questions readable, user tables not
 await as("anon", null, async () => {
   ok(!!(await err("select public.owns_user_question(gen_random_uuid())")), "anon cannot call RLS helper");
-  ok((await q("select count(*)::int c from questions"))[0].c === 60, "anon can read questions");
+  ok((await q("select count(*)::int c from questions"))[0].c === 60, "anon reads base questions only (deepening hidden until V1b)");
   ok(!!(await err("select * from profiles")), "anon cannot read profiles");
   ok(!!(await err("insert into questions (mode,category,text,tip,position) values ('self','x','x','x',99)")), "anon cannot write questions");
 });
@@ -165,6 +182,48 @@ await as("authenticated", B, async () => {
 await as("anon", null, async () => {
   ok(!!(await err("select * from theme_orders")), "anon cannot read theme_orders");
 });
+// V1a: deepening rounds, own rows only
+const DEEP = (await q("select id::int from questions where phase = 'vertiefung' and mode = 'self' order by position limit 8")).map((r) => r.id);
+const round = (owner, n, extra = "") => `insert into deepening_rounds (user_id, mode, number, path, themes, question_ids${extra && ", completed_at"})
+  values ('${owner}', 'self', ${n}, 'wahl', array['Grenzen'], array[${DEEP.slice(0, 7)}]${extra}) returning id`;
+let roundA;
+await as("authenticated", A, async () => {
+  ok((await q("select count(*)::int c from questions where phase = 'vertiefung'"))[0].c === 0, "deepening questions hidden until V1b");
+  roundA = (await q(round(A, 1)))[0].id;
+  ok(!!(await err(round(B, 1))), "A cannot store a round for B");
+  ok(!!(await err(round(A, 2))), "only one running round at a time");
+  await q(`update deepening_rounds set completed_at = now() where id = '${roundA}'`);
+  ok(!!(await err(round(A, 1))), "round numbers are unique");
+  await q(round(A, 2));
+  ok(!!(await err(`update deepening_rounds set path = 'x' where id = '${roundA}'`)), "unknown path rejected");
+  ok(!!(await err(`update deepening_rounds set question_ids = array[${DEEP}] where id = '${roundA}'`)), "at most 7 questions per round");
+  await q(`insert into user_questions (user_id, question_id, deepening_round_id) values ('${A}', ${DEEP[0]}, '${roundA}')`);
+});
+await as("authenticated", B, async () => {
+  ok((await q("select count(*)::int c from deepening_rounds"))[0].c === 0, "B sees no rounds of A");
+  await q(`update deepening_rounds set number = 9 where id = '${roundA}'`);
+  await q(`delete from deepening_rounds where id = '${roundA}'`);
+  ok(!!(await err(`insert into user_questions (user_id, question_id, deepening_round_id) values ('${B}', ${DEEP[0]}, '${roundA}')`)), "B cannot attach a question to A's round");
+});
+ok((await q(`select number from deepening_rounds where id = '${roundA}'`))[0]?.number === 1, "A's round neither changed nor deleted by B");
+await as("anon", null, async () => {
+  ok(!!(await err("select * from deepening_rounds")), "anon cannot read deepening_rounds");
+});
+// V1a: reminders after the 30 days only while a round has unshown questions
+{
+  const D = "44444444-4444-4444-4444-444444444444";
+  await db.exec(`insert into auth.users values ('${D}');
+    insert into user_questions (user_id, question_id, status, shown_at, answered_at)
+      select '${D}', id, 'answered', now() - interval '9 days', now() - interval '9 days' from questions where mode = 'self' and phase = 'basis'`);
+  const waiting = async () => (await q(`select public.question_waiting_today('${D}', 'self', 'daily') w`))[0].w;
+  ok((await waiting()) === false, "no reminder after the 30 days without a round");
+  await q(round(D, 1));
+  ok((await waiting()) === true, "running round: a question is waiting");
+  await q(`insert into user_questions (user_id, question_id, status, shown_at, answered_at)
+    select '${D}', unnest(array[${DEEP.slice(0, 7)}]), 'answered', now() - interval '2 days', now() - interval '2 days'`);
+  ok((await waiting()) === false, "round used up: no reminder");
+  await db.exec(`delete from auth.users where id = '${D}'`);
+}
 // N1: push subscriptions, own rows only
 const SECRET = "s".repeat(40);
 await db.exec(`insert into vault.decrypted_secrets values ('reminder_cron_secret', '${SECRET}')`);
@@ -264,7 +323,7 @@ await as("authenticated", A, async () => {
   await q("select public.delete_my_account()");
 });
 ok((await q(`select count(*)::int c from auth.users where id = '${A}'`))[0].c === 0, "A's account deleted");
-for (const t of ["profiles", "relationships", "user_questions", "theme_orders", "assessments", "push_subscriptions"]) {
+for (const t of ["profiles", "relationships", "user_questions", "theme_orders", "assessments", "push_subscriptions", "deepening_rounds"]) {
   const left = (await q(`select count(*)::int c from ${t} where user_id = '${A}'`))[0].c;
   ok(left === 0, `A's rows removed from ${t}`);
 }

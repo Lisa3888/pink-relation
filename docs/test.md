@@ -1,4 +1,4 @@
-# Test (Meilenstein 10, Stand nach Meilenstein N1)
+# Test (Meilenstein 10, Stand nach Meilenstein V1a)
 
 ## Automatisch geprüft
 | Prüfung | Wie | Ergebnis |
@@ -12,6 +12,8 @@
 | `web-push` läuft unter Deno (Laufzeit der Edge Function): Verschlüsselung, VAPID, Status 410 wird erkannt | Probelauf mit Deno 2.9 | bestanden (16.12.2026) |
 | Einstellungen-Karte „Erinnerung“ und Onboarding-Schritt 4 bei 360 px | Headless-Browser | kein Überlauf (16.12.2026) |
 | Skala bleibt stehen, bis man „Weiter“ tippt: zwischen „Abschließen“ und „Weiter“ lädt nichts die Seite neu, „Weiter“ aktualisiert `/heute` und `/verlauf` (mit und ohne Zahl) | Fehler in Next 16.5.1 im Headless-Browser nachgestellt (mit `revalidatePath` nach 0,5 s weg, ohne bleibt sie); Wächter-Test `tests/rating-flow.test.ts` | bestanden (17.12.2026) |
+| Vertiefen (V1a), Datenbank: 35 + 50 Fragen stimmen Wort für Wort mit `supabase/seed/vertiefung.md` überein, bis V1b nicht lesbar; `deepening_rounds` nur eigene Zeilen, Frage nicht an fremde Staffel hängbar, Kontolöschung entfernt sie; Erinnerung nach den 30 Tagen nur bei laufender Staffel | `npm run test:db` | bestanden (19.12.2026) |
+| Vertiefen (V1a), Logik: Bedarf an den Schwellen (beide Modi), Vorschlag, Staffel je Weg, aufgebrauchte Pools, "alle Pools durch", Vorsatz und Ersatzfrage, Rhythmus unverändert | `npm test` (`tests/deepening.test.ts`) | bestanden (19.12.2026) |
 | Kein service_role-Schlüssel, keine Secrets im Repo | Code-Durchsicht | bestanden |
 | Hilfeseite und Anleitung von jeder Seite erreichbar | Fußzeile im Root-Layout, auch auf 404 | bestanden |
 
@@ -135,6 +137,12 @@ für heute eine Frage wartet (nicht beantwortet). Uhrzeit für den Test auf die 
 35. **Zwei Konten:** Konto A sieht in den Einstellungen nur das eigene Gerät; mit Konto B auf demselben Browser
     eingeschaltet, gehört das Gerät danach B (A bekommt dort keine Nachricht mehr).
 
+### Vertiefen, Teil 1 (Meilenstein V1a, ohne Oberfläche)
+36. Migration `20261219000012_deepening.sql` im SQL Editor ausführen, **vor** dem Veröffentlichen des Codes. Danach zählen:
+    `select mode, phase, count(*) from questions group by 1, 2 order by 1, 2;` → je Modus 30 basis, dazu 35 (self) und 50 (partner) vertiefung.
+37. In der App ändert sich nichts: „Heute“ zeigt dieselbe Frage wie vorher, „Verlauf“ ist unverändert, in beiden Modi. Nach dem
+    Veröffentlichen noch einmal prüfen. Wer alle 30 Fragen beantwortet hat, sieht weiter „Du hast alle Fragen beantwortet.“
+
 ## Fehlerliste und offene Punkte
 | Nr. | Punkt | Status |
 |---|---|---|
@@ -156,3 +164,4 @@ für heute eine Frage wartet (nicht beantwortet). Uhrzeit für den Test auf die 
 | 16 | Skala nach der Antwort verschwand nach wenigen Sekunden: `completeQuestion` rief `revalidatePath("/heute")` auf, die Seite zeigte sofort „fertig“. Jetzt lädt erst „Weiter“ neu. Gleiches Risiko bei der Gesprächs-Erinnerung über der Frage, auch behoben. | behoben (17.12.2026) |
 | 17 | iPhone: Erinnerung ließ sich nicht einschalten, nur „Das hat nicht geklappt“. Ursache: `NEXT_PUBLIC_VAPID_PUBLIC_KEY` ist in Vercel angelegt, aber leer (geprüft 19.12.2026). Fehler zeigen jetzt je Ursache einen Code (E1 bis E3). Wert in Vercel eintragen und neu veröffentlichen. | Code behoben, Wert in Vercel offen (Lisa) |
 | 18 | „Was ist mir klar geworden?“ (Partnermodus) war einzeilig und wuchs nicht mit. Jetzt mitwachsend wie alle Freitextfelder. | behoben (19.12.2026) |
+| 19 | Vertiefen: Frage 1 je Thema soll den Vorsatz aus `reflections.intention` zeigen. Die App füllt diese Spalte seit dem 12.12.2026 nicht mehr, der nächste Schritt steht in `result`. Ohne Entscheidung erscheint fast immer die Ersatzfrage. | offen (Lisa), vor V1b |

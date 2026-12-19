@@ -18,6 +18,7 @@ Datei in Reihenfolge einfügen und ausführen.
 - `20261210000009_assessments.sql` – Selbsteinschätzungen (Start, Halbzeit, Ende) und eigene Einwilligung
 - `20261210000010_rating.sql` – Spalte `clarity` heißt jetzt `rating` (Einschätzung je nach Stufe)
 - `20261216000011_reminders.sql` – Erinnerungen (N1): Tabelle `push_subscriptions`, Erinnerungsfelder in `profiles`, Funktionen für den Versand
+- `20261219000012_deepening.sql` – Vertiefen (V1a): 85 Vertiefungsfragen (aus `seed/vertiefung.md`), Tabelle `deepening_rounds`, Verweis in `user_questions`; Vertiefungsfragen bis V1b nicht lesbar
 
 ## Erinnerungen (Meilenstein N1)
 Versand: `pg_cron` ruft alle 15 Minuten die Edge Function `functions/send-reminders` auf. Die Funktion nutzt
