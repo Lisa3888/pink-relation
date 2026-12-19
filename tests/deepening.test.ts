@@ -208,3 +208,12 @@ test("question 1 shows the intention of the same theme, or the general question"
   const second = self.find((q) => q.pool_position === 2)!;
   assert.equal(deepeningText(second.text, "x"), second.text);
 });
+
+test("a long intention is cut at a word end", () => {
+  const first = self.find((q) => q.pool_position === 1)!;
+  const shown = (own: string) => deepeningText(first.text, own).match(/„(.*)“/)![1];
+  assert.equal(shown("a".repeat(150)), "a".repeat(150));
+  const long = shown("Ich gehe spazieren, ".repeat(20));
+  assert.ok(long.length <= 152 && /(Ich|gehe|spazieren) …$/.test(long));
+  assert.equal(shown("a".repeat(400)), "a".repeat(150) + " …");
+});

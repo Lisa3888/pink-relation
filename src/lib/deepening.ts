@@ -240,9 +240,19 @@ export function intentionOf(
   return own?.intention?.trim() || own?.result?.trim() || null;
 }
 
+/** A longer intention is cut at a word end, so the question stays readable on a phone. */
+export const MAX_INTENTION_LENGTH = 150;
+
+function shorten(text: string): string {
+  if (text.length <= MAX_INTENTION_LENGTH) return text;
+  const cut = text.slice(0, MAX_INTENTION_LENGTH + 1);
+  const end = cut.lastIndexOf(" ");
+  return cut.slice(0, end > 0 ? end : MAX_INTENTION_LENGTH).replace(/[\s.,;:!?…-]+$/, "") + " …";
+}
+
 /** Text to show: puts the intention in, or asks the general question if there is none. */
 export function deepeningText(text: string, intention: string | null): string {
   if (!text.includes(INTENTION_PLACEHOLDER)) return text;
   const own = intention?.trim().replace(/\s+/g, " ");
-  return own ? text.split(INTENTION_PLACEHOLDER).join(own) : NO_INTENTION_TEXT;
+  return own ? text.split(INTENTION_PLACEHOLDER).join(shorten(own)) : NO_INTENTION_TEXT;
 }

@@ -45,6 +45,19 @@ Handeln (Entscheidung vom 12.12.2026: gleiche Frage nicht zweimal stellen). Bere
 intention) bleiben erhalten und erscheinen weiter im Verlauf. Partnermodus unverändert:
 "Was ist dir klar geworden, und was möchtest du ansprechen?"
 
+## Vertiefungsfragen im Selbstmodus (freigegeben 2026-12-19, sichtbar ab V1b)
+
+Vertiefungsfragen haben keine Stufe. Ergebnisfrage, Satzanfang und Einschätzung richten sich nach der Position 1 bis 5 im Pool,
+gleich für alle sieben Themen. Beides bleibt freiwillig. Im Partnermodus gelten die bisherigen Partnertexte.
+
+| Position | Ergebnisfrage | Satzanfang | Einschätzung 1 bis 5 |
+|---|---|---|---|
+| 1 Vorsatz aufgreifen | "Was nehme ich daraus mit?" | "Ich nehme mit, dass …" | "Wie sehr spüre ich, dass sich etwas verändert hat?" |
+| 2 Hindernis oder Muster | "Was steckt für mich dahinter?" | "Ich glaube, dahinter steckt …" | "Wie gut verstehe ich, was dahintersteckt?" |
+| 3 Im Alltag beobachten | "Was ist mir aufgefallen?" | "Mir ist aufgefallen, dass …" | "Wie deutlich sehe ich das in meinem Alltag?" |
+| 4 Zusammenspiel mit anderen | "Was möchte ich ausprobieren?" | "Ich möchte ausprobieren, …" | "Wie leicht fällt mir das gerade?" |
+| 5 Verankern | "Was nehme ich mir fest vor?" | "Ich nehme mir vor, …" | "Wie zuversichtlich bin ich, dass mir das im Alltag gelingt?" |
+
 ## Impulse (nur Selbstmodus)
 
 Zu jeder Frage gibt es bis zu drei Impulse: zusätzliche Reflexionsfragen, die helfen, tiefer in die eigentliche Frage zu kommen.

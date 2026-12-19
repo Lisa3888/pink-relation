@@ -13,7 +13,7 @@
 | Einstellungen-Karte „Erinnerung“ und Onboarding-Schritt 4 bei 360 px | Headless-Browser | kein Überlauf (16.12.2026) |
 | Skala bleibt stehen, bis man „Weiter“ tippt: zwischen „Abschließen“ und „Weiter“ lädt nichts die Seite neu, „Weiter“ aktualisiert `/heute` und `/verlauf` (mit und ohne Zahl) | Fehler in Next 16.5.1 im Headless-Browser nachgestellt (mit `revalidatePath` nach 0,5 s weg, ohne bleibt sie); Wächter-Test `tests/rating-flow.test.ts` | bestanden (17.12.2026) |
 | Vertiefen (V1a), Datenbank: 35 + 50 Fragen stimmen Wort für Wort mit `supabase/seed/vertiefung.md` überein, bis V1b nicht lesbar; `deepening_rounds` nur eigene Zeilen, Frage nicht an fremde Staffel hängbar, Kontolöschung entfernt sie; Erinnerung nach den 30 Tagen nur bei laufender Staffel | `npm run test:db` | bestanden (19.12.2026) |
-| Vertiefen (V1a), Logik: Bedarf an den Schwellen (beide Modi), Vorschlag, Staffel je Weg, aufgebrauchte Pools, "alle Pools durch", Vorsatz und Ersatzfrage, Rhythmus unverändert | `npm test` (`tests/deepening.test.ts`) | bestanden (19.12.2026) |
+| Vertiefen (V1a), Logik: Bedarf an den Schwellen (beide Modi), Vorschlag, Staffel je Weg, aufgebrauchte Pools, "alle Pools durch", Vorsatz (auch gekürzt) und Ersatzfrage, Texte je Position, Rhythmus unverändert | `npm test` (`tests/deepening.test.ts`, `tests/rating.test.ts`) | bestanden (19.12.2026) |
 | Kein service_role-Schlüssel, keine Secrets im Repo | Code-Durchsicht | bestanden |
 | Hilfeseite und Anleitung von jeder Seite erreichbar | Fußzeile im Root-Layout, auch auf 404 | bestanden |
 

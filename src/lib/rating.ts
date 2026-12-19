@@ -68,3 +68,32 @@ export const PARTNER_RESULT_PROMPT: ResultPrompt = {
 export function resultPrompt(depth: string | null): ResultPrompt {
   return (depth && RESULT_PROMPTS[depth]) || PARTNER_RESULT_PROMPT;
 }
+
+// ---------------------------------------------------------------------------
+// Deepening questions in self mode (docs/feedback.md): they have no depth, the texts follow the
+// position 1-5 in the pool. Partner mode keeps PARTNER_RESULT_PROMPT and FALLBACK_PROMPT.
+// ---------------------------------------------------------------------------
+
+export type DeepeningPrompts = { result: ResultPrompt; rating: string };
+
+const SELF_DEEPENING_PROMPTS: Record<number, DeepeningPrompts> = {
+  1: {
+    result: { question: "Was nehme ich daraus mit?", starter: "Ich nehme mit, dass …" },
+    rating: PROMPTS["Rückblick"],
+  },
+  2: { result: RESULT_PROMPTS.Verstehen, rating: PROMPTS.Verstehen },
+  3: { result: RESULT_PROMPTS.Wahrnehmen, rating: "Wie deutlich sehe ich das in meinem Alltag?" },
+  4: {
+    result: { question: "Was möchte ich ausprobieren?", starter: "Ich möchte ausprobieren, …" },
+    rating: "Wie leicht fällt mir das gerade?",
+  },
+  5: {
+    result: { question: "Was nehme ich mir fest vor?", starter: "Ich nehme mir vor, …" },
+    rating: "Wie zuversichtlich bin ich, dass mir das im Alltag gelingt?",
+  },
+};
+
+/** Result question and rating text of a self mode deepening question, null for other positions. */
+export function selfDeepeningPrompts(poolPosition: number): DeepeningPrompts | null {
+  return SELF_DEEPENING_PROMPTS[poolPosition] ?? null;
+}

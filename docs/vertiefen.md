@@ -100,6 +100,8 @@ Migration `20261219000012_deepening.sql`, Logik in `src/lib/deepening.ts` (Schwe
 - **Übersprungene Fragen** kommen wie bisher von selbst höchstens zweimal wieder und werden nicht erneut eingeplant.
 - **Vorsatz in Frage 1:** aus `reflections.intention` der Handeln-Frage desselben Themas; ist das Feld leer, die Antwort auf "Was ist mein nächster
   kleiner Schritt?" (`result`, Entscheidung 2026-12-19). Fehlt beides, erscheint die allgemeine Frage (Text in `src/lib/deepening.ts`).
+  Ein langer Vorsatz wird nach höchstens 150 Zeichen am Wortende mit "…" gekürzt; der volle Text steht im Verlauf.
+- **Ergebnisfrage und Einschätzung** nach einer Vertiefungsfrage: fünf Textpaare nach Position (docs/feedback.md, `src/lib/rating.ts`).
 
 ### Erinnerungen
 Laufen unverändert weiter (docs/erinnerungen.md).

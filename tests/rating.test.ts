@@ -37,3 +37,22 @@ test("result prompt per depth matches docs/feedback.md; partner keeps its wordin
   }
   assert.equal(resultPrompt(null), PARTNER_RESULT_PROMPT);
 });
+
+test("self deepening questions: five approved text pairs, one per pool position", async () => {
+  const { selfDeepeningPrompts } = await import("../src/lib/rating.ts");
+  assert.deepEqual([1, 2, 3, 4, 5].map((p) => selfDeepeningPrompts(p)?.rating), [
+    "Wie sehr spüre ich, dass sich etwas verändert hat?",
+    "Wie gut verstehe ich, was dahintersteckt?",
+    "Wie deutlich sehe ich das in meinem Alltag?",
+    "Wie leicht fällt mir das gerade?",
+    "Wie zuversichtlich bin ich, dass mir das im Alltag gelingt?",
+  ]);
+  assert.deepEqual([1, 2, 3, 4, 5].map((p) => selfDeepeningPrompts(p)?.result.question), [
+    "Was nehme ich daraus mit?",
+    "Was steckt für mich dahinter?",
+    "Was ist mir aufgefallen?",
+    "Was möchte ich ausprobieren?",
+    "Was nehme ich mir fest vor?",
+  ]);
+  assert.equal(selfDeepeningPrompts(6), null);
+});
