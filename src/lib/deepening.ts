@@ -228,12 +228,16 @@ export function isRoundComplete(
 export const INTENTION_PLACEHOLDER = "[dein Vorsatz]";
 export const NO_INTENTION_TEXT = "Was hat sich bei diesem Thema seit den 30 Tagen im Alltag verändert?";
 
-/** The stored intention (reflections.intention) of the theme's question at stage Handeln. */
+/**
+ * What the user planned at the theme's question of stage Handeln: the stored intention (older entries),
+ * otherwise the result, i.e. the answer to "Was ist mein nächster kleiner Schritt?" (docs/plan.md).
+ */
 export function intentionOf(
   theme: string,
-  reflections: { theme: string; depth: string | null; intention: string | null }[],
+  reflections: { theme: string; depth: string | null; intention: string | null; result: string | null }[],
 ): string | null {
-  return reflections.find((r) => r.theme === theme && r.depth === "Handeln")?.intention?.trim() || null;
+  const own = reflections.find((r) => r.theme === theme && r.depth === "Handeln");
+  return own?.intention?.trim() || own?.result?.trim() || null;
 }
 
 /** Text to show: puts the intention in, or asks the general question if there is none. */

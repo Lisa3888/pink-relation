@@ -98,8 +98,8 @@ Migration `20261219000012_deepening.sql`, Logik in `src/lib/deepening.ts` (Schwe
 - **Zu wenige Fragen:** Ein Thema allein hat nur 5 Fragen und füllt keine Staffel; dann schlägt die Logik weitere Themen vor, ebenso bei aufgebrauchten Pools.
   Nur die allerletzte Staffel darf kürzer sein (Partnermodus: 50 Fragen, also am Ende 1). Danach lautet das Ergebnis "alle Pools durch".
 - **Übersprungene Fragen** kommen wie bisher von selbst höchstens zweimal wieder und werden nicht erneut eingeplant.
-- **Vorsatz in Frage 1:** aus `reflections.intention` der Handeln-Frage desselben Themas, sonst die allgemeine Frage (Text in `src/lib/deepening.ts`).
-  **Offen:** Seit dem 12.12.2026 füllt die App `intention` nicht mehr (docs/feedback.md); der nächste Schritt steht in `result`. Vor V1b entscheiden.
+- **Vorsatz in Frage 1:** aus `reflections.intention` der Handeln-Frage desselben Themas; ist das Feld leer, die Antwort auf "Was ist mein nächster
+  kleiner Schritt?" (`result`, Entscheidung 2026-12-19). Fehlt beides, erscheint die allgemeine Frage (Text in `src/lib/deepening.ts`).
 
 ### Erinnerungen
 Laufen unverändert weiter (docs/erinnerungen.md).

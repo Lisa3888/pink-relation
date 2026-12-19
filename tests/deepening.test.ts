@@ -191,14 +191,16 @@ test("round is complete when every question was answered or skipped", () => {
 test("question 1 shows the intention of the same theme, or the general question", () => {
   const first = self.find((q) => q.category === "Grenzen" && q.pool_position === 1)!;
   const reflections = [
-    { theme: "Werte", depth: "Handeln", intention: "anderes Thema" },
-    { theme: "Grenzen", depth: "Entscheiden", intention: "andere Stufe" },
-    { theme: "Grenzen", depth: "Handeln", intention: " Ich sage einmal Nein " },
+    { theme: "Werte", depth: "Handeln", intention: "anderes Thema", result: null },
+    { theme: "Grenzen", depth: "Entscheiden", intention: "andere Stufe", result: null },
+    { theme: "Grenzen", depth: "Handeln", intention: " Ich sage einmal Nein ", result: "nicht dieser" },
+    { theme: "Bedürfnisse", depth: "Handeln", intention: " ", result: "Als Nächstes werde ich ruhen" },
   ];
   assert.equal(
     deepeningText(first.text, intentionOf("Grenzen", reflections)),
     "Du hattest dir vorgenommen: „Ich sage einmal Nein“. Was ist daraus geworden?",
   );
+  assert.equal(intentionOf("Bedürfnisse", reflections), "Als Nächstes werde ich ruhen");
   assert.equal(intentionOf("Energie", reflections), null);
   assert.equal(deepeningText(first.text, null), NO_INTENTION_TEXT);
   assert.equal(deepeningText(first.text, "  "), NO_INTENTION_TEXT);
