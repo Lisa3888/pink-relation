@@ -21,7 +21,7 @@ Enthalten:
 - Hilfeseite bei ernsten Themen
 - Impressum, Datenschutzerklärung, Datenlöschung auf Wunsch
 
-Bewusst nicht enthalten: KI-Berater, Bezahlfunktion, Premium, mehrere Beziehungen,
+Bewusst nicht enthalten (im MVP): KI-Berater (eine KI-Auswertung ist als V2 geplant, siehe docs/vertiefen.md), Bezahlfunktion, Premium, mehrere Beziehungen,
 native App, weitere Modi. (Erinnerungen per Web-Push kommen mit Meilenstein N1, siehe docs/erinnerungen.md.)
 
 ## Datenmodell (alle mit Row Level Security, jede Nutzerin sieht nur ihre Zeilen)
@@ -70,6 +70,11 @@ Fragenauswahl Partnermodus: Kategorien zufällig gemischt, Rückblick am Ende. D
 | F6 | Schriften wie PinkMind nach docs/design.md: Fraunces und Inter entfernen; `font-display` = Cambria, Caladea, Georgia, serif; `font-sans` = Calibri, Carlito, system-ui, sans-serif; Caladea und Carlito (400, 700) per next/font/google selbst ausliefern; nur Gewichte 400 und 700 (`font-medium`/`font-semibold` werden `font-bold`); Größen unverändert, nichts unter 12 px | Build und Lint laufen; keine Anfrage an Google im Browser; Heute, Verlauf, Gespräch festhalten, Einstellungen und Anleitung bei 360 px ohne abgeschnittene Texte |
 | N1 | Erinnerungen per Web-Push nach docs/erinnerungen.md: PWA mit Service Worker, Opt-in in den Einstellungen und im Onboarding (mit iPhone-Hinweis), frei wählbare Uhrzeit, neue Migration (`push_subscriptions`, Felder in `profiles`), Versand über Supabase Cron und Edge Function, Datenschutz und Anleitung ergänzen | Erinnerung kommt auf Android und installierter iPhone-App einmal zur gewählten Uhrzeit, enthält keinen Frageninhalt, schaltet sich nach drei ignorierten aus |
 
+| V1a | Vertiefen, Teil 1 nach docs/vertiefen.md: neue Migration mit den 35 Selbst- und 50 Partner-Vertiefungsfragen aus supabase/seed/vertiefung.md (Texte exakt übernehmen), Staffel-Tabelle mit Row Level Security, Logik in src/lib (Vertiefungsbedarf, Staffel zusammenstellen, Pool aufgebraucht); noch keine Oberfläche | Migration läuft, Logik getestet, Fragen stimmen mit der Seed-Datei überein, Doku aktualisiert |
+| V1b | Vertiefen, Teil 2: Abschlussseite nach Frage 30 mit drei gleichwertigen Wegen (wo es hakt, alle gleichmäßig, selbst wählen), Staffel-Ablauf mit 7 Fragen, Rückblick am Ende einer Staffel, optionale Selbsteinschätzung nach jeder zweiten Staffel; beide Modi | Nach Frage 30 erscheint die Abschlussseite, jeder Weg liefert eine Staffel, Verlauf zeigt die Vertiefungsfragen |
+| V1c | Vertiefen, Teil 3: regelbasierte Auswertung mit Mustern und Textbausteinen (docs/vertiefen.md) nach Frage 30 und nach jeder 4. Staffel, Anleitung und Datenschutzseite anpassen | Auswertung zeigt höchstens 3 Muster (mindestens eines, das gut läuft), Texte wie freigegeben, Anleitung und Datenschutz angepasst |
+| V2 | (zurückgestellt bis nach den ersten Testern) KI-Auswertung nach docs/vertiefen.md (erst nach rechtlicher Klärung, docs/ki-auswertung-pruefung.md): eigene Einwilligung, Auswertung auf Knopfdruck nach Frage 30 und nach jeder 4. Staffel, feste Regeln als Rückfall | Auswertung nur nach Einwilligung, ohne Kennungen, löschbar; Leitplanken getestet; Rückfall funktioniert |
+
 Faustregel: Dauert ein Meilenstein länger als einen Tag, in zwei Teile teilen. Vor jedem
 Meilenstein kurz sagen, was passiert; danach die Abnahmekriterien selbst prüfen.
 
@@ -94,6 +99,7 @@ Entscheidungen mit Begründung, neueste zuerst. Das Datum steht vorn. Details zu
 - 2026-12-12: Arbeitsregeln in CLAUDE.md festgehalten (Dokumentation im selben Schritt, Freigabe vor dem Ablegen von Konzepten, Gestaltung nach docs/design.md). Grund: Doku und App sollen sich nicht auseinanderentwickeln.
 - 2026-12-12: Die Anleitung in der App (Meilenstein A) und die Datenschutzseite sagen dasselbe. Die Texte versprechen "privat", nicht "nur du", weil die Betreiberin und Supabase technisch Zugriff haben.
 - 2026-12: Farbkonzept "Salbei und Creme". Grund: ruhig, gut lesbar, klar abgesetzt von PinkMind.
+- 2026-12-19: Nach den 30 Tagen geht die App weiter: Vertiefen (V1) mit drei gleichwertigen Wegen, Staffeln mit 7 Fragen in beiden Modi, 5 Vertiefungsfragen je Thema/Kategorie; dazu eine regelbasierte Auswertung ohne KI nach Frage 30 und nach jeder 4. Staffel. Die KI-Auswertung (V2) ist zurückgestellt bis nach den ersten Testern und rechtlicher Klärung, weil Prüfung und Kosten aufwändig sind. Grund: Die App soll nicht nach 30 Tagen enden, und die Auswertung zeigt Entwicklung und gibt Orientierung (docs/vertiefen.md).
 - 2026-12-19: Vercel-Funktionen laufen in Dublin (`dub1`, vercel.json), neben der Supabase-Datenbank (eu-west-1, Irland). Grund: Vorher liefen sie in der Vercel-Standardregion in den USA; jede Seite brauchte mehrere Wege über den Atlantik, der Wechsel in der unteren Leiste dauerte spürbar. Dazu ein ruhiger Ladezustand (docs/design.md), damit Kopf und Leiste beim Wechsel sofort stehen.
 
 ## Offen vor der öffentlichen Nutzung
@@ -101,6 +107,7 @@ Entscheidungen mit Begründung, neueste zuerst. Das Datum steht vorn. Details zu
 - Impressum und Datenschutzerklärung vervollständigen und prüfen lassen, Nummern auf der Hilfeseite prüfen.
 - Mailversand mit eigener Domain statt Gmail (siehe docs/supabase-mail.md).
 - Nutzungsbedingungen der deutschen SCS-Fassung klären (siehe docs/scs-sf-de.md).
+- Nur falls V2 (KI-Auswertung) kommt: rechtliche Klärung und Anbieterwahl nach docs/ki-auswertung-pruefung.md.
 
 ## Ordnerstruktur (Ziel)
 ```
