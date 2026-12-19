@@ -106,8 +106,7 @@ Migration `20261219000012_deepening.sql`, Logik in `src/lib/deepening.ts` (Schwe
 Migration `20261219000013_deepening_flow.sql`. Alles erscheint auf `/heute` (`src/app/(app)/heute/`: `look-back`, `choose-path`, `round-end`).
 
 1. **Abschlussseite**, sobald alle 30 Fragen mindestens einmal beantwortet oder übersprungen sind: "Du bist durch alle 30 Fragen gegangen."
-   Im Selbstmodus folgen die Selbsteinschätzungen und "Das hattest du dir vorgenommen" (je Thema). Im Partnermodus gibt es beides nicht, dort steht
-   der Verweis auf den Verlauf.
+   Danach die Auswertung (V1c), im Selbstmodus außerdem "Das hattest du dir vorgenommen" (je Thema) und die Selbsteinschätzungen.
 2. **"Wie möchtest du weitergehen?"** mit drei gleichwertigen Karten ohne Voreinstellung und "Später entscheiden". Das speichert nichts: Die Auswahl
    ist beim nächsten Öffnen wieder da. Darunter bleibt die Karte "Deine letzte Frage" (im Partnermodus mit der Frage zum Gespräch).
 3. **Vorschlag bei "hakt":** je Thema "Wir schlagen **[Thema]** vor." und eine Beobachtung. Treffen mehrere Gründe zu, erscheint nur einer. Texte zusätzlich zu den Mustern oben:
@@ -117,7 +116,22 @@ Migration `20261219000013_deepening_flow.sql`. Alles erscheint auf `/heute` (`sr
 4. **Staffel starten:** Der Server stellt die Fragen zusammen. Die erste kommt im Rhythmus, also frühestens am Tag nach der letzten Antwort.
 5. **Ende:** "Deine Staffel ist geschafft." mit "Was hat sich verändert?" (freiwillig, steht danach im Verlauf unter "Deine Staffeln"), dann wieder die Wahl.
 6. **Selbsteinschätzung** nach jeder zweiten Staffel, nur im Selbstmodus und nur mit vorhandener Einwilligung: "Ja, gern" oder "Jetzt nicht" (wird gemerkt).
+   Darunter: "Das ist freiwillig und dauert etwa drei Minuten. Deine Einwilligung kannst du jederzeit in den Einstellungen widerrufen."
 7. **Alles durch:** "Du hast alle Vertiefungsfragen gesehen. Neue gibt es im Moment nicht. …"
+
+### Auswertung (V1c, gebaut am 19.12.2026, Texte freigegeben)
+Logik in `src/lib/evaluation.ts`, Texte in `src/lib/deepening-texts.ts`, Anzeige in `src/components/evaluation.tsx`. Keine Migration: Es wird bei jedem
+Öffnen neu berechnet und nichts gespeichert.
+
+- **Platz:** nach Frage 30: Dank, "Dein Blick zurück", Vorsätze, "Deine Zahlen ansehen" (zugeklappt), drei Wege. Nach jeder 4. Staffel über den drei Wegen,
+  bis die nächste Staffel startet. Die Veränderung in Zahlen steht dann im Verlauf, nicht in der Auswertung.
+- **Auswahl:** höchstens drei Muster, jedes Thema höchstens einmal, möglichst verschiedene Muster, mindestens eines, das gut läuft, sofern es eines gibt.
+  "Gespräch schwierig" hat Vorrang, weil der Text auf die Hilfeseite verweist; eine solche Kategorie erscheint nie zugleich als gut.
+- **Neuere Einschätzungen** (Selbstmodus): Vertiefungsfragen an Position 2, 3 und 5 ersetzen Verständnis, Deutlichkeit und Zuversicht. Gilt auch für "Wo es noch hakt".
+- **Gewachsen:** vergleicht die neueste Selbsteinschätzung mit dem Start. Ohne Selbsteinschätzung zu Beginn erscheint das Muster nicht.
+- **Kein Muster:** "Es hat sich gerade kein deutliches Muster gezeigt. Auch das ist in Ordnung."
+- **Gar keine Einschätzungen:** "Für einen Blick zurück gibt es noch zu wenige Einschätzungen. Deine Antworten findest du im Verlauf." Fehlen sie nur bei
+  einzelnen Themen, stehen diese in einem Satz: "Zu **[Thema]** gibt es noch zu wenige Antworten für einen Blick zurück."
 
 ### Erinnerungen
 Nur solange eine Frage wartet, also während einer Staffel oder wenn eine übersprungene Frage wiederkommt (docs/erinnerungen.md).

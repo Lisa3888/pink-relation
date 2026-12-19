@@ -87,7 +87,7 @@ const SELF: Section = {
         ],
         [
           "Selbsteinschätzung.",
-          "Zu Beginn, nach 15 und nach 30 Fragen kannst du dich kurz selbst einschätzen. Im Verlauf siehst du dann, was sich gegenüber deinem Start verändert hat. Das ist kein Test und keine Diagnose, und es gibt keine „richtigen“ oder „falschen“ Werte. Dafür fragt die App vorher separat um dein Einverständnis.",
+          "Zu Beginn, nach 15 und nach 30 Fragen kannst du dich kurz selbst einschätzen. Wenn du danach weitermachst, kannst du das nach jeder zweiten Staffel wiederholen. Im Verlauf siehst du dann, was sich gegenüber deinem Start verändert hat. Das ist kein Test und keine Diagnose, und es gibt keine „richtigen“ oder „falschen“ Werte. Dafür fragt die App vorher separat um dein Einverständnis.",
         ],
       ]}
     />
@@ -115,6 +115,29 @@ const PARTNER: Section = {
         [
           "Die Zahl nach jeder Frage",
           "zeigt, wie bereit du dich fühlst, darüber zu sprechen. Sie ist eine Einschätzung für dich, kein Urteil über euch.",
+        ],
+      ]}
+    />
+  ),
+};
+
+const AFTER: Section = {
+  id: "danach",
+  title: "Nach den 30 Fragen",
+  body: (
+    <Points
+      items={[
+        [
+          "Du entscheidest, wie es weitergeht:",
+          "„Wo es noch hakt“, „Alle Themen gleichmäßig“ oder „Selbst wählen“. Du kannst das auch später entscheiden.",
+        ],
+        [
+          "Eine Staffel hat 7 Fragen",
+          "und läuft in deinem Rhythmus. Am Ende kannst du festhalten, was sich verändert hat.",
+        ],
+        [
+          "Dein Blick zurück:",
+          "Nach den 30 Fragen und nach jeder vierten Staffel zeigt dir die App, was ihr an deinen Einschätzungen auffällt. Das folgt festen Regeln, ohne KI, und ist keine Beratung.",
         ],
       ]}
     />
@@ -208,7 +231,7 @@ const GOOD_TO_KNOW: Section = {
 
 /** Section order; the signed-in person's own mode comes first. Returns sections with their open state. */
 function arrange(mode: Mode | null): { section: Section; open: boolean }[] {
-  const rest = [SKIP, DATA, GOOD_TO_KNOW].map((section) => ({ section, open: false }));
+  const rest = [AFTER, SKIP, DATA, GOOD_TO_KNOW].map((section) => ({ section, open: false }));
   if (!mode) {
     return [
       { section: DAY, open: true },

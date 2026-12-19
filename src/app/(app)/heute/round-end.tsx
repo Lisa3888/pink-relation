@@ -69,6 +69,10 @@ export function RoundAssessmentOffer({ roundId }: { roundId: string }) {
       <h1 className="mt-2 font-display font-bold text-3xl leading-snug text-tanne">
         Magst du noch einmal festhalten, wo du gerade stehst?
       </h1>
+      <p className="mt-4 leading-relaxed text-gray-700">
+        Das ist freiwillig und dauert etwa drei Minuten. Deine Einwilligung kannst du jederzeit in den Einstellungen
+        widerrufen.
+      </p>
       {error && (
         <div className="mt-4">
           <Hinweis variant="fehler">{FAILED}</Hinweis>

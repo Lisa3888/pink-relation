@@ -118,6 +118,8 @@ const skip = (view, days) => supabase.from("user_questions").update({
   assert.equal(v.kind, "choose");
   assert.equal(v.choice.first, true);
   assert.equal(v.choice.intentions.length, 7);
+  assert.equal(v.choice.answered, 29);
+  assert.deepEqual(v.choice.evaluation.patterns, [], "ratings of 3 show no pattern");
   assert.equal(v.choice.left.length, 7);
   assert.deepEqual(v.choice.suggestion[0], { theme: "Energie", reason: "low_confidence" });
   assert.equal(v.choice.suggestion.length, 2);
@@ -167,6 +169,7 @@ const skip = (view, days) => supabase.from("user_questions").update({
     while ((v = await today()).kind === "question") { await answer(v); await nextDay(); }
     assert.equal(v.kind, "round_end");
     await finishRound({ roundId: v.roundId, reflection: "" });
+    assert.equal((await today()).choice.evaluation !== null, n === 4, "evaluation after every 4th round");
     const offer = await getRoundAssessment(supabase, userId);
     assert.equal(offer?.kind ?? null, n % 2 === 0 ? `round_${n}` : null);
     if (n === 2) { await declineRoundAssessment(offer.roundId); assert.equal(await getRoundAssessment(supabase, userId), null); }
@@ -195,12 +198,21 @@ const skip = (view, days) => supabase.from("user_questions").update({
     await answer(v, { rating: v.question.category === "Konflikt" ? 2 : 4 });
     if (v.question.category === "Konflikt")
       await supabase.from("feedback").insert({ user_question_id: v.userQuestionId, type: "conversation", answers: { discussed: "no" } });
+    if (v.question.category === "Nähe")
+      await supabase.from("feedback").insert({ user_question_id: v.userQuestionId, type: "conversation", answers: { discussed: "yes", experiences: ["Ich habe mich wertgeschätzt gefühlt."] } });
+    if (v.question.category === "Alltag")
+      await supabase.from("feedback").insert({ user_question_id: v.userQuestionId, type: "conversation", answers: { discussed: "yes", experiences: ["Wir konnten uns gut austauschen.", "Es sind Vorwürfe gefallen."] } });
     await nextDay();
   }
   let v = await today();
   assert.equal(v.kind, "choose");
   assert.equal(v.choice.left.length, 10, "ten categories, without the review");
   assert.deepEqual(v.choice.suggestion[0], { theme: "Konflikt", reason: "low_readiness" });
+  assert.deepEqual(v.choice.evaluation.patterns, [
+    { theme: "Nähe", pattern: "talk_good" },
+    { theme: "Alltag", pattern: "talk_hard" },
+    { theme: "Konflikt", pattern: "low_readiness" },
+  ]);
   assert.deepEqual([v.choice.intentions, v.choice.assessments], [[], []]);
   for (let n = 1; n <= 8; n++) {
     assert.equal((await startRound({ path: "alle", themes: [] })).ok, true);

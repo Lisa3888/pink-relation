@@ -47,7 +47,8 @@ export function AssessmentConsent({ consent }: { consent: boolean | null }) {
           <p className="text-sm leading-relaxed text-gray-700">
             {consent === false ? "Du machst derzeit nicht mit." : "Du hast noch nicht entschieden."} Mit deiner
             Einwilligung beantwortest du zu Beginn, nach 15 und nach 30 Fragen kurze Aussagen über dich und siehst im
-            Verlauf, was sich verändert hat.
+            Verlauf, was sich verändert hat. Wenn du danach weitermachst, kannst du das nach jeder zweiten Staffel
+            wiederholen.
           </p>
           <button type="button" className="btn-secondary mt-4" disabled={pending} onClick={() => set(true)}>
             Ich möchte mitmachen

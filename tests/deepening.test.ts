@@ -95,7 +95,7 @@ test("need, partner mode: latest rating and conversation feedback", () => {
     sig("Alltag", null, 5, { discussed: "not_yet" }),
     sig("Gefühle", null, 5, { discussed: "yes" }),
   ]);
-  assert.deepEqual(needs[0], { theme: "Konflikt", reasons: ["low_readiness", "not_talked"], lowest: 2 });
+  assert.deepEqual(needs[0], { theme: "Konflikt", reasons: ["low_readiness", "not_talked"], lowest: 2, steady: false, readier: false });
   assert.deepEqual(reasonsOf(needs, "Alltag"), ["not_talked"]);
   assert.deepEqual(reasonsOf(needs, "Nähe"), []);
   assert.deepEqual(reasonsOf(needs, "Gefühle"), []);

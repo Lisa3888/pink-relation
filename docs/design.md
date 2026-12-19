@@ -155,7 +155,7 @@ Im Partnermodus folgen in derselben Karte die Frage "Habt ihr schon darüber ges
 zurückhaltende Karte über der Frage, mit denselben drei Antworten und einem Schließen-Knopf (mindestens 44 px).
 
 **Heute, nach den 30 Fragen (V1b):** Wege und Themen sind Auswahlbuttons wie in den Formularen (`size="base"`, gewählt mit Rahmen, Fläche und
-Haken), darunter ein Hauptbutton. Vorgeschlagene Themen und der Rückblick stehen in zurückhaltenden Karten, eigene Vorsätze als Antwortblöcke.
+Haken), darunter ein Hauptbutton. Vorgeschlagene Themen, die Auswertung ("Zum Mitnehmen" als kleine Beschriftung, ohne rosé Linie, weil es keine eigene Antwort ist) und der Rückblick stehen in zurückhaltenden Karten, eigene Vorsätze als Antwortblöcke.
 Aufgebrauchte Themen haben keinen weißen Hintergrund und sagen es als Text. Keine neuen Farben oder Bausteine.
 
 **Untere Navigation:** vier beschriftete Einträge ohne Mittelknopf, gleich breit: Heute, Verlauf, Einstellungen, Anleitung

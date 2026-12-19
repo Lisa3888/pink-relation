@@ -55,6 +55,13 @@ export default function PrivacyPage() {
         Selbsteinschätzungen gelöscht. Beim Löschen deines Kontos werden sie ebenfalls entfernt.
       </p>
 
+      <h2>Auswertung</h2>
+      <p>
+        Nach den 30 Fragen und nach jeder vierten Staffel wertet die App deine Einschätzungen nach festen Regeln aus.
+        Das geschieht in der App und in unserer Datenbank, ohne KI. Für die Auswertung geben wir keine Daten an
+        weitere Dienste.
+      </p>
+
       <h2>Erinnerungen</h2>
       <p>
         Die Erinnerung ist freiwillig und standardmäßig aus. Schaltest du sie ein, speichern wir für dein Gerät die

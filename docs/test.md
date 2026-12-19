@@ -1,4 +1,4 @@
-# Test (Meilenstein 10, Stand nach Meilenstein V1b)
+# Test (Meilenstein 10, Stand nach Meilenstein V1c)
 
 ## Automatisch geprüft
 | Prüfung | Wie | Ergebnis |
@@ -16,6 +16,8 @@
 | Vertiefen (V1a), Logik: Bedarf an den Schwellen (beide Modi), Vorschlag, Staffel je Weg, aufgebrauchte Pools, "alle Pools durch", Vorsatz (auch gekürzt) und Ersatzfrage, Texte je Position, Rhythmus unverändert | `npm test` (`tests/deepening.test.ts`, `tests/rating.test.ts`) | bestanden (19.12.2026) |
 | Vertiefen (V1b), ganzer Ablauf mit dem Server-Code der App und aktivem Row Level Security: 30 Tage, Abschlussseite, jede Staffel, Überspringen und Wiederkehr, Rückblick, Selbsteinschätzung, alles aufgebraucht; beide Modi | `npm run test:db` (`deepening-flow.test.mjs`) | bestanden (19.12.2026) |
 | Vertiefen (V1b), neue Bildschirme bei 360 px: kein Überlauf, Tippflächen mindestens 44 px, keine Konsolenfehler | Headless-Browser mit Beispieldaten | bestanden (19.12.2026) |
+| Auswertung (V1c): jedes Muster an seiner Schwelle, höchstens drei, eines das gut läuft, schwieriges Gespräch hat Vorrang, neuere Einschätzungen ersetzen ältere; Zeitpunkt nach Frage 30 und nach der 4. Staffel | `npm test` (`tests/evaluation.test.ts`), `npm run test:db` | bestanden (19.12.2026) |
+| Auswertung (V1c) bei 360 px: kein Überlauf, Tippflächen mindestens 44 px | Headless-Browser mit Beispieldaten | bestanden (19.12.2026) |
 | Kein service_role-Schlüssel, keine Secrets im Repo | Code-Durchsicht | bestanden |
 | Hilfeseite und Anleitung von jeder Seite erreichbar | Fußzeile im Root-Layout, auch auf 404 | bestanden |
 
@@ -156,7 +158,14 @@ Erst Migration `20261219000013_deepening_flow.sql` ausführen, dann veröffentli
 41. Staffel starten: Wurde heute schon geantwortet, kommt die erste Frage am nächsten Tag, sonst sofort. Im Selbstmodus zeigt Frage 1 eines Themas den eigenen Vorsatz.
 42. Nach 7 Fragen: „Deine Staffel ist geschafft.“ Text eingeben, „Weiter“ → wieder die drei Karten; der Text steht im Verlauf unter „Deine Staffeln“.
 43. Nach Staffel 2 (Selbstmodus, mit Einwilligung): Angebot zur Selbsteinschätzung. „Jetzt nicht“ → es kommt nicht wieder.
-44. Partnermodus: dieselben Schritte ohne Rückblick auf Vorsätze; unter der Auswahl lässt sich das letzte Gespräch festhalten.
+44. Partnermodus: dieselben Schritte ohne Vorsätze und Zahlen; unter der Auswahl lässt sich das letzte Gespräch festhalten.
+
+### Auswertung (Meilenstein V1c, keine Migration)
+45. Abschlussseite: unter dem Dank steht „Dein Blick zurück“ mit höchstens drei Karten, jedes Thema einmal. Passt die Beobachtung zu dem, was du
+    angetippt hast? „Deine Zahlen ansehen“ klappt auf (Selbstmodus, mit Selbsteinschätzung).
+46. Partnermodus, nach einem Gespräch mit „Es sind Vorwürfe gefallen.“: Die Kategorie erscheint als schwierig, nie zugleich als gut.
+47. Nach Staffel 1 bis 3 erscheint keine Auswertung, nach Staffel 4 steht sie über den drei Wegen und verschwindet mit dem Start der nächsten Staffel.
+48. Anleitung zeigt den Abschnitt „Nach den 30 Fragen“, die Datenschutzseite den Abschnitt „Auswertung“.
 
 ## Fehlerliste und offene Punkte
 | Nr. | Punkt | Status |

@@ -59,7 +59,8 @@ Ort für deine Gedanken. Was du aufschreibst, ist privat. Andere Nutzer*innen se
   dann entscheiden (was will ich?) und zuletzt handeln (was tue ich?). Die Reihenfolge der Themen innerhalb einer Runde ist zufällig.
 - **Runden-Check.** Nach jeder Runde fragt dich die App einmal kurz, wie du die Runde erlebt hast, wie hilfreich Tipps und Impulse
   waren und welches Thema du als Nächstes vertiefen möchtest. Das dauert weniger als eine Minute.
-- **Selbsteinschätzung.** Zu Beginn, nach 15 und nach 30 Fragen kannst du dich kurz selbst einschätzen. Im Verlauf siehst du dann,
+- **Selbsteinschätzung.** Zu Beginn, nach 15 und nach 30 Fragen kannst du dich kurz selbst einschätzen. Wenn du danach weitermachst,
+  kannst du das nach jeder zweiten Staffel wiederholen. Im Verlauf siehst du dann,
   was sich gegenüber deinem Start verändert hat. Das ist kein Test und keine Diagnose, und es gibt keine "richtigen" oder "falschen" Werte. Dafür fragt die App
   vorher separat um dein Einverständnis.
 
@@ -75,6 +76,13 @@ Ort für deine Gedanken. Was du aufschreibst, ist privat. Andere Nutzer*innen se
   Frage kurz daran, höchstens zweimal. Die neue Frage wartet deshalb nicht. Auch das sehen andere Nutzer*innen nicht.
 - **Die Zahl nach jeder Frage** zeigt, wie bereit du dich fühlst, darüber zu sprechen. Sie ist eine Einschätzung für dich, kein Urteil
   über euch.
+
+### Abschnitt "Nach den 30 Fragen" (V1c, 19.12.2026, steht nach den beiden Modus-Abschnitten)
+
+- **Du entscheidest, wie es weitergeht:** "Wo es noch hakt", "Alle Themen gleichmäßig" oder "Selbst wählen". Du kannst das auch später entscheiden.
+- **Eine Staffel hat 7 Fragen** und läuft in deinem Rhythmus. Am Ende kannst du festhalten, was sich verändert hat.
+- **Dein Blick zurück:** Nach den 30 Fragen und nach jeder vierten Staffel zeigt dir die App, was ihr an deinen Einschätzungen auffällt. Das folgt
+  festen Regeln, ohne KI, und ist keine Beratung.
 
 ### Abschnitt 4: Überspringen und Rhythmus
 

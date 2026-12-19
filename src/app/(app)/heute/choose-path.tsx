@@ -8,8 +8,8 @@ import { observation, PATHS } from "@/lib/deepening-texts";
 import { startRound } from "./round-actions";
 
 type Props = {
-  /** Below the look back after the 30 questions; otherwise this is the page title. */
-  first: boolean;
+  /** Below the closing page or the evaluation; otherwise this is the page title. */
+  below: boolean;
   left: { theme: string; count: number }[];
   suggestion: { theme: string; reason: NeedReason | null }[];
 };
@@ -17,15 +17,15 @@ type Props = {
 const NOT_ENOUGH = "Für eine Staffel fehlen noch Fragen. Nimm ein weiteres Thema dazu.";
 
 /** "Wie möchtest du weitergehen?": three equal ways into the next round (docs/vertiefen.md). */
-export function ChoosePath({ first, left, suggestion }: Props) {
+export function ChoosePath({ below, left, suggestion }: Props) {
   const [step, setStep] = useState<"path" | "suggestion" | "themes" | "later">("path");
   const [path, setPath] = useState<RoundPath | null>(null);
   const [themes, setThemes] = useState<string[]>([]);
   const [error, setError] = useState(false);
   const [pending, startTransition] = useTransition();
 
-  const Title = first ? "h2" : "h1";
-  const titleClass = `font-display font-bold leading-snug text-tanne ${first ? "mt-12 text-2xl" : "text-3xl"}`;
+  const Title = below ? "h2" : "h1";
+  const titleClass = `font-display font-bold leading-snug text-tanne ${below ? "mt-12 text-2xl" : "text-3xl"}`;
 
   function start(chosen: string[]) {
     if (!path) return;

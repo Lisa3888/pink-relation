@@ -79,7 +79,7 @@ export function AssessmentFlow({ kind, needsConsent }: { kind: AssessmentKind; n
         <div className="mt-4 space-y-3 leading-relaxed text-gray-700">
           <p>
             Zu Beginn, nach 15 Fragen und am Ende beantwortest du 19 kurze Aussagen über dich, mit je einem Antippen.
-            Das dauert etwa drei Minuten.
+            Wenn du danach weitermachst, kannst du das nach jeder zweiten Staffel wiederholen. Das dauert etwa drei Minuten.
           </p>
           <p>
             Später siehst du im Verlauf, wie sich deine Antworten gegenüber deinem Start verändert haben. Es gibt keine

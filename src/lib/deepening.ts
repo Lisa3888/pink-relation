@@ -45,11 +45,15 @@ export type NeedReason =
 export type ThemeSignal = {
   theme: string;
   depth: string | null;
+  /** 1-5 for deepening questions. */
+  pool_position?: number | null;
   status: StatusValue;
   rating: number | null;
   answered_at: string | null;
   /** Partner mode: answer to "Habt ihr schon darüber gesprochen?" */
   discussed?: "yes" | "not_yet" | "no" | null;
+  /** Partner mode: how the conversation felt. Any difficult answer counts as "hard". */
+  talk?: "good" | "hard" | null;
 };
 
 export type ThemeNeed = {
@@ -58,6 +62,10 @@ export type ThemeNeed = {
   reasons: NeedReason[];
   /** Self: lowest of the four stage ratings. Partner: latest rating. null = not rated. */
   lowest: number | null;
+  /** Self: all four stages rated high ("Gefestigt"). */
+  steady: boolean;
+  /** Partner: latest rating at least 1 above the first one ("Bereitschaft gewachsen"). */
+  readier: boolean;
 };
 
 /**
@@ -85,8 +93,18 @@ export function themeNeeds(
 
 type Need = Omit<ThemeNeed, "theme">;
 
+/**
+ * Deepening questions that ask almost the same as a stage: their newer rating replaces the older one
+ * (decision 2026-12-19). Nothing replaces Entscheiden ("Sicherheit").
+ */
+const STAGE_OF_POSITION: Record<number, string> = { 2: "Verstehen", 3: "Wahrnehmen", 5: "Handeln" };
+
+const byAnswered = (a: ThemeSignal, b: ThemeSignal) => (a.answered_at ?? "").localeCompare(b.answered_at ?? "");
+
 function selfNeed(signals: ThemeSignal[], wished: boolean): Need {
-  const at = (depth: string) => signals.find((s) => s.depth === depth && s.rating !== null)?.rating ?? null;
+  const rated = signals.filter((s) => s.rating !== null).sort(byAnswered);
+  const at = (depth: string) =>
+    rated.filter((s) => (s.depth ?? STAGE_OF_POSITION[s.pool_position ?? 0]) === depth).at(-1)?.rating ?? null;
   const perceive = at("Wahrnehmen");
   const understand = at("Verstehen");
   const decide = at("Entscheiden");
@@ -102,20 +120,25 @@ function selfNeed(signals: ThemeSignal[], wished: boolean): Need {
   else if (atMost(act, THRESHOLDS.low)) reasons.push("low_confidence");
   if (atMost(perceive, THRESHOLDS.low)) reasons.push("blurry");
 
-  const rated = [perceive, understand, decide, act].filter((r) => r !== null);
-  return { reasons, lowest: rated.length ? Math.min(...rated) : null };
+  const stages = [perceive, understand, decide, act];
+  const known = stages.filter((r) => r !== null);
+  return {
+    reasons,
+    lowest: known.length ? Math.min(...known) : null,
+    steady: stages.every(isHigh),
+    readier: false,
+  };
 }
 
 function partnerNeed(signals: ThemeSignal[]): Need {
   // The latest rating counts, so a need can fade once the user feels readier.
-  const latest =
-    signals
-      .filter((s) => s.rating !== null)
-      .sort((a, b) => (b.answered_at ?? "").localeCompare(a.answered_at ?? ""))[0]?.rating ?? null;
+  const rated = signals.filter((s) => s.rating !== null).sort(byAnswered);
+  const latest = rated.at(-1)?.rating ?? null;
+  const earliest = rated[0]?.rating ?? null;
   const reasons: NeedReason[] = [];
   if (latest !== null && latest <= THRESHOLDS.low) reasons.push("low_readiness");
   if (signals.some((s) => s.discussed === "not_yet" || s.discussed === "no")) reasons.push("not_talked");
-  return { reasons, lowest: latest };
+  return { reasons, lowest: latest, steady: false, readier: latest !== null && earliest !== null && latest - earliest >= 1 };
 }
 
 // ---------------------------------------------------------------------------

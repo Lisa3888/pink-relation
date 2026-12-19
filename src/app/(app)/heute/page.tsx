@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { AnswerBlocks, ConversationAnswers } from "@/components/answer-block";
+import { EvaluationCards } from "@/components/evaluation";
 import { RestIllustration } from "@/components/rest-illustration";
 import { ShareQuestion } from "@/components/share-question";
 import { requireUser } from "@/lib/auth";
@@ -102,10 +103,19 @@ export default async function TodayPage() {
         </main>
       );
     }
+    const evaluation = choice.evaluation && (
+      <EvaluationCards mode={setup.mode} answered={choice.answered} evaluation={choice.evaluation} />
+    );
     return (
       <main className="page">
-        {choice.first && <LookBack intentions={choice.intentions} assessments={choice.assessments} />}
-        <ChoosePath first={choice.first} left={choice.left} suggestion={choice.suggestion} />
+        {choice.first ? (
+          <LookBack intentions={choice.intentions} assessments={choice.assessments}>
+            {evaluation}
+          </LookBack>
+        ) : (
+          evaluation
+        )}
+        <ChoosePath below={!!evaluation} left={choice.left} suggestion={choice.suggestion} />
         {last && <LastQuestionCard last={last} mode={setup.mode} />}
       </main>
     );

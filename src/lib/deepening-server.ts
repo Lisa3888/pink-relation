@@ -1,6 +1,7 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { getAssessmentConsent, getAssessments, type StoredAssessment } from "./assessment-server";
+import { kindOrder } from "./assessment";
 import type { Mode } from "./constants";
 import {
   deepeningText,
@@ -14,6 +15,8 @@ import {
   type RoundPath,
   type ThemeSignal,
 } from "./deepening";
+import { evaluate, EVALUATION_EVERY, type Evaluation } from "./evaluation";
+import { EXPERIENCES } from "./feedback";
 import type { HistoryItem } from "./selection";
 
 // Loads what the deepening flow needs (milestone V1b). The rules are pure functions in deepening.ts.
@@ -121,7 +124,18 @@ export type Choice = {
   /** Look back, only before the first round and in self mode. */
   intentions: { theme: string; text: string }[];
   assessments: StoredAssessment[];
+  /** After the 30 questions and after every 4th round, until the next round starts. */
+  evaluation: Evaluation | null;
+  /** Number of answered questions in this mode. */
+  answered: number;
 };
+
+/** The first two answers describe a good conversation, the next two a difficult one. */
+function talkOf(answers: Record<string, unknown> | undefined): ThemeSignal["talk"] {
+  const felt = Array.isArray(answers?.experiences) ? (answers.experiences as string[]) : [];
+  if (felt.includes(EXPERIENCES[2]) || felt.includes(EXPERIENCES[3])) return "hard";
+  return felt.includes(EXPERIENCES[0]) || felt.includes(EXPERIENCES[1]) ? "good" : null;
+}
 
 /** Everything for "Wie möchtest du weitergehen?". */
 export async function loadChoice(
@@ -132,33 +146,39 @@ export async function loadChoice(
 ): Promise<Choice> {
   const first = data.rounds.length === 0;
   const lookBack = first && mode === "self";
+  const evaluationDue = first || data.rounds.at(-1)!.number % EVALUATION_EVERY === 0;
   const [{ data: feedback }, planned, assessments] = await Promise.all([
     supabase.from("feedback").select("user_question_id, type, answers").in("type", ["conversation", "round"]),
     lookBack ? loadPlanned(supabase, data) : [],
-    lookBack ? getAssessments(supabase, userId) : [],
+    evaluationDue && mode === "self" ? getAssessments(supabase, userId) : [],
   ]);
 
   const answersOf = (type: string) => (feedback ?? []).filter((f) => f.type === type);
-  const discussed = new Map(
-    answersOf("conversation").map((f) => [f.user_question_id as string, (f.answers as Record<string, unknown>).discussed]),
+  const conversations = new Map(
+    answersOf("conversation").map((f) => [f.user_question_id as string, f.answers as Record<string, unknown>]),
   );
   const wishes = answersOf("round").map((f) => String((f.answers as Record<string, unknown>).deepen ?? ""));
   const byId = new Map(data.questions.map((q) => [q.id, q]));
   const signals: ThemeSignal[] = data.history.map((h) => ({
     theme: byId.get(h.question_id)!.category,
     depth: byId.get(h.question_id)!.depth,
+    pool_position: byId.get(h.question_id)!.pool_position,
     status: h.status,
     rating: h.rating,
     answered_at: h.answered_at,
-    discussed: (discussed.get(h.id) as ThemeSignal["discussed"]) ?? null,
+    discussed: (conversations.get(h.id)?.discussed as ThemeSignal["discussed"]) ?? null,
+    talk: talkOf(conversations.get(h.id)),
   }));
 
   const pools = poolsOf(data);
   const themes = [...pools.keys()];
+  const needs = themeNeeds(mode, themes, signals, wishes);
+  const start = assessments.find((a) => a.kind === "start");
+  const latest = [...assessments].sort((a, b) => kindOrder(a.kind) - kindOrder(b.kind)).at(-1);
   return {
     first,
     left: themes.map((theme) => ({ theme, count: pools.get(theme)!.length })),
-    suggestion: suggestThemes(themeNeeds(mode, themes, signals, wishes), pools).map((n) => ({
+    suggestion: suggestThemes(needs, pools).map((n) => ({
       theme: n.theme,
       reason: n.reasons[0] ?? null,
     })),
@@ -166,7 +186,15 @@ export async function loadChoice(
       const text = intentionOf(p.theme, planned);
       return text ? [{ theme: p.theme, text }] : [];
     }),
-    assessments,
+    assessments: first ? assessments : [],
+    evaluation: evaluationDue
+      ? evaluate(
+          needs,
+          signals,
+          start && latest ? { start: start.answers.statements, now: latest.answers.statements } : null,
+        )
+      : null,
+    answered: data.history.filter((h) => h.status === "answered").length,
   };
 }
 
