@@ -5,11 +5,20 @@ import { Hinweis } from "@/components/hinweis";
 import {
   IosInstallSteps,
   REMINDER_BLOCKED,
+  REMINDER_ERRORS,
   REMINDER_INFO,
   REMINDER_UNSUPPORTED,
   ReminderTimeSelect,
+  type ReminderError,
 } from "@/components/reminder-parts";
-import { currentSubscription, deviceTimeZone, permissionDenied, pushSupport, subscribe } from "@/lib/push-client";
+import {
+  currentSubscription,
+  deviceTimeZone,
+  logPushError,
+  permissionDenied,
+  pushSupport,
+  subscribe,
+} from "@/lib/push-client";
 import { disableReminder, enableReminder, updateReminderTime } from "./actions";
 
 type View = "loading" | "ready" | "ios-install" | "unsupported";
@@ -34,7 +43,7 @@ export function ReminderCard({
   const [time, setTime] = useState(initialTime);
   const [blocked, setBlocked] = useState(false);
   const [showAutoOff, setShowAutoOff] = useState(autoOff);
-  const [status, setStatus] = useState<"idle" | "saved" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "saved" | "error" | ReminderError>("idle");
   const [busy, setBusy] = useState(false);
   const [pending, startTransition] = useTransition();
 
@@ -69,12 +78,17 @@ export function ReminderCard({
     if (!r.ok) {
       setBusy(false);
       if (r.reason === "denied") setBlocked(true);
-      else setStatus("error");
+      else setStatus(r.reason);
       return;
     }
-    const saved = await enableReminder({ subscription: r.subscription, time, timeZone: deviceTimeZone() });
+    let saved = { ok: false };
+    try {
+      saved = await enableReminder({ subscription: r.subscription, time, timeZone: deviceTimeZone() });
+    } catch (e) {
+      logPushError("save", e);
+    }
     setBusy(false);
-    if (!saved.ok) return setStatus("error");
+    if (!saved.ok) return setStatus("save-failed");
     setBlocked(false);
     setShowAutoOff(false);
     setOn(true);
@@ -155,7 +169,9 @@ export function ReminderCard({
             ? "Gespeichert."
             : status === "error"
               ? "Das hat nicht geklappt. Bitte versuch es noch einmal."
-              : ""}
+              : status === "idle"
+                ? ""
+                : REMINDER_ERRORS[status]}
       </p>
     </div>
   );

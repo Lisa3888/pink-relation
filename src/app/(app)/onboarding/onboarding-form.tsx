@@ -6,6 +6,7 @@ import { Hinweis } from "@/components/hinweis";
 import {
   IosInstallSteps,
   REMINDER_BLOCKED,
+  REMINDER_ERRORS,
   REMINDER_INFO,
   REMINDER_UNSUPPORTED,
   ReminderTimeSelect,
@@ -53,7 +54,7 @@ function Choice({
 }
 
 /** Reminder step (milestone N1): ask, then time, then the browser prompt or the iPhone hint. */
-type ReminderView = "ask" | "time" | "install" | "blocked" | "unsupported" | "error";
+type ReminderView = "ask" | "time" | "install" | "blocked" | "unsupported" | "no-key" | "subscribe-failed";
 
 export function OnboardingForm() {
   const [step, setStep] = useState<0 | 1 | 2 | 3>(0);
@@ -86,7 +87,7 @@ export function OnboardingForm() {
     const r = await subscribe();
     setAsking(false);
     if (r.ok) return finish({ subscription: r.subscription });
-    setReminderView(r.reason === "denied" ? "blocked" : "error");
+    setReminderView(r.reason === "denied" ? "blocked" : r.reason);
   }
 
   return (
@@ -233,14 +234,17 @@ export function OnboardingForm() {
             </>
           )}
 
-          {(reminderView === "blocked" || reminderView === "unsupported" || reminderView === "error") && (
+          {(reminderView === "blocked" ||
+            reminderView === "unsupported" ||
+            reminderView === "no-key" ||
+            reminderView === "subscribe-failed") && (
             <>
               <Hinweis variant={reminderView === "blocked" ? "fehler" : "info"}>
                 {reminderView === "blocked"
                   ? REMINDER_BLOCKED
                   : reminderView === "unsupported"
                     ? REMINDER_UNSUPPORTED
-                    : "Das hat gerade nicht geklappt. Du kannst die Erinnerung später in den Einstellungen einschalten."}
+                    : `${REMINDER_ERRORS[reminderView]} Du kannst die Erinnerung später in den Einstellungen einschalten.`}
               </Hinweis>
               <button type="button" className="btn-primary mt-6" disabled={busy} onClick={() => finish({})}>
                 {pending ? "Wird gespeichert …" : "Ohne Erinnerung weiter"}

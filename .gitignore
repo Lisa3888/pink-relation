@@ -16,6 +16,7 @@ next-env.d.ts
 # platform
 .vercel/
 .supabase/
+supabase/.temp/
 
 # local tooling
 .claude/settings.local.json
@@ -27,3 +28,5 @@ next-env.d.ts
 *.log
 *.pem
 .DS_Store
+.vercel
+.env*

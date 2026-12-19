@@ -11,13 +11,19 @@ export async function enableReminderFor(
   input: ReminderInput,
 ): Promise<{ ok: boolean }> {
   const sub = parseSubscription(input.subscription);
-  if (!sub || !isReminderTime(input.time) || !isTimeZone(input.timeZone)) return { ok: false };
+  if (!sub || !isReminderTime(input.time) || !isTimeZone(input.timeZone)) {
+    console.error("[reminder] invalid input", { subscription: !!sub, time: isReminderTime(input.time), timeZone: isTimeZone(input.timeZone) });
+    return { ok: false };
+  }
   const { error: subError } = await supabase.rpc("save_my_push_subscription", {
     p_endpoint: sub.endpoint,
     p_p256dh: sub.p256dh,
     p_auth: sub.auth,
   });
-  if (subError) return { ok: false };
+  if (subError) {
+    console.error("[reminder] save_my_push_subscription failed", subError.code, subError.message);
+    return { ok: false };
+  }
   const { error } = await supabase
     .from("profiles")
     .update({
@@ -27,6 +33,7 @@ export async function enableReminderFor(
       missed_reminders: 0,
     })
     .eq("user_id", userId);
+  if (error) console.error("[reminder] profile update failed", error.code, error.message);
   return { ok: !error };
 }
 

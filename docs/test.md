@@ -119,6 +119,11 @@ für heute eine Frage wartet (nicht beantwortet). Uhrzeit für den Test auf die 
 32. **iPhone, installiert** (iOS 16.4 oder neuer): Über Safari „Zum Home-Bildschirm“, App vom Home-Bildschirm öffnen
     (ggf. dort neu anmelden), Einstellungen → Schalter → „Erlauben“. Die Nachricht kommt zur gewählten Zeit, Antippen
     öffnet `/heute`.
+32a. **Erinnerung einschalten auf dem iPhone zeigt bei einem Fehler den passenden Code:** Klappt das Einschalten nicht,
+    steht unter der Karte ein Satz mit Code: E1 „Die Erinnerung ist noch nicht eingerichtet.“ (öffentlicher Schlüssel fehlt
+    im Build, `NEXT_PUBLIC_VAPID_PUBLIC_KEY` in Vercel prüfen und neu veröffentlichen), E2 „Dein Gerät konnte nicht angemeldet
+    werden.“ (Browser lehnt die Anmeldung ab, z. B. falscher Schlüssel), E3 „Das Speichern hat nicht geklappt.“ (Datenbank).
+    Abgelehnte Mitteilungen zeigen weiter den roten Hinweis „gesperrt“. Die Meldung nennt nie Schlüssel oder Inhalte.
 33. **Ausschalten:** Schalter auf „Aus“; im Supabase Table Editor ist die Zeile in `push_subscriptions` weg, es kommt
     keine Nachricht mehr.
 34. **Drei ignorierte:** Im SQL Editor für das Testkonto `missed_reminders = 3` und `last_reminder_at = now() - interval '25 hours'`
@@ -146,3 +151,5 @@ für heute eine Frage wartet (nicht beantwortet). Uhrzeit für den Test auf die 
 | 14 | Erinnerungen (N1) auf echten Geräten prüfen (Android, iPhone installiert), Punkte 29 bis 35. | offen (Lisa) |
 | 15 | iPhone: Die installierte App hat eigene Cookies. Ist man dort nicht angemeldet, öffnet der Anmeldelink Safari statt der App. Beim Test prüfen, ob die Anmeldung aus Safari übernommen wird. | offen, beim Test prüfen |
 | 16 | Skala nach der Antwort verschwand nach wenigen Sekunden: `completeQuestion` rief `revalidatePath("/heute")` auf, die Seite zeigte sofort „fertig“. Jetzt lädt erst „Weiter“ neu. Gleiches Risiko bei der Gesprächs-Erinnerung über der Frage, auch behoben. | behoben (17.12.2026) |
+| 17 | iPhone: Erinnerung ließ sich nicht einschalten, nur „Das hat nicht geklappt“. Ursache: `NEXT_PUBLIC_VAPID_PUBLIC_KEY` ist in Vercel angelegt, aber leer (geprüft 19.12.2026). Fehler zeigen jetzt je Ursache einen Code (E1 bis E3). Wert in Vercel eintragen und neu veröffentlichen. | Code behoben, Wert in Vercel offen (Lisa) |
+| 18 | „Was ist mir klar geworden?“ (Partnermodus) war einzeilig und wuchs nicht mit. Jetzt mitwachsend wie alle Freitextfelder. | behoben (19.12.2026) |

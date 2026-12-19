@@ -97,9 +97,11 @@ Unter `src/components/`. Eigenschaften statt `className`-Überschreibung für Gr
 - `Button`: Varianten `primary` (salbei), `secondary` (tanne), `leise` (salbei-leise), `neutral` (grau),
   `text`, `destructive` (rot). Größen `sm`, `md` (Standard), `lg`. Mindest-Trefferfläche 44 px.
 - `FormField` (`Label`, `TextInput`, `TextArea`, `Select`): einzeilig `rounded-full`, Textarea `rounded-2xl`,
-  sichtbarer Fokusring in `salbei` für **alle** Felder. Mehrzeilige Felder wachsen beim Tippen mit: mindestens 4 Zeilen
-  (Ergebnis und Rückblick 3), höchstens etwa der halbe Bildschirm, danach scrollt das Feld innen. Ein Zeichenzähler
-  ("noch 300 Zeichen", `text-xs text-gray-500`) erscheint erst ab 90 % des Limits.
+  sichtbarer Fokusring in `salbei` für **alle** Felder. **Texteingaben für Freitext wachsen immer mit** (`AutoTextarea`,
+  `rounded-2xl`), auch wenn nur ein Satz erwartet wird: mindestens 4 Zeilen (Ergebnis und Rückblick 3, kurze Sätze wie
+  "Was ist mir klar geworden?" 2), höchstens etwa der halbe Bildschirm, danach scrollt das Feld innen. Ein Zeichenzähler
+  ("noch 300 Zeichen", `text-xs text-gray-500`) erscheint erst ab 90 % des Limits. Einzeilig (`rounded-full`) bleiben nur
+  E-Mail und feste Auswahlfelder (z. B. Uhrzeit); Häkchen und Auswahlknöpfe sind keine Textfelder (Entscheidung 19.12.2026).
 - `Hinweis`: Varianten Fehler, Erfolg, Info mit Zeichen. Umgesetzt in `src/components/hinweis.tsx` (N1, 16.12.2026):
   `rounded-xl px-4 py-3 text-sm`, Zeichen fett vor dem Text; Info `bg-creme text-gray-700` mit `i`, Fehler `bg-red-50 text-red-700`
   mit `!` (`red-700` statt `red-600`, weil `red-600` auf `red-50` für `text-sm` zu wenig Kontrast hat).
@@ -141,7 +143,7 @@ Darunter das optionale Ergebnisfeld und "Überspringen" als `text`-Button.
 Der Tipp klappt an Ort und Stelle auf, kein neuer Bildschirm.
 Nach der Antwort erscheint die Rückmeldung bewusst kleiner als die Frage: eine Reihe aus fünf Feldern (1 bis 5, je mindestens 44 px breit)
 unter einer Überschrift, die zur Stufe der Frage passt (Formulierungen in docs/feedback.md, zum Beispiel "Wie deutlich spüre ich
-das gerade?"), im Partnermodus danach optional ein einzeiliges Feld "Was ist mir klar geworden?". Im Selbstmodus steht die
+das gerade?"), im Partnermodus danach optional ein mitwachsendes Feld "Was ist mir klar geworden?" (2 Zeilen, höchstens 300 Zeichen). Im Selbstmodus steht die
 stufenabhängige Ergebnisfrage vor der Einschätzung (docs/feedback.md).
 Keine weiteren Pflichtfelder auf diesem Bildschirm.
 

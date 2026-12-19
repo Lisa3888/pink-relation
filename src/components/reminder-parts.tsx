@@ -18,6 +18,14 @@ export const REMINDER_BLOCKED =
   "Mitteilungen sind in deinem Browser gesperrt. Erlaube sie in den Einstellungen deines Browsers und schalte die Erinnerung dann wieder ein.";
 export const REMINDER_UNSUPPORTED = "Dieser Browser kann leider keine Erinnerungen anzeigen.";
 
+/** Error per cause, with a short code (only the error type, no keys or content). */
+export const REMINDER_ERRORS = {
+  "no-key": "Die Erinnerung ist noch nicht eingerichtet. (Code E1)",
+  "subscribe-failed": "Dein Gerät konnte nicht angemeldet werden. (Code E2)",
+  "save-failed": "Das Speichern hat nicht geklappt. (Code E3)",
+} as const;
+export type ReminderError = keyof typeof REMINDER_ERRORS;
+
 /** Single-line select, fully rounded, quarter-hour steps. */
 export function ReminderTimeSelect({
   value,

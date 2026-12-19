@@ -42,16 +42,36 @@ function urlBase64ToUint8Array(base64: string): Uint8Array<ArrayBuffer> {
   return out;
 }
 
+/** Why subscribing failed: blocked by user/browser, public key missing in the build, or the browser threw. */
+export type SubscribeFailure = "denied" | "no-key" | "subscribe-failed";
+
+/** Logs only the error type and message: never keys or the endpoint (personal data). */
+export function logPushError(step: string, e: unknown) {
+  const err = e instanceof Error ? `${e.name}: ${e.message}` : String(e);
+  console.error(`[reminder] ${step} failed`, err);
+}
+
 /**
  * Asks for permission (call directly from a tap, before any other await, for Safari)
- * and subscribes this browser. Returns "denied" if the user or browser blocks notifications.
+ * and subscribes this browser.
  */
-export async function subscribe(): Promise<{ ok: true; subscription: PushSubscriptionJSON } | { ok: false; reason: "denied" | "error" }> {
+export async function subscribe(): Promise<
+  { ok: true; subscription: PushSubscriptionJSON } | { ok: false; reason: SubscribeFailure }
+> {
+  let permission: NotificationPermission;
   try {
-    const permission = await Notification.requestPermission();
-    if (permission !== "granted") return { ok: false, reason: "denied" };
-    const key = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
-    if (!key) return { ok: false, reason: "error" };
+    permission = await Notification.requestPermission();
+  } catch (e) {
+    logPushError("permission request", e);
+    return { ok: false, reason: "subscribe-failed" };
+  }
+  if (permission !== "granted") return { ok: false, reason: "denied" };
+  const key = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY?.trim();
+  if (!key) {
+    console.error("[reminder] NEXT_PUBLIC_VAPID_PUBLIC_KEY is missing in this build");
+    return { ok: false, reason: "no-key" };
+  }
+  try {
     const reg = await registration();
     await navigator.serviceWorker.ready;
     const existing = await reg.pushManager.getSubscription();
@@ -59,7 +79,8 @@ export async function subscribe(): Promise<{ ok: true; subscription: PushSubscri
       existing ??
       (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlBase64ToUint8Array(key) }));
     return { ok: true, subscription: sub.toJSON() };
-  } catch {
-    return { ok: false, reason: "error" };
+  } catch (e) {
+    logPushError("subscribe", e);
+    return { ok: false, reason: "subscribe-failed" };
   }
 }

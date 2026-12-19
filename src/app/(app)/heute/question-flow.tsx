@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
-import { AutoTextarea, CharCount } from "@/components/auto-textarea";
+import { AutoTextarea } from "@/components/auto-textarea";
 import { HelpPills } from "@/components/help-pills";
 import { ShareQuestion } from "@/components/share-question";
 import type { Mode } from "@/lib/constants";
@@ -94,15 +94,15 @@ export function QuestionFlow({ userQuestionId, mode, question, initialNote, init
             <label htmlFor="insight" className="mt-6 text-sm font-bold">
               Was ist mir klar geworden? <span className="font-normal text-gray-500">(freiwillig)</span>
             </label>
-            <input
+            <AutoTextarea
               id="insight"
               value={insight}
               onChange={(e) => setInsight(e.target.value)}
+              minRows={2}
               maxLength={300}
               placeholder="Ein Satz reicht."
-              className="mt-2 min-h-11 rounded-full border border-gray-200 bg-white px-4 text-base outline-none focus:border-salbei"
+              className="mt-2 rounded-2xl border border-gray-200 bg-white px-4 py-3 text-base leading-relaxed outline-none focus:border-salbei"
             />
-            <CharCount length={insight.length} max={300} />
           </>
         )}
         {error && <p className="mt-4 text-sm text-red-600" role="alert">! {error}</p>}
