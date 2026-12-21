@@ -1,4 +1,4 @@
-# Test (Meilenstein 10, Stand nach Meilenstein K1)
+# Test (Meilenstein 10, Stand nach Meilenstein K2)
 
 ## Automatisch geprüft
 | Prüfung | Wie | Ergebnis |
@@ -180,6 +180,14 @@ Erst Migration `20261221000014_catch_up.sql` ausführen, dann veröffentlichen.
 52. Frage von gestern normal abschließen: Nach der Einschätzung erscheint sofort die Frage für heute (Rhythmus täglich).
 53. „Für heute bist du fertig.“ → „Heute schon weitermachen“: Die nächste Frage kommt. Danach ist der Link bis morgen weg.
 
+### Untere Leiste auf dem iPhone (Meilenstein K2)
+Jeden Punkt zweimal prüfen: in Safari und in der installierten App.
+
+54. Lange Seite öffnen (Anleitung mit aufgeklappten Abschnitten, Verlauf) und langsam und schnell scrollen: Die Leiste bleibt am unteren Rand stehen.
+55. Ganz nach unten und ganz nach oben scrollen und weiterziehen: Die Leiste wandert nicht mit. Unten sind Footer und letzter Inhalt ganz zu sehen.
+56. „Heute“: ins Textfeld tippen (Tastatur auf), etwas scrollen, Tastatur schließen: Die Leiste steht wieder am unteren Rand.
+57. Zwischen allen vier Einträgen wechseln, auch von einer gescrollten Seite aus: Die Leiste bleibt stehen, die Pille springt auf den neuen Eintrag.
+
 ## Fehlerliste und offene Punkte
 | Nr. | Punkt | Status |
 |---|---|---|
@@ -203,3 +211,4 @@ Erst Migration `20261221000014_catch_up.sql` ausführen, dann veröffentlichen.
 | 18 | „Was ist mir klar geworden?“ (Partnermodus) war einzeilig und wuchs nicht mit. Jetzt mitwachsend wie alle Freitextfelder. | behoben (19.12.2026) |
 | 19 | Vertiefen: Frage 1 je Thema sollte den Vorsatz aus `reflections.intention` zeigen, diese Spalte füllt die App seit dem 12.12.2026 nicht mehr. Jetzt gilt ersatzweise der nächste Schritt (`result`). | behoben (19.12.2026) |
 | 20 | Nicht abgeschlossene Frage blockierte die nächste (Rückmeldung eines Testers); nicht gespeicherter Text ging verloren. | behoben mit K1 (21.12.2026) |
+| 21 | iPhone: Untere Leiste bewegt sich beim Scrollen mit. Maßnahmen mit K2 umgesetzt (21.12.2026), Wirkung nur am Gerät prüfbar (Punkte 54 bis 57). | offen, am iPhone prüfen (Lisa) |

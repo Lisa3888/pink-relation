@@ -18,6 +18,12 @@ html {
   color: var(--color-gray-700);
 }
 
+/* No rubber-band overscroll: on the iPhone it drags the fixed bottom navigation along. */
+html,
+body {
+  overscroll-behavior-y: none;
+}
+
 body {
   font-family: var(--font-sans);
   overflow-wrap: break-word;

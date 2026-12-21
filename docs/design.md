@@ -166,6 +166,9 @@ Aufgebrauchte Themen haben keinen weißen Hintergrund und sagen es als Text. Kei
 (die Hilfe steht stattdessen im Footer jeder Seite). Fest am unteren Rand, `text-[13px]`, Einträge mindestens 56 px hoch (`min-h-14`),
 Abstand für die Leiste unten auf der Seite (`pb-24`), Platz für den Home-Balken am iPhone (`safe-area-inset-bottom`).
 "Abmelden" steht oben im Kopf neben der Wortmarke. Angemeldete sehen die Leiste auch auf `/anleitung`.
+Die Leiste liegt außerhalb des Kopfes: Sie wird nach dem Seiteninhalt direkt im Layout eingesetzt (`src/app/(app)/layout.tsx`, dazu
+`/anleitung`), auf einer eigenen Ebene (`transform-gpu will-change-transform`). Die Seite federt beim Überscrollen nicht nach
+(`overscroll-behavior-y: none`), damit die Leiste auf dem iPhone stehen bleibt (K2).
 Antippen: Beim Drücken schrumpft die Pille kurz (`scale-95`) und inaktive Einträge bekommen einen hellen Hintergrund (`white/15`).
 Beim Loslassen wird der Eintrag sofort aktiv (optimistisch, ohne auf das Laden der Seite zu warten); nicht schon beim Berühren,
 damit nach einem Wischen oder abgebrochenen Tippen keine Pille am falschen Eintrag hängen bleibt. Unterstrich nur bei

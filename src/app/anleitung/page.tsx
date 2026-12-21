@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AppHeader } from "@/components/app-header";
+import { MainNav } from "@/components/main-nav";
 import { getUserId } from "@/lib/auth";
 import type { Mode } from "@/lib/constants";
 import { getSetup } from "@/lib/setup";
@@ -314,6 +315,7 @@ export default async function GuidePage() {
           </Link>
         </div>
       </main>
+      {signedIn && <MainNav />}
     </>
   );
 }

@@ -1,7 +1,7 @@
 import { signOut } from "@/app/auth/actions";
 import { BrandInline } from "./brand";
-import { MainNav } from "./main-nav";
 
+// Brand and sign-out only. The bottom navigation is rendered next to it, after the page content (see MainNav).
 export function AppHeader() {
   return (
     <header className="mx-auto w-full max-w-md px-6 pt-6">
@@ -13,7 +13,6 @@ export function AppHeader() {
           </button>
         </form>
       </div>
-      <MainNav />
     </header>
   );
 }

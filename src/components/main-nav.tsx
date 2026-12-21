@@ -14,6 +14,8 @@ const NAV = [
 // Bottom navigation (docs/design.md): tanne bar, four labelled entries of equal width.
 // Inactive entries in creme; the active one sits on a light salbei-leise pill (shape, not colour alone). The body reserves
 // space for the bar via data-bottom-nav (see the root layout).
+// Render it after the page content, never inside another element that could affect its position. It has its own
+// layer (transform-gpu, will-change) so that it stays put while scrolling on the iPhone (milestone K2).
 export function MainNav() {
   const pathname = usePathname();
   // Optimistic highlight: the tapped entry turns active on release (click), not only after the page has loaded.
@@ -25,7 +27,7 @@ export function MainNav() {
     <nav
       aria-label="Hauptnavigation"
       data-bottom-nav
-      className="fixed inset-x-0 bottom-0 z-10 bg-tanne pb-[env(safe-area-inset-bottom)]"
+      className="fixed inset-x-0 bottom-0 z-10 transform-gpu will-change-transform bg-tanne pb-[env(safe-area-inset-bottom)]"
     >
       <ul className="mx-auto flex w-full max-w-md gap-1 px-2">
         {NAV.map((n) => {
