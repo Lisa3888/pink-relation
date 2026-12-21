@@ -179,3 +179,31 @@ test("putting questions aside never triggers the gentle check-in", () => {
   });
   assert.equal(needsCheckIn([aside(1, "2026-12-01T09:00:00Z"), aside(2, "2026-12-02T09:00:00Z")]), false);
 });
+
+test("decideToday: late answer frees the next question, continuing early skips only the rhythm", () => {
+  const ordered: QuestionRef[] = [1, 2, 3].map((id) => ({ id, category: `C${id}`, position: id }));
+  const now = new Date("2026-12-21T10:00:00Z");
+  const row = (id: number, extra: Partial<HistoryItem>): HistoryItem => ({
+    question_id: id, status: "answered", shown_at: "2026-12-20T10:00:00Z", answered_at: null, skip_count: 0,
+    return_after: null, ...extra,
+  });
+  const decide = (history: HistoryItem[], early = false, rhythm: "daily" | "weekly" = "daily") =>
+    decideToday({ ordered, history, rhythm, now, early });
+
+  // Open since yesterday: stays, also when continuing early.
+  const open = [row(1, { status: "open" })];
+  assert.deepEqual(decide(open), { kind: "current", questionId: 1 });
+  assert.deepEqual(decide(open, true), { kind: "current", questionId: 1 });
+  // Finished today, counted for yesterday: the next one is due (daily), not yet with a weekly rhythm.
+  const late = [row(1, { answered_at: answeredAtFor(new Date("2026-12-20T10:00:00Z"), now).toISOString() })];
+  assert.deepEqual(decide(late), { kind: "new", questionId: 2 });
+  assert.equal(decide(late, false, "weekly").kind, "wait");
+  // Answered today: wait, or go on early. A returning question comes first, as usual.
+  const today = row(1, { answered_at: "2026-12-21T09:00:00Z" });
+  assert.equal(decide([today]).kind, "wait");
+  assert.deepEqual(decide([today], true), { kind: "new", questionId: 2 });
+  const back = row(3, { status: "skipped", skip_reason: SET_ASIDE, return_after: "2026-12-21T08:00:00Z" });
+  assert.deepEqual(decide([today, back], true), { kind: "return", questionId: 3 });
+  // Nothing left: continuing early finds nothing.
+  assert.equal(decideToday({ ordered: ordered.slice(0, 1), history: [today], rhythm: "daily", now, early: true }).kind, "done");
+});
