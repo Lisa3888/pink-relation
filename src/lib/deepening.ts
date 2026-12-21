@@ -242,10 +242,10 @@ export function planRound<T extends PoolQuestion>(
   return { kind: "ready", themes: usable.filter((t) => questions.some((q) => q.category === t)), questions };
 }
 
-type Shown = { question_id: number; status: StatusValue; skip_count?: number };
+type Shown = { question_id: number; status: StatusValue; skip_count?: number; skip_reason?: string | null };
 
-/** Answered or skipped at least once. A skipped question that came back (open again) still counts. */
-export const isShownOnce = (h: Shown): boolean => h.status !== "open" || (h.skip_count ?? 0) > 0;
+/** Answered, skipped or put aside at least once. One that came back (open again) still counts. */
+export const isShownOnce = (h: Shown): boolean => h.status !== "open" || (h.skip_count ?? 0) > 0 || !!h.skip_reason;
 
 /** A round is complete once each planned question was answered or skipped. */
 export function isRoundComplete(questionIds: number[], history: Shown[]): boolean {

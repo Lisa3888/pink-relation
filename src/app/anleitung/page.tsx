@@ -61,7 +61,14 @@ const DAY: Section = {
           "Kurz einschätzen.",
           "Danach kannst du auf eine Zahl von 1 bis 5 tippen. Was die Zahl bedeutet, steht direkt darüber und hängt davon ab, wo du gerade stehst, zum Beispiel „Wie deutlich spüre ich das gerade?“. Das dauert wenige Sekunden. Im Partnermodus kannst du noch einen Satz dazu schreiben, wenn du magst.",
         ],
-        ["Fertig für heute.", "Die nächste Frage kommt zu deinem Rhythmus."],
+        [
+          "Fertig für heute.",
+          "Die nächste Frage kommt zu deinem Rhythmus. Wenn du magst, kannst du einmal am Tag auf „Heute schon weitermachen“ tippen, dann kommt sie sofort.",
+        ],
+        [
+          "Nicht fertig geworden?",
+          "Dein Text wird beim Schreiben gespeichert. Am nächsten Tag kannst du die Frage abschließen oder zur nächsten gehen. Hast du schon etwas geschrieben, zählt sie als beantwortet, sonst kommt sie nach drei Tagen wieder.",
+        ],
       ]}
     />
   ),

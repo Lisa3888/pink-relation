@@ -26,6 +26,20 @@ SQL-Funktionen der Erinnerungen ohne weitere Änderung. Ist die nächste Frage d
   nicht am Ende einer Staffel).
 - Speicherung: Datum der vorzeitigen Freigabe im Profil (zum Beispiel `early_next_on`).
 
+## D. Automatisches Speichern (Entscheidung 2026-12-21)
+- Gedanken und Ergebnis zur Frage des Tages werden etwa eine Sekunde nach dem letzten Tippen gespeichert, außerdem beim Verlassen der Seite oder App.
+  Unter dem Feld steht dann "✓ Gespeichert.". Grund: Bisher wurde erst mit "Weiter" gespeichert; wer die App vorher schloss, verlor den Text.
+- Wechselt man in der App die Seite und zurück, steht der zuletzt getippte Text da, auch wenn die Seite aus dem Zwischenspeicher kommt.
+- Die Frage gilt dadurch nicht als beantwortet. Das passiert weiter erst mit "Abschließen" oder "Zur nächsten Frage" mit Text.
+
+## Umsetzung (gebaut am 21.12.2026)
+- Migration `20261221000014_catch_up.sql`: Spalte `early_next_on` in `profiles`.
+- Beiseitegelegt ohne Text: `status` skipped, `skip_reason` "set_aside", `skip_count` bleibt gleich. Es zählt also nicht zu den höchstens zwei Wiederkehren, nicht
+  für die sanfte Nachfrage und nicht für das Muster "Übersprungen". Im Verlauf steht "Zurückgestellt".
+- "Zur nächsten Frage" speichert zuerst, was im Feld steht. Text im Ergebnisfeld zählt ebenso wie Text bei den Gedanken.
+- Über der offenen Frage steht "Deine offene Frage" statt "Deine Frage für heute".
+- Der Link erscheint auch in einer laufenden Staffel, solange noch Fragen übrig sind.
+
 ## Was gleich bleibt
 Reihenfolge der Fragen, Runden, Staffeln, Erinnerungen (sie sagen weiter nur, dass eine Frage wartet).
 

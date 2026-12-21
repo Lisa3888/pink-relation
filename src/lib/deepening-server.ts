@@ -17,7 +17,7 @@ import {
 } from "./deepening";
 import { evaluate, EVALUATION_EVERY, type Evaluation } from "./evaluation";
 import { EXPERIENCES } from "./feedback";
-import type { HistoryItem } from "./selection";
+import { SET_ASIDE, type HistoryItem } from "./selection";
 
 // Loads what the deepening flow needs (milestone V1b). The rules are pure functions in deepening.ts.
 
@@ -163,7 +163,8 @@ export async function loadChoice(
     theme: byId.get(h.question_id)!.category,
     depth: byId.get(h.question_id)!.depth,
     pool_position: byId.get(h.question_id)!.pool_position,
-    status: h.status,
+    // Put aside is not skipped: it says nothing about the theme.
+    status: h.skip_reason === SET_ASIDE && h.status === "skipped" ? "open" : h.status,
     rating: h.rating,
     answered_at: h.answered_at,
     discussed: (conversations.get(h.id)?.discussed as ThemeSignal["discussed"]) ?? null,

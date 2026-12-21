@@ -5,6 +5,7 @@ import { getAssessments } from "@/lib/assessment-server";
 import { requireUser } from "@/lib/auth";
 import { deepeningText, intentionOf } from "@/lib/deepening";
 import { questionPrompts, ratingsByTheme } from "@/lib/rating";
+import { SET_ASIDE } from "@/lib/selection";
 
 export const metadata: Metadata = { title: "Verlauf · Pink Relation" };
 
@@ -13,6 +14,7 @@ type Row = {
   status: "open" | "answered" | "skipped";
   shown_at: string;
   answered_at: string | null;
+  skip_reason: string | null;
   rating: number | null;
   questions: { text: string; category: string; mode: "self" | "partner"; depth: string | null; position: number; pool_position: number | null } | null;
   reflections: Reflection | Reflection[] | null;
@@ -39,7 +41,7 @@ export default async function HistoryPage() {
   const [{ data, error }, assessments, { data: rounds }] = await Promise.all([
     supabase
       .from("user_questions")
-      .select("id, status, shown_at, answered_at, rating, questions(text, category, mode, depth, position, pool_position), reflections(note, result, insight, intention), feedback(type, answers)")
+      .select("id, status, shown_at, answered_at, skip_reason, rating, questions(text, category, mode, depth, position, pool_position), reflections(note, result, insight, intention), feedback(type, answers)")
       .eq("user_id", userId)
       .order("shown_at", { ascending: false }),
     getAssessments(supabase, userId),
@@ -118,7 +120,7 @@ export default async function HistoryPage() {
                 <summary className="flex min-h-11 cursor-pointer list-none items-start justify-between gap-3 [&::-webkit-details-marker]:hidden">
                   <span>
                     <span className="block text-xs text-gray-500">
-                      {formatDate(r.answered_at ?? r.shown_at)} · {STATUS_LABEL[r.status]}
+                      {formatDate(r.answered_at ?? r.shown_at)} · {r.status === "skipped" && r.skip_reason === SET_ASIDE ? "Zurückgestellt" : STATUS_LABEL[r.status]}
                     </span>
                     <span className="mt-1.5 block font-display text-lg font-bold leading-snug text-tanne">
                       {q && deepeningText(q.text, intentionOf(q.category, planned))}

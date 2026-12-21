@@ -13,8 +13,9 @@ import { resetMissedReminders } from "@/lib/reminder-server";
 import { getSetup } from "@/lib/setup";
 import { getRoundAssessment } from "@/lib/deepening-server";
 import { questionPrompts } from "@/lib/rating";
-import { formatNextDue, getToday, type LastQuestion } from "@/lib/today";
+import { formatDay, formatNextDue, getToday, type LastQuestion } from "@/lib/today";
 import { CheckIn } from "./check-in";
+import { ContinueEarly } from "./continue-early";
 import { NewHereCard } from "./new-here";
 import { ConversationFeedback, RoundCheckForm } from "./feedback-forms";
 import { QuestionFlow } from "./question-flow";
@@ -68,6 +69,7 @@ export default async function TodayPage() {
         question={today.question}
         initialNote={today.note}
         initialResult={today.result}
+        openSince={today.openSince && formatDay(today.openSince)}
       />
     );
     return (
@@ -127,6 +129,7 @@ export default async function TodayPage() {
         <RestIllustration className="w-48" />
         <h1 className="mt-6 font-display font-bold text-3xl leading-snug text-tanne">Für heute bist du fertig.</h1>
         <p className="mt-3 leading-relaxed text-gray-700">Deine nächste Frage kommt {formatNextDue(today.nextDue)}.</p>
+        {today.canContinue && <ContinueEarly />}
       </section>
       {last && <LastQuestionCard last={last} mode={setup.mode} />}
     </main>

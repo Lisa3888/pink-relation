@@ -3,11 +3,13 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import {
+  answeredAtFor,
   decideToday,
   isNewQuestionDue,
   needsCheckIn,
   orderQuestions,
   REVIEW_CATEGORY,
+  SET_ASIDE,
   type HistoryItem,
   type QuestionRef,
 } from "../src/lib/selection.ts";
@@ -160,4 +162,20 @@ test("gentle check-in after two skips in a row or a 'too hard' skip", () => {
     needsCheckIn([skip(1, "2026-12-01T09:00:00Z"), answered(3, "2026-12-02T09:00:00Z"), skip(2, "2026-12-03T09:00:00Z")]),
     false,
   );
+});
+
+test("a late answer counts for the day the question was shown (calendar days in Berlin)", () => {
+  const at = (s: string) => new Date(s);
+  const shown = at("2026-12-20T08:00:00Z");
+  assert.deepEqual(answeredAtFor(shown, at("2026-12-20T20:00:00Z")), at("2026-12-20T20:00:00Z"));
+  assert.deepEqual(answeredAtFor(shown, at("2026-12-20T23:30:00Z")), shown); // already the 21st in Berlin
+  assert.deepEqual(answeredAtFor(shown, at("2026-12-24T08:00:00Z")), shown);
+});
+
+test("putting questions aside never triggers the gentle check-in", () => {
+  const aside = (id: number, at: string): HistoryItem => ({
+    question_id: id, status: "skipped", shown_at: at, answered_at: null, skip_count: 0,
+    return_after: null, skipped_at: at, skip_reason: SET_ASIDE,
+  });
+  assert.equal(needsCheckIn([aside(1, "2026-12-01T09:00:00Z"), aside(2, "2026-12-02T09:00:00Z")]), false);
 });

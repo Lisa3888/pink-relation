@@ -19,6 +19,11 @@ export type HistoryItem = {
 export const REVIEW_CATEGORY = "Rückblick";
 /** A skipped question comes back at most this many times, then it rests. */
 export const MAX_RETURNS = 2;
+/**
+ * skip_reason of a question put aside with "Zur nächsten Frage". It returns like a skipped one, but
+ * the user did not skip it: no skip_count, no gentle check-in, no "Übersprungen" pattern.
+ */
+export const SET_ASIDE = "set_aside";
 export const TIME_ZONE = "Europe/Berlin";
 
 // ---------------------------------------------------------------------------
@@ -43,6 +48,14 @@ function dayNumber(key: string): number {
 /** Whole calendar days between two instants (Europe/Berlin). */
 export function daysBetween(from: Date, to: Date): number {
   return dayNumber(dayKey(to)) - dayNumber(dayKey(from));
+}
+
+/**
+ * An answer counts for the day the question was shown, so finishing it later costs no day
+ * (docs/nachholen.md). On the same day it is simply now.
+ */
+export function answeredAtFor(shownAt: Date, now: Date): Date {
+  return daysBetween(shownAt, now) >= 1 ? shownAt : now;
 }
 
 /** Monday-based week number, used for "3 times per week". */
@@ -172,8 +185,10 @@ export function decideToday(params: {
   history: HistoryItem[];
   rhythm: RhythmValue;
   now: Date;
+  /** "Heute schon weitermachen": ignore the rhythm this once. */
+  early?: boolean;
 }): TodayDecision {
-  const { ordered, history, rhythm, now } = params;
+  const { ordered, history, rhythm, now, early = false } = params;
   const byQuestion = new Map(history.map((h) => [h.question_id, h]));
 
   // 1. An open question stays until it is answered or skipped.
@@ -215,7 +230,7 @@ export function decideToday(params: {
     return soonest ? { kind: "wait", nextDue: soonest, lastQuestionId } : { kind: "done" };
   }
 
-  if (!isNewQuestionDue(rhythm, last, shownThisWeek, now)) {
+  if (!early && !isNewQuestionDue(rhythm, last, shownThisWeek, now)) {
     return {
       kind: "wait",
       nextDue: nextDueDate(rhythm, last!, shownThisWeek, now),
@@ -237,7 +252,7 @@ export function decideToday(params: {
  */
 export function needsCheckIn(history: HistoryItem[]): boolean {
   const events = history
-    .filter((h) => h.status === "skipped" || h.status === "answered")
+    .filter((h) => (h.status === "skipped" && h.skip_reason !== SET_ASIDE) || h.status === "answered")
     .map((h) => ({
       h,
       at: (h.status === "skipped" ? h.skipped_at : h.answered_at) ?? h.shown_at,

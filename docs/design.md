@@ -154,6 +154,10 @@ Im Partnermodus folgen in derselben Karte die Frage "Habt ihr schon darüber ges
 (Ja, Noch nicht, Nein; Auswahlbuttons wie in den Formularen) und "Teilen". Die Erinnerung bei der nächsten Frage ist eine
 zurückhaltende Karte über der Frage, mit denselben drei Antworten und einem Schließen-Knopf (mindestens 44 px).
 
+**Heute, offene Frage und früher weitermachen (K1, docs/nachholen.md):** Der Hinweis auf eine Frage von einem früheren Tag ist eine zurückhaltende
+Karte über der Frage, "Zur nächsten Frage" darin und "Heute schon weitermachen" unter "Deine nächste Frage kommt …" sind `text`-Buttons.
+Automatisch gespeicherter Text: "✓ Gespeichert." in der kleinen Zeile unter dem Feld (`text-xs text-gray-500`).
+
 **Heute, nach den 30 Fragen (V1b):** Wege und Themen sind Auswahlbuttons wie in den Formularen (`size="base"`, gewählt mit Rahmen, Fläche und
 Haken), darunter ein Hauptbutton. Vorgeschlagene Themen, die Auswertung ("Zum Mitnehmen" als kleine Beschriftung, ohne rosé Linie, weil es keine eigene Antwort ist) und der Rückblick stehen in zurückhaltenden Karten, eigene Vorsätze als Antwortblöcke.
 Aufgebrauchte Themen haben keinen weißen Hintergrund und sagen es als Text. Keine neuen Farben oder Bausteine.

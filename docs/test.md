@@ -1,4 +1,4 @@
-# Test (Meilenstein 10, Stand nach Meilenstein V1c)
+# Test (Meilenstein 10, Stand nach Meilenstein K1)
 
 ## Automatisch geprüft
 | Prüfung | Wie | Ergebnis |
@@ -18,6 +18,8 @@
 | Vertiefen (V1b), neue Bildschirme bei 360 px: kein Überlauf, Tippflächen mindestens 44 px, keine Konsolenfehler | Headless-Browser mit Beispieldaten | bestanden (19.12.2026) |
 | Auswertung (V1c): jedes Muster an seiner Schwelle, höchstens drei, eines das gut läuft, schwieriges Gespräch hat Vorrang, neuere Einschätzungen ersetzen ältere; Zeitpunkt nach Frage 30 und nach der 4. Staffel | `npm test` (`tests/evaluation.test.ts`), `npm run test:db` | bestanden (19.12.2026) |
 | Auswertung (V1c) bei 360 px: kein Überlauf, Tippflächen mindestens 44 px | Headless-Browser mit Beispieldaten | bestanden (19.12.2026) |
+| Nachholen (K1): Frage vom Vortag mit und ohne Text beiseitelegen, spätes Abschließen zählt für den Tag der Anzeige, Wiederkehr nach 3 Tagen, "Heute schon weitermachen" einmal pro Tag | `npm run test:db`, `npm test` | bestanden (21.12.2026) |
+| Automatisches Speichern und Karte bei 360 px | Headless-Browser mit nachgestelltem Speichern | bestanden (21.12.2026) |
 | Kein service_role-Schlüssel, keine Secrets im Repo | Code-Durchsicht | bestanden |
 | Hilfeseite und Anleitung von jeder Seite erreichbar | Fußzeile im Root-Layout, auch auf 404 | bestanden |
 
@@ -167,6 +169,17 @@ Erst Migration `20261219000013_deepening_flow.sql` ausführen, dann veröffentli
 47. Nach Staffel 1 bis 3 erscheint keine Auswertung, nach Staffel 4 steht sie über den drei Wegen und verschwindet mit dem Start der nächsten Staffel.
 48. Anleitung zeigt den Abschnitt „Nach den 30 Fragen“, die Datenschutzseite den Abschnitt „Auswertung“.
 
+### Nachholen und früher weitermachen (Meilenstein K1)
+Erst Migration `20261221000014_catch_up.sql` ausführen, dann veröffentlichen.
+
+49. Gedanken eintippen, nicht „Weiter“ tippen, etwa zwei Sekunden warten: „✓ Gespeichert.“ App schließen und neu öffnen: Der Text ist da.
+    Auch prüfen: tippen und sofort zur Startseite des Handys wechseln.
+50. Am nächsten Tag: Über der Frage steht „Diese Frage hast du am … begonnen. …“. „Zur nächsten Frage“ → die nächste Frage erscheint, die alte steht
+    im Verlauf als beantwortet, mit dem Datum von gestern.
+51. Dasselbe ohne Text: Im Verlauf steht „Zurückgestellt“, die Frage kommt nach 3 Tagen wieder. Keine Nachfrage „Wie geht es dir gerade?“.
+52. Frage von gestern normal abschließen: Nach der Einschätzung erscheint sofort die Frage für heute (Rhythmus täglich).
+53. „Für heute bist du fertig.“ → „Heute schon weitermachen“: Die nächste Frage kommt. Danach ist der Link bis morgen weg.
+
 ## Fehlerliste und offene Punkte
 | Nr. | Punkt | Status |
 |---|---|---|
@@ -189,3 +202,4 @@ Erst Migration `20261219000013_deepening_flow.sql` ausführen, dann veröffentli
 | 17 | iPhone: Erinnerung ließ sich nicht einschalten, nur „Das hat nicht geklappt“. Ursache: `NEXT_PUBLIC_VAPID_PUBLIC_KEY` ist in Vercel angelegt, aber leer (geprüft 19.12.2026). Fehler zeigen jetzt je Ursache einen Code (E1 bis E3). Wert in Vercel eintragen und neu veröffentlichen. | Code behoben, Wert in Vercel offen (Lisa) |
 | 18 | „Was ist mir klar geworden?“ (Partnermodus) war einzeilig und wuchs nicht mit. Jetzt mitwachsend wie alle Freitextfelder. | behoben (19.12.2026) |
 | 19 | Vertiefen: Frage 1 je Thema sollte den Vorsatz aus `reflections.intention` zeigen, diese Spalte füllt die App seit dem 12.12.2026 nicht mehr. Jetzt gilt ersatzweise der nächste Schritt (`result`). | behoben (19.12.2026) |
+| 20 | Nicht abgeschlossene Frage blockierte die nächste (Rückmeldung eines Testers); nicht gespeicherter Text ging verloren. | behoben mit K1 (21.12.2026) |

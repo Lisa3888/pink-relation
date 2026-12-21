@@ -20,9 +20,11 @@ registerHooks({
 });
 const { getToday } = await import(new URL("lib/today.ts", src));
 const { startRound, finishRound, declineRoundAssessment } = await import(new URL("app/(app)/heute/round-actions.ts", src));
+const { completeQuestion, continueToday, setAside } = await import(new URL("app/(app)/heute/actions.ts", src));
 const { getRoundAssessment } = await import(new URL("lib/deepening-server.ts", src));
 
-const db = new PGlite();
+// Dates as "2026-12-21", like the Supabase API returns them.
+const db = new PGlite({ parsers: { 1082: (v) => v } });
 await db.exec(`
   create role anon nologin; create role authenticated nologin;
   create schema auth; create table auth.users (id uuid primary key);
@@ -224,5 +226,70 @@ const skip = (view, days) => supabase.from("user_questions").update({
   v = await today();
   assert.ok(v.kind === "choose" && v.choice.left.every((l) => l.count === 0));
   console.log("PASS partner mode: 30 days, 8 rounds, all pools used up");
+}
+// ------------------------------------------------- K1: catch up, continue early
+{
+  const { today } = await signUp(3, "partner");
+  const row = async (id) => (await supabase.from("user_questions").select("*").eq("id", id).single()).data;
+  const texts = (note = "", result = "") => ({ note, result });
+
+  // Same day: nothing to catch up on.
+  let v = await today();
+  const first = v.userQuestionId;
+  assert.equal(v.openSince, null);
+  assert.equal((await setAside({ userQuestionId: first, ...texts("x") })).ok, false, "only for earlier days");
+
+  // Next day, with text: answered for yesterday, next question at once.
+  await nextDay();
+  v = await today();
+  assert.equal(v.userQuestionId, first);
+  assert.ok(v.openSince);
+  assert.equal((await setAside({ userQuestionId: first, ...texts("Ein Gedanke") })).ok, true);
+  let r = await row(first);
+  assert.deepEqual([r.status, r.answered_at], ["answered", r.shown_at]);
+  v = await today();
+  const second = v.userQuestionId;
+  assert.notEqual(second, first);
+  assert.equal(v.openSince, null);
+
+  // Next day, without text: put aside, returns after 3 days, not counted as a skip.
+  await nextDay();
+  assert.equal((await setAside({ userQuestionId: second, ...texts("  ") })).ok, true);
+  r = await row(second);
+  assert.deepEqual([r.status, r.skip_reason, r.skip_count], ["skipped", "set_aside", 0]);
+  v = await today();
+  const third = v.userQuestionId;
+  assert.ok(third !== second && !v.checkIn);
+
+  // Finished late the normal way: counts for the day it was shown.
+  await nextDay();
+  assert.equal((await completeQuestion({ userQuestionId: third, ...texts("spät") })).ok, true);
+  r = await row(third);
+  assert.equal(r.answered_at, r.shown_at);
+  v = await today();
+  assert.equal(v.kind, "question");
+  assert.equal((await completeQuestion({ userQuestionId: v.userQuestionId, ...texts() })).ok, true);
+
+  // Continue early: once per day.
+  v = await today();
+  assert.deepEqual([v.kind, v.canContinue], ["wait", true]);
+  assert.equal((await continueToday()).ok, true);
+  v = await today();
+  assert.equal(v.kind, "question");
+  await completeQuestion({ userQuestionId: v.userQuestionId, ...texts() });
+  v = await today();
+  assert.deepEqual([v.kind, v.canContinue], ["wait", false]);
+  await continueToday();
+  assert.equal((await today()).kind, "wait", "not twice on one day");
+
+  // The next day the rhythm goes on, and the question put aside returns by itself.
+  await nextDay();
+  await admin("update profiles set early_next_on = early_next_on - 1");
+  await nextDay();
+  v = await today();
+  assert.equal(v.userQuestionId, second);
+  await completeQuestion({ userQuestionId: second, ...texts() });
+  assert.equal((await today()).canContinue, true, "possible again on another day");
+  console.log("PASS K1: catch up, put aside, continue early");
 }
 process.exit(0);

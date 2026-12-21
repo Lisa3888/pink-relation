@@ -11,7 +11,7 @@ import {
   type HistoryRow,
   type Question,
 } from "./deepening-server";
-import { decideToday, needsCheckIn, orderQuestions, randomThemeOrders, spiralOrder, type ThemeOrders } from "./selection";
+import { dayKey, daysBetween, decideToday, needsCheckIn, orderQuestions, randomThemeOrders, spiralOrder, type ThemeOrders } from "./selection";
 
 export type TodayView =
   | {
@@ -22,8 +22,11 @@ export type TodayView =
       result: string;
       /** Ask gently before showing the question (after repeated or hard skips). */
       checkIn: boolean;
+      /** Set if the question is still open from an earlier day (docs/nachholen.md). */
+      openSince: Date | null;
     }
-  | { kind: "wait"; nextDue: Date; last: LastQuestion | null }
+  /** canContinue: "Heute schon weitermachen" is possible (a question waits, not used today). */
+  | { kind: "wait"; nextDue: Date; last: LastQuestion | null; canContinue: boolean }
   /** All questions of the running round are through: look back, then choose again. */
   | { kind: "round_end"; roundId: string }
   /** The 30 questions are through and no round is running. */
@@ -44,7 +47,9 @@ export async function getToday(
   userId: string,
   mode: Mode,
   rhythm: Rhythm,
+  { early = false }: { early?: boolean } = {},
 ): Promise<TodayView> {
+  const now = new Date();
   const data = await loadModeData(supabase, userId, mode);
   const rows = data.history;
   const byId = new Map(data.questions.map((q) => [q.id, q]));
@@ -62,7 +67,7 @@ export async function getToday(
     if (isRoundComplete(running.question_ids, rows)) return { kind: "round_end", roundId: running.id };
     ordered = running.question_ids.flatMap((id) => byId.get(id) ?? []);
   }
-  const decision = decideToday({ ordered, history: rows, rhythm, now: new Date() });
+  const decision = decideToday({ ordered, history: rows, rhythm, now, early });
 
   if (decision.kind === "done" || decision.kind === "wait") {
     const lastRow = rows
@@ -71,10 +76,16 @@ export async function getToday(
     const last = lastRow
       ? await loadLast(supabase, lastRow.id, await withIntention(supabase, data, byId.get(lastRow.question_id)!))
       : null;
-    if (decision.kind === "wait" && ordered.length) return { kind: "wait", nextDue: decision.nextDue, last };
+    if (decision.kind === "wait" && ordered.length) {
+      const ahead = decideToday({ ordered, history: rows, rhythm, now, early: true }).kind;
+      const canContinue = (ahead === "new" || ahead === "return") && !(await usedEarlyToday(supabase, userId));
+      return { kind: "wait", nextDue: decision.nextDue, last, canContinue };
+    }
     return { kind: "choose", choice: await loadChoice(supabase, userId, mode, data), last };
   }
 
+  const openRow = decision.kind === "current" ? rows.find((r) => r.question_id === decision.questionId) : null;
+  const shownAt = openRow ? new Date(openRow.shown_at) : now;
   const roundId = running?.question_ids.includes(decision.questionId) ? running.id : null;
   const userQuestionId = await markShown(supabase, userId, decision.kind, decision.questionId, rows, roundId);
   const { data: refl } = await supabase
@@ -90,7 +101,14 @@ export async function getToday(
     note: refl?.note ?? "",
     result: refl?.result ?? "",
     checkIn: needsCheckIn(rows),
+    openSince: daysBetween(shownAt, now) >= 1 ? shownAt : null,
   };
+}
+
+/** "Heute schon weitermachen" was already used on this calendar day. */
+export async function usedEarlyToday(supabase: SupabaseClient, userId: string): Promise<boolean> {
+  const { data } = await supabase.from("profiles").select("early_next_on").eq("user_id", userId).maybeSingle();
+  return data?.early_next_on === dayKey(new Date());
 }
 
 /** Loads the user's stored theme order per round, creating it once if missing. */
@@ -190,3 +208,7 @@ export function formatNextDue(date: Date, now = new Date()): string {
     })
   );
 }
+
+/** "Montag, 21. Dezember" (Europe/Berlin). */
+export const formatDay = (date: Date): string =>
+  date.toLocaleDateString("de-DE", { timeZone: "Europe/Berlin", weekday: "long", day: "numeric", month: "long" });

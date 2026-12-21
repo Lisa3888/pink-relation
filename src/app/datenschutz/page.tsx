@@ -20,7 +20,8 @@ export default function PrivacyPage() {
         <li>Deine E-Mail-Adresse, damit du dich per Anmeldelink anmelden kannst.</li>
         <li>Deine Einstellungen: gewählter Modus und Rhythmus.</li>
         <li>Welche Fragen dir gezeigt wurden, ob du sie beantwortet oder übersprungen hast und aus welchem Grund.</li>
-        <li>Deine Gedanken, Ergebnisse und dein Feedback zu den Fragen.</li>
+        <li>Deine Gedanken, Ergebnisse und dein Feedback zu den Fragen. Gedanken und Ergebnisse speichern wir schon, während du schreibst.</li>
+        <li>An welchem Tag du zuletzt „Heute schon weitermachen“ genutzt hast.</li>
         <li>
           Im Partnermodus: ob ihr über eine Frage gesprochen habt, wie du das Gespräch erlebt hast, freiwillig den
           Grund, wenn ihr (noch) nicht gesprochen habt, und an welchen Tagen die App dich daran erinnert hat.

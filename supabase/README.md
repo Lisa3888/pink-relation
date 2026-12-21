@@ -20,6 +20,7 @@ Datei in Reihenfolge einfügen und ausführen.
 - `20261216000011_reminders.sql` – Erinnerungen (N1): Tabelle `push_subscriptions`, Erinnerungsfelder in `profiles`, Funktionen für den Versand
 - `20261219000012_deepening.sql` – Vertiefen (V1a): 85 Vertiefungsfragen (aus `seed/vertiefung.md`), Tabelle `deepening_rounds`, Verweis in `user_questions`; Vertiefungsfragen bis zur nächsten Migration nicht lesbar
 - `20261219000013_deepening_flow.sql` – Vertiefen (V1b): Vertiefungsfragen lesbar, Rückblick je Staffel, Selbsteinschätzung nach jeder zweiten Staffel
+- `20261221000014_catch_up.sql` – Nachholen (K1): Tag der vorzeitigen Freigabe (`early_next_on`) im Profil
 
 ## Erinnerungen (Meilenstein N1)
 Versand: `pg_cron` ruft alle 15 Minuten die Edge Function `functions/send-reminders` auf. Die Funktion nutzt

@@ -10,7 +10,8 @@ import type { Mode } from "@/lib/constants";
 import { OptionButton } from "@/components/options";
 import { SKIP_REASONS, type SkipReason } from "@/lib/feedback";
 import { questionPrompts } from "@/lib/rating";
-import { completeQuestion, finishRating, markOpened, saveReflection, skipQuestion } from "./actions";
+import { completeQuestion, finishRating, markOpened, saveReflection, setAside, skipQuestion } from "./actions";
+import { draftOf, useAutosave } from "./use-autosave";
 
 type Props = {
   userQuestionId: string;
@@ -18,19 +19,23 @@ type Props = {
   question: { id: number; text: string; tip: string; depth: string | null; pool_position: number | null; impulses: string[] };
   initialNote: string;
   initialResult: string;
+  /** Day on which a question from an earlier day was shown, e.g. "Montag, 21. Dezember". */
+  openSince: string | null;
 };
 
-export function QuestionFlow({ userQuestionId, mode, question, initialNote, initialResult }: Props) {
+export function QuestionFlow({ userQuestionId, mode, question, initialNote, initialResult, openSince }: Props) {
   const router = useRouter();
   const [step, setStep] = useState<"question" | "result" | "skip" | "rating">("question");
   const [rating, setRating] = useState<number | null>(null);
   const [insight, setInsight] = useState("");
   const [reason, setReason] = useState<SkipReason | null>(null);
   const [ownReason, setOwnReason] = useState("");
-  const [note, setNote] = useState(initialNote);
-  const [result, setResult] = useState(initialResult);
+  const [note, setNote] = useState(() => draftOf(userQuestionId)?.note ?? initialNote);
+  const [result, setResult] = useState(() => draftOf(userQuestionId)?.result ?? initialResult);
   const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
+
+  const autosaved = useAutosave(userQuestionId, note, result);
 
   const prompts = questionPrompts(mode, question);
   const fail = () => setError("Das hat leider nicht geklappt. Bitte versuch es noch einmal.");
@@ -58,6 +63,14 @@ export function QuestionFlow({ userQuestionId, mode, question, initialNote, init
     startTransition(async () => {
       // Optional: tapping "Weiter" without choosing is fine. finishRating refreshes /heute and /verlauf.
       const r = await finishRating({ userQuestionId, rating, insight });
+      if (!r.ok) fail();
+    });
+  }
+
+  function goToNext() {
+    setError(null);
+    startTransition(async () => {
+      const r = await setAside({ userQuestionId, note, result });
       if (!r.ok) fail();
     });
   }
@@ -177,7 +190,18 @@ export function QuestionFlow({ userQuestionId, mode, question, initialNote, init
   if (step === "question") {
     return (
       <section className="flex flex-1 flex-col">
-        <p className="text-sm text-gray-700">Deine Frage für heute</p>
+        {openSince && (
+          <aside className="mb-8 rounded-2xl border border-gray-100 bg-white px-5 py-5">
+            <p className="text-base leading-relaxed text-gray-700">
+              Diese Frage hast du am {openSince} begonnen. Du kannst sie jetzt abschließen oder zur nächsten Frage
+              gehen.
+            </p>
+            <button type="button" className="btn-quiet mt-2 -ml-4 text-base" onClick={goToNext} disabled={pending}>
+              Zur nächsten Frage
+            </button>
+          </aside>
+        )}
+        <p className="text-sm text-gray-700">{openSince ? "Deine offene Frage" : "Deine Frage für heute"}</p>
         <h1 className="mt-3 font-display font-bold text-2xl leading-snug text-tanne sm:text-3xl">
           {question.text}
         </h1>
@@ -199,7 +223,7 @@ export function QuestionFlow({ userQuestionId, mode, question, initialNote, init
           placeholder="Schreib auf, was dir einfällt. Stichworte reichen."
           className="mt-2 rounded-2xl border border-gray-200 bg-white px-4 py-3 text-base leading-relaxed outline-none focus:border-salbei"
         />
-        <p className="mt-2 text-xs text-gray-500">Andere Nutzer*innen sehen das nicht.</p>
+        <p className="mt-2 text-xs text-gray-500">Andere Nutzer*innen sehen das nicht.{autosaved && " ✓ Gespeichert."}</p>
         {error && <p className="mt-4 text-sm text-tanne" role="alert">{error}</p>}
         <button type="button" className="btn-primary mt-8" onClick={next} disabled={pending}>
           {pending ? "Wird gespeichert …" : "Weiter"}
@@ -226,7 +250,7 @@ export function QuestionFlow({ userQuestionId, mode, question, initialNote, init
         maxLength={5000}
         className="mt-6 rounded-2xl border border-gray-200 bg-white px-4 py-3 text-base leading-relaxed outline-none focus:border-salbei"
       />
-      <p className="mt-2 text-xs text-gray-500">Bleibt privat.</p>
+      <p className="mt-2 text-xs text-gray-500">Bleibt privat.{autosaved && " ✓ Gespeichert."}</p>
       {error && <p className="mt-4 text-sm text-tanne" role="alert">{error}</p>}
       <button type="button" className="btn-primary mt-8" onClick={finish} disabled={pending}>
         {pending ? "Wird gespeichert …" : "Abschließen"}
